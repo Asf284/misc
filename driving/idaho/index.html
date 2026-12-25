@@ -185,6 +185,7 @@ nav a.cn{background:color-mix(in srgb,var(--rd) 14%,var(--bg));color:var(--rd)}
 .signs svg{width:64px;height:64px;display:block;margin:0 auto 4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .bsk{color:#e0218a}
+#autoAll{display:inline-flex;align-items:center;gap:8px}.tgl{display:inline-block;width:32px;height:18px;border-radius:9px;background:var(--mut);position:relative;transition:background .2s}.tgl i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}.tgl.on{background:#1d9a52}.tgl.on i{left:16px}
 </style>
 </head>
 <body>
@@ -213,7 +214,7 @@ nav a.cn{background:color-mix(in srgb,var(--rd) 14%,var(--bg));color:var(--rd)}
   <div class="prog"><i id="progbar"></i></div>
   <p class="lead">Open a step, watch the animations, then tick it off. Your ticks are saved on this device.</p>
   <ul class="todo" id="todo"></ul>
-  <div class="ctrl"><button class="b" type="button" id="autoAll" aria-pressed="false">Autoplay animations: Off</button><button class="b" type="button" id="openAll">Open all steps</button><button class="b" type="button" id="closeAll">Close all steps</button><button class="b" type="button" id="resetAll">Clear my ticks</button></div>
+  <div class="ctrl"><button class="b" type="button" id="autoAll" aria-pressed="false">Autoplay animations</button><button class="b" type="button" id="openAll">Open all steps</button><button class="b" type="button" id="closeAll">Close all steps</button><button class="b" type="button" id="resetAll">Clear my ticks</button></div>
  </div>
 </section>
 
@@ -2370,7 +2371,7 @@ const PLAYERS=[...document.querySelectorAll('.player')].map(el=>{const p=new Pla
 /* ---------- autoplay toggle ---------- */
 {const ab=document.getElementById('autoAll');let auto=store.get('auto',false);
  const startP=p=>{if(!p.play){if(p.t>=p.S.dur-0.01)p.t=0;p.toggle()}};
- const show=()=>{ab.textContent='Autoplay animations: '+(auto?'On':'Off');ab.setAttribute('aria-pressed',String(auto));ab.classList.toggle('pri',auto)};
+ const show=()=>{ab.innerHTML='Autoplay animations <span class="tgl'+(auto?' on':'')+'" aria-hidden="true"><i></i></span>';ab.setAttribute('aria-pressed',String(auto));ab.classList.toggle('pri',auto)};
  PLAYERS.forEach(p=>{const ld=p.load.bind(p);p.load=i=>{ld(i);if(auto&&p.vis)startP(p)}});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const p=PLAYERS.find(q=>q.el===e.target);if(!p)return;p.vis=e.isIntersecting;
    if(!auto)return;if(e.isIntersecting)startP(p);else if(p.play)p.toggle()}),{threshold:0.45});
