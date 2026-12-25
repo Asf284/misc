@@ -371,7 +371,8 @@ details.notr::details-content{transition:none!important}
 
 /* Step 7 practice panel: its own violet look so it stands apart from everything else */
 :root{--qz:light-dark(#6d28d9,#b794ff);--qzbg:light-dark(#f5f0ff,#1f1830);--qzln:light-dark(#c9b5f5,#4b3a78)}
-.quiz{position:relative;margin:22px 0;padding:18px 18px 16px;border-radius:18px;background:var(--qzbg);border:2px solid var(--qz);box-shadow:0 0 0 5px color-mix(in srgb,var(--qz) 14%,transparent),0 14px 30px -16px color-mix(in srgb,var(--qz) 60%,transparent)}
+/* no outer glow: the step's fold-out clips anything drawn outside it, so the glow sits inside the border */
+.quiz{position:relative;margin:22px 0;padding:18px 18px 16px;border-radius:18px;background:var(--qzbg);border:2px solid var(--qz);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--qz) 12%,transparent),inset 0 0 28px color-mix(in srgb,var(--qz) 14%,transparent)}
 .quiz h3{margin:8px 0 4px;color:var(--qz);font-size:1.25em}
 .quiz>p{margin:0 0 10px}
 .qzhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -396,9 +397,21 @@ details.notr::details-content{transition:none!important}
 .qzgate a{color:var(--qz);font-weight:800}
 .qzwarn{margin:12px 0 0;padding:10px 14px;border-radius:12px;font-weight:800;color:light-dark(#fff,#1a1030);background:var(--qz)}
 .quiz.flash{animation:qzf 1.6s ease 2}
-@keyframes qzf{0%,100%{box-shadow:0 0 0 5px color-mix(in srgb,var(--qz) 14%,transparent)}50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--qz) 45%,transparent)}}
+@keyframes qzf{0%,100%{box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--qz) 12%,transparent),inset 0 0 28px color-mix(in srgb,var(--qz) 14%,transparent)}50%{box-shadow:inset 0 0 0 8px color-mix(in srgb,var(--qz) 40%,transparent),inset 0 0 40px color-mix(in srgb,var(--qz) 30%,transparent)}}
 @media(prefers-reduced-motion:reduce){.quiz.flash{animation:none}}
-@media(max-width:700px){.quiz{padding:14px 12px;margin:18px -4px;border-radius:14px}.qzpips button{width:36px;height:36px}}
+@media(max-width:760px){
+ .quiz{padding:12px 10px;margin:16px 0;border-radius:14px;border-width:2px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--qz) 12%,transparent)}
+ .quiz h3{font-size:1.1em;margin:6px 0 2px}.quiz>p{font-size:15px;margin-bottom:8px}
+ .qzprog{gap:6px 10px;margin:4px 0 8px}.qzpips{gap:5px;flex-wrap:nowrap}.qzpips button{width:38px;height:38px}
+ .quiz .card.game{padding:8px;gap:8px;border-radius:12px}
+ .quiz .ptitle{font-size:15.5px;margin:2px 0 0}
+ .quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+ .quiz .opts .b{width:100%;min-height:48px;justify-content:center;text-align:center;padding:8px 6px}
+ .quiz .fb{font-size:14.5px;padding:8px 10px;margin-top:4px}
+ .quiz .ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.quiz .ctrl #lgNext{flex:1 1 auto;min-height:44px}
+ .qzdone,.qzwarn{font-size:14.5px;padding:9px 11px}
+}
+@media(max-width:380px){.qzpips button{width:34px;height:34px;font-size:13px}.quiz{padding:10px 8px}}
 .mkkey ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .mkkey li{display:flex;gap:12px;align-items:flex-start}
 .mkkey .mki{flex:none;width:58px;height:34px;border-radius:6px;border:1px solid var(--line);margin-top:2px}
