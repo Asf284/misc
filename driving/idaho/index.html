@@ -419,6 +419,7 @@ details.notr::details-content{transition:none!important}
 .dvdot{stroke:#f4f4f4;stroke-width:4.5;stroke-linecap:butt}
 .lnkey{list-style:none;padding:0;margin:0;display:grid;gap:8px}.lnkey li{display:flex;gap:12px;align-items:center}
 .lnkey svg{flex:none;width:58px;height:22px;border-radius:5px;border:1px solid var(--line)}
+.sidetip{border:1.5px dashed var(--line)!important}.sidetip .stw{margin:4px 0 6px}.sidetip .stw b{color:var(--rd)}
 </style>
 </head>
 <body>
@@ -931,8 +932,15 @@ details.notr::details-content{transition:none!important}
  <details class="wrap" id="d-parking">
   <summary><span class="ck" aria-hidden="true"></span><span class="step">Step 11</span><span class="sh">Parking: stall, angle, curb, parallel and hills</span><span class="chev" aria-hidden="true"></span></summary>
   <div class="body">
-  <p class="lead">Stall and curb parking are test items; parking more than 18 inches from the curb is a critical error. Parallel parking isn't named in the test list, but practise it. The three parallel methods below use the same moves; each uses a different checkpoint for when to turn.</p>
-  <div class="player" data-s="stall,backout,angle,curb,leave,parachk,para3,para,para2,paraout"></div>
+  <p class="lead">Stall and curb parking are test items; parking more than 18 inches from the curb is a critical error. Parallel parking isn't named in the test list, but practise it. Two back-in methods are below; use whichever works for you.</p>
+  <div class="player" data-s="stall,backout,angle,curb,leave,parachk,para,para2,paraout"></div>
+  <div class="card sidetip"><h3>Side tip: nose-in to hold a spot</h3><p class="stw"><b>Not for the road test. Needs a big gap.</b> Driving schools and examiners teach the back-in methods above. This is for a long space you don't want someone to take while you set up.</p><ol>
+   <li>Pull up with your passenger mirror level with the front of the car behind the gap.</li>
+   <li>Turn full right and creep forward until your driver-side mirror reaches the line of the parked cars.</li>
+   <li>Turn full left, still forward, until your passenger mirror lines up with the back of the car in front.</li>
+   <li>Reverse straight until your front lines up with the back of the car in front.</li>
+   <li>Keep reversing and turn right so the back swings in close behind it. Straighten, then make small moves to center.</li>
+  </ol></div>
   <h3>Parking on a hill</h3>
   <p>Point the tires so that if the brakes fail, the car rolls into the curb or off the road, not into traffic.</p>
   <div class="card">
@@ -1094,8 +1102,10 @@ details.notr::details-content{transition:none!important}
    <li><a href="https://apps.itd.idaho.gov/apps/MediaManagerMVC/transporter/2014/082214_Trans/082214_SchoolZones.html">ITD: School zones require lower speeds</a></li>
    <li><a href="https://ktvb.com/article/traffic/achd-school-zone-flashers/277-e524c691-de79-434d-b010-4730f0d2df53">KTVB: ACHD school zone flashers (20 mph)</a></li>
    <li><a href="https://www.modot.org/recovering-skid">MoDOT: recovering from a skid (gas, steering, ABS braking)</a></li>
-   <li><a href="https://oer.pressbooks.pub/orpcplaybookr3/chapter/__unknown__-41/">Oregon driver education playbook: parking reference points</a></li>
    <li><a href="https://mwg.aaa.com/via/car/how-to-parallel-park">AAA: how to parallel park (45° and mirror references)</a></li>
+   <li><a href="https://dds.georgia.gov/node/34941">Georgia DDS: parking lessons (rear wheel at its bumper start)</a></li>
+   <li><a href="https://www.carsguide.com.au/urban/hacks/foolproof-parallel-parking-59605">carsguide: foolproof parallel parking (corner of the car behind in your mirror)</a></li>
+   <li><a href="https://drivingtesttips.biz/parallel-parking-reference-points.html">drivingtesttips: parallel parking reference points (window and mirror cues)</a></li>
    <li><a href="https://mutcd.fhwa.dot.gov/HTM/2009/part3/part3a.htm">MUTCD Chapter 3A: what solid, dashed and dotted lines mean</a></li>
    <li><a href="https://mutcd.fhwa.dot.gov/HTM/2009/part3/part3c.htm">MUTCD Chapter 3C: roundabout markings (yield lines, edge lines, lane lines, crosswalks, lane arrows)</a></li>
    <li><a href="https://itd.idaho.gov/news/slow-down-move-over-save-a-life/">ITD: Slow down, move over</a></li>
@@ -2160,43 +2170,38 @@ SC.para.tab='Parallel: classic';SC.para.title='Parallel parking: the classic ref
 /* ---------- more ways to parallel park ---------- */
 const STREET=road(90,210)+R(0,210,400,40,'sw')+L(0,210,400,210,'ce')+dblH(130,0,400);
 const parked2=()=>[{type:'car',c:G2,at:[80,201.5,0]},{type:'car',c:RED,at:[170,201.5,0]}];
-/* parallel parking: three checkpoint systems, all the same back-in. Markers show each checkpoint on the map. */
+/* parallel parking: two back-in methods. Markers show each checkpoint on the map. */
 const MKC='#e5383b';
 const mkL=(x1,y1,x2,y2,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${MKC}" stroke-width="1.6"${dash?' stroke-dasharray="4 3"':''} stroke-linecap="round"/>`;
 const mkT=(x,y,s,anc)=>{const w=s.length*4.6+8,x0=anc==='end'?x-w:anc==='start'?x:x-w/2;return `<rect x="${x0}" y="${y-8}" width="${w}" height="11" rx="3" fill="${MKC}"/><text x="${x0+w/2}" y="${y}" text-anchor="middle" font-size="7.4" font-weight="700" fill="#fff" font-family="Overpass,system-ui">${s}</text>`};
 const mkBox=(x1,y1,x2,y2)=>`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="none" stroke="${MKC}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
-const PP3='M-20,183 H170 L163,183 A10,10 0 0 0 155.93,185.93 L143.27,198.57 A10,10 0 0 1 136.2,201.5 L120,201.5 L125,201.5';
-const PPK=()=>[[0,0],[2.6,190,'o'],[3.4,190],[3.9,197,'ir'],[4.8,204.85,'r'],[5.1,204.85],[6.1,222.73,'ior'],[6.4,222.73],[7.5,246.78,'ior'],[7.9,246.78],[8.6,251.8,'io']];
-const mkBump=[2.6,3.9,mkL(157,168,157,210,1)+mkT(157,164,'Back bumpers even')];
-const mkClear=[6.0,6.6,mkL(157,176,157,210,1)+mkT(157,172,'Front clears its bumper: full left')];
-const mkDone=t0=>[t0,99,mkBox(106,193,144,210)+mkT(125,222,'Parked: within 18 in of the curb')];
-const ppSteps=(cue)=>[[0,'Signal right. Pull up beside the car in front of the space, about 2 to 3 feet away.','Slow to 5 mph','Straight','wt'],
-  [2.6,'Stop with your back bumper even with its back bumper. Shift to reverse.','0 mph','Straight','wt'],
-  [3.4,'Look over your right shoulder and back slowly. As your back wheels pass its bumper, turn the wheel all the way right.','2–3 mph','Full right','wt'],
-  [4.8,cue,'1–2 mph','Straighten','wt'],
-  [5.1,'Back straight until your front bumper clears the back bumper of the car in front.','2–3 mph','Straight','wt'],
-  [6.4,'Turn the wheel all the way left and back in until you\'re parallel to the curb.','1–2 mph','Full left','wt'],
-  [7.9,'Stop before the car behind. Shift to D, straighten and pull forward to center, within 18 inches of the curb. Then shift to P.','Creep','Straighten','id']];
-/* 1. back bumpers even + corner in the left mirror (driver-ed reference points) */
-SC.para3={tab:'Parallel: corner in mirror',title:'Parallel parking: back bumpers even, then the corner in your mirror',dur:8.6,bg:STREET,
- actors:[...parked2(),{you:1,c:YOU,g:1,p:PP3,k:PPK(),s:[[0.4,8.6,'R']]}],
- marks:[mkBump,[4.5,5.2,mkL(147,186,93,208)+`<circle cx="93" cy="208" r="2.6" fill="${MKC}"/>`+mkT(118,182,'Its corner in your left mirror: straighten')],mkClear,mkDone(7.9)],
- steps:ppSteps('Stop turning when the curbside front corner of the car behind shows in your left mirror. Straighten the wheel.')};
-/* 2. the 45-degree method */
-SC.para.notes=[];SC.para.tab='Parallel: 45° method';SC.para.title='Parallel parking: the 45° method';SC.para.dur=8.6;
-SC.para.actors=[...parked2(),{you:1,c:YOU,g:1,p:PP3,k:PPK(),s:[[0.4,8.6,'R']]}];
-SC.para.marks=[mkBump,[4.8,6.1,mkL(126,191.5,174,191.5,1)+mkL(137.5,205,163,178.5)+`<path d="M162,191.5 A12.5,12.5 0 0 0 158.4,182.7" fill="none" stroke="${MKC}" stroke-width="1.6"/>`+mkT(178,184,'45°')],mkClear,mkDone(7.9)];
-SC.para.steps=ppSteps('Stop turning when your car is at about a 45° angle to the curb. Straighten the wheel.');
-/* 3. the mirror method (two moves) */
-SC.para2={tab:'Parallel: mirror method',title:'Parallel parking: the two-move mirror method',dur:7.2,bg:STREET,
- actors:[...parked2(),{you:1,c:YOU,g:1,p:'M-20,183 H154 C134,183 138,201.5 116,201.5 L125,201.5',k:[[0,0],[2.4,174,'o'],[3.2,174],[6,222,'ior'],[6.4,222],[7.2,231,'io']],s:[[0.3,7.2,'R']]}],
- marks:[[2.4,3.4,mkL(157,166,157,210,1)+`<circle cx="158" cy="175.5" r="2.4" fill="${MKC}"/>`+mkT(157,162,'Your mirror even with its back bumper')],
-  [4.4,5.4,mkL(130.5,187.5,93,198)+`<circle cx="93" cy="198" r="2.6" fill="${MKC}"/>`+mkT(112,180,'Its headlights in your left mirror: full left')],mkDone(6.4)],
+const mkDone=(t0,cx)=>[t0,99,mkBox(cx-19,193,cx+19,210)+mkT(cx,222,'Parked: within 18 in of the curb')];
+/* Method 1: passenger-window reference. Start options: back bumpers even, or its bumper at the middle of your rear wheel. */
+SC.para.notes=[];SC.para.tab='Parallel: window method';SC.para.title='Parallel parking: the passenger-window method';SC.para.dur=8.5;
+SC.para.actors=[...parked2(),{you:1,c:YOU,g:1,p:'M-20,183 H170 C148,183 142,201.5 118,201.5 L125,201.5',k:[[0,0],[2.6,190,'o'],[3.4,190],[5.4,218,'ir'],[5.8,218],[7.4,246.11,'or'],[7.8,246.11],[8.5,253.11,'io']],s:[[0.4,8.5,'R']]}];
+SC.para.marks=[[2.6,3.4,mkL(157,170,157,210,1)+mkT(157,166,'Back bumpers even')+`<rect x="152" y="176.5" width="26" height="13" rx="3" fill="none" stroke="${MKC}" stroke-width="1.2" stroke-dasharray="2 2"/>`+mkT(208,232,'Or: its bumper at your rear wheel')+mkL(157,212,186,224,1)],
+ [5.3,5.9,mkL(142,189.8,157,201.5)+`<circle cx="150.7" cy="196.2" r="2.4" fill="#fff" stroke="${MKC}" stroke-width="1.4"/><circle cx="157" cy="201.5" r="2.6" fill="${MKC}"/>`+mkT(150,172,'Its plate in the middle of your passenger window: full left')],
+ mkDone(7.8,125)];
+SC.para.steps=[[0,'Signal right and pull up beside the car in front of the space, about 2 to 3 feet away.','Slow to 5 mph','Straight','wt'],
+  [2.6,'Stop in either spot: back bumpers even, or its back bumper level with the middle of your rear wheel. Both work. Shift to reverse.','0 mph','Straight','wt'],
+  [3.4,'Look over your right shoulder. Turn the wheel one full turn right and let the car creep back on the brake.','Creep','One turn right','wt'],
+  [5.4,'When the middle of its back end (the badge or number plate) shows in the middle of your front passenger window, turn the wheel all the way left.','Creep','Full left','wt'],
+  [5.8,'Keep creeping back. The car swings level and slides into the space.','Creep','Full left','wt'],
+  [7.8,'Stop before the car behind. Straighten, then make small moves forward or back to center, within 18 inches of the curb. Shift to P.','Creep','Straighten','id']];
+/* Method 2: the standard 45-degree method, all in reverse */
+SC.para2={tab:'Parallel: 45° method',title:'Parallel parking: the 45° method',dur:8.1,bg:STREET,
+ actors:[...parked2(),{you:1,c:YOU,g:1,p:'M-20,183 H153 A10,10 0 0 0 145.93,185.93 L133.27,198.57 A10,10 0 0 1 126.2,201.5 L118,201.5 L125,201.5',k:[[0,0],[2.4,173,'o'],[3.2,173],[4.2,180.85,'ir'],[4.5,180.85],[5.6,198.74,'r'],[5.9,198.74],[7.0,214.8,'or'],[7.4,214.8],[8.1,221.8,'io']],s:[[0.3,8.1,'R']]}],
+ marks:[[2.4,3.2,mkL(157,170,157,210,1)+`<circle cx="157" cy="189.5" r="2.4" fill="${MKC}"/>`+mkT(157,166,'Passenger mirror at its back bumper')],
+  [4.2,5.6,mkL(126,189,170,189,1)+mkL(135,201,158,178)+`<path d="M158,189 A12,12 0 0 0 154.5,180.5" fill="none" stroke="${MKC}" stroke-width="1.6"/>`+mkT(174,182,'45°')+mkL(136,185,93,197)+`<circle cx="93" cy="197" r="2.6" fill="${MKC}"/>`+mkT(100,232,'Headlights behind in your left mirror: straighten')],
+  [5.6,6.2,mkL(157,176,157,210,1)+mkT(157,172,'Front clears its bumper: full left')],mkDone(7.4,125)],
  steps:[[0,'Signal right and pull up beside the car in front of the space, about 2 to 3 feet away.','Slow to 5 mph','Straight','wt'],
-  [2.4,'Stop when your side mirror lines up with its back bumper. Shift to reverse.','0 mph','Straight','wt'],
-  [3.2,'Look back over your right shoulder, turn the wheel all the way right, and back slowly.','2–3 mph','Full right','wt'],
-  [4.6,'When the headlights of the car behind appear in the middle of your left mirror, turn the wheel all the way left and keep backing.','1–2 mph','Full left','wt'],
-  [6.4,'Stop before the car behind, shift to D, straighten the wheel, and pull forward to center, within 18 inches of the curb. Then shift to P.','Creep','Straighten','id']]};
+  [2.4,'Stop when your passenger-side mirror lines up with its back bumper. Shift to reverse.','0 mph','Straight','wt'],
+  [3.2,'Look over your right shoulder, turn the wheel all the way right and back slowly.','2–3 mph','Full right','wt'],
+  [4.2,'Stop turning when the headlights (front corner) of the car behind show in your driver-side mirror, at about 45°. Straighten the wheel.','1–2 mph','Straighten','wt'],
+  [4.5,'Back straight until your front clears the back bumper of the car in front.','2–3 mph','Straight','wt'],
+  [5.9,'Still in reverse, turn the wheel all the way left so the front swings in until you\'re parallel to the curb.','1–2 mph','Full left','wt'],
+  [7.4,'Straighten, then make small moves forward or back to center, within 18 inches of the curb. Shift to P.','Creep','Straighten','id']]};
+delete SC.para3;
 
 SC.paraout={tab:'Leaving a parallel spot',title:'Pulling out of a parallel space',dur:5.8,bg:STREET,
  actors:[...parked2(),{type:'car',c:G1,p:'M-40,183 H460',k:[[0.6,0],[2.6,500]]},
