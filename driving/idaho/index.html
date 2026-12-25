@@ -786,7 +786,7 @@ const plen=d=>{mp.setAttribute('d',d);return mp.getTotalLength()};
 const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"/>`;
 const L=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
 const GROUND='<rect width="400" height="300" class="gr"/>';
-const WS=(x,y,inner,s=0.46)=>`<g transform="translate(${x-32*s} ${y-32*s}) scale(${s})"><rect x="12" y="12" width="40" height="40" transform="rotate(45 32 32)" fill="#ffc20e" stroke="#1d1f22" stroke-width="2"/><g stroke="#1d1f22" stroke-width="3.2" fill="none" stroke-linecap="round">${inner}</g></g>`;
+const WS=(x,y,inner,s=0.46)=>`<g transform="translate(${x-32*s} ${y-32*s}) scale(${s})"><rect x="12" y="12" width="40" height="40" transform="rotate(45 32 32)" fill="#ffc20e" stroke="#1d1f22" stroke-width="2"/><g stroke="#1d1f22" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">${inner}</g></g>`;
 const BSL='<polygon points="1,-7.5 -40,-11 -26,-31" class="bs"/>',BSR='<polygon points="1,7.5 -40,11 -26,31" class="bs"/>';
 const NZT='<polygon points="32,-7 58,-15 58,15 32,7" class="bs"/><polygon points="24,-9 -18,-10 -6,-27" class="bs"/><polygon points="24,9 -36,10 -16,44" class="bs"/><polygon points="-32,-8 -32,8 -84,20 -84,-20" class="bs"/>';
 const dblH=(y,x1,x2)=>L(x1,y-1.6,x2,y-1.6,'ly')+L(x1,y+1.6,x2,y+1.6,'ly');
@@ -1317,7 +1317,7 @@ SC.yld={tab:'Yield sign',title:'Yield sign: slow down, stop only if needed',dur:
 /* crosswalk pedestrian */
 SC.ped={tab:'Crosswalk',title:'Person in a crosswalk',dur:7.4,
  bg:road(110,190)+dblH(150,0,244)+dblH(150,262,400)+zebraX(250,12,110,190)+R(0,96,400,14,'sw')+R(0,190,400,14,'sw')+
-  WS(226,212,'<circle cx="32" cy="20" r="4" fill="#1d1f22"/><path d="M32,25 V38 M32,38 L26,48 M32,38 L38,48 M24,30 H40"/>',0.44),
+  WS(226,212,'<circle cx="33" cy="17" r="3.6" fill="#1d1f22" stroke="none"/><path d="M32,23 L29,34 L23,46 M29,34 L35,40 L37,47 M31,25 L25,31 M31,25 L37,31" stroke-width="3.6"/>',0.44),
  actors:[
   {type:'ped',p:'M256,100 V202',k:[[1.4,0],[5.2,102]]},
   {type:'car',c:G1,p:'M420,130 H-20',k:[[0,0],[1.4,90],[2.6,148,'o'],[5.6,148],[7.4,440,'i']]},
@@ -1330,7 +1330,7 @@ SC.ped={tab:'Crosswalk',title:'Person in a crosswalk',dur:7.4,
 /* lane ending */
 SC.lend={tab:'Lane ends',title:'Your lane ends: merge like a zipper',dur:5.8,
  bg:(()=>{let s=GROUND+R(0,110,400,40,'as')+R(0,150,200,40,'as')+`<polygon points="200,150 200,190 290,150" class="as"/>`+L(0,110,400,110,'ce')+L(0,190,200,190,'ce')+L(200,190,290,150,'ce')+L(290,150,400,150,'ce')+L(0,150,170,150,'ld');
-  s+=WS(130,214,'<path d="M24,46 V18 M40,46 V34 Q40,26 32,20"/>',0.5);return s})(),
+  s+=WS(130,214,'<path d="M24,48 V16 M42,48 V38 L33,27 V16"/>',0.5);return s})(),
  actors:[
   {type:'car',c:RED,p:'M-80,130 H500',k:[[0,140],[5.8,596]]},
   {type:'car',c:G1,p:'M-80,130 H500',k:[[0,0],[5.8,371]]},
@@ -1980,6 +1980,24 @@ SC.breakdown.steps=[[0,'A warning light, a strange noise, or the car loses power
  [4.8,'Call 911 or roadside help. Don\'t stand behind or beside your car: passing traffic comes very close, very fast.','0 mph','—','wt'],
  [5.8,'If there\'s a guardrail or open ground, get out on the passenger side (away from traffic) and wait behind the guardrail, well away from the car.','—','—','wt'],
  [8,'If there\'s nowhere safe to wait, stay in your seat with your seat belt on until help arrives.','—','—','wt']];
+
+/* ---------- flaggers at both ends take turns ---------- */
+SC.work={tab:'Flagger, one lane open',title:'Work zone: two flaggers take turns on one open lane',dur:11,
+ bg:oneLaneBg(),
+ actors:[
+  {type:'flag',at:[150,206,0],ph:[[0,'stop'],[5.2,'slow']]},
+  {type:'flag',at:[362,94,0],ph:[[0,'slow'],[4.4,'stop']]},
+  {type:'car',c:G1,p:'M440,130 H-20',k:[[0.3,0],[4,460]]},
+  {type:'car',c:RED,p:'M440,130 H-20',k:[[1,0],[4.6,460]]},
+  {type:'car',c:G2,p:'M440,130 H-20',k:[[5,0],[6.2,40,'o'],[11,40]]},
+  {type:'car',c:'#8b6f4e',p:'M-20,170 H185 C210,170 210,130 235,130 H300 C325,130 325,170 350,170 H460',k:[[0,0],[1.6,95],[2.4,113,'o'],[5.9,113],[11,470]]},
+  {you:1,c:YOU,g:1,p:'M-20,170 H185 C210,170 210,130 235,130 H300 C325,130 325,170 350,170 H460',k:[[0,0],[1.4,130],[2,148,'o'],[5.4,148],[11,514.7]]}],
+ notes:[[0.2,5.2,256,236,'Your side: STOP. Far side: SLOW',true],[5.3,11,256,236,'Your side: SLOW. Far side: STOP']],
+ steps:[[0,'One lane is closed for work. A flagger stands at each end of the work area, and the two take turns.','Slowing','Straight','wt'],
+  [1.4,'Your flagger shows STOP: stop well back and wait. The far flagger shows SLOW, so oncoming traffic uses the open lane.','0 mph','Straight','wt'],
+  [4.4,'Once the last oncoming car is through, the far flagger turns to STOP and holds that side.','0 mph','Straight','wt'],
+  [5.4,'Your flagger turns to SLOW. Go slowly through the open lane, crossing the center line around the work area.','5–15 mph','Small move left','wt'],
+  [7.6,'Both directions share the one open lane, one direction at a time. Past the cones, move back to your side and keep the work-zone speed.','Work-zone speed','Small move right','wt']]};
 /* ---------- turns on red, motorcycles ---------- */
 SC.rightred={tab:'Right on red',title:'Right turn on a red light',dur:8,bg:X1({sig:'r'}),
  actors:[
@@ -2042,7 +2060,7 @@ const NM={
  merge:['Entering the freeway','Entering the freeway: acceleration lane and merging'],
  exit:['Exiting the freeway','Exiting the freeway: deceleration lane'],
  pass:['Passing on a two-lane road',null],
- work:['Flagger, one lane open','Work zone: a flagger controls one open lane'],
+ work:['Flaggers, one lane open','Work zone: two flaggers take turns on one open lane'],
  stall:['Stall parking (90°)','Stall parking (90-degree), pulling in forward'],
  backout:['Backing out of a stall',null],
  angle:['Angle parking',null],
@@ -2205,20 +2223,20 @@ document.getElementById('dash').innerHTML=[
  ['#2a6bff','High beams (blue)','Your high beams are on. Dim them for other cars.']
 ].map(([c,n,t])=>`<div><i style="background:${c}"></i><span><b>${n}</b>${t}</span></div>`).join('');
 bars('practice',[['1. Empty parking lot',10,'Starts, stops, turns',1],['2. Quiet neighborhood',25,'Stop signs, right turns',1],['3. Light-traffic streets',40,'Signals, left turns, lanes',1],['4. Busier roads',55,'Multi-lane, roundabouts',1],['5. Highway and freeway',70,'Merging, exits',1],['6. Night and bad weather',80,'With an experienced driver',1],['7. Practice test route',90,'Drive it like the test',1]],90,'');
-const sg=(inner,shape)=>`<svg viewBox="0 0 64 64" aria-hidden="true">${shape==='r'?'<circle cx="32" cy="32" r="28" fill="#ffc20e" stroke="#1d1f22" stroke-width="2"/>':'<rect x="12" y="12" width="40" height="40" transform="rotate(45 32 32)" fill="#ffc20e" stroke="#1d1f22" stroke-width="2"/>'}<g stroke="#1d1f22" stroke-width="3.2" fill="none" stroke-linecap="round">${inner}</g></svg>`;
+const sg=(inner,shape)=>`<svg viewBox="0 0 64 64" aria-hidden="true">${shape==='r'?'<circle cx="32" cy="32" r="28" fill="#ffc20e" stroke="#1d1f22" stroke-width="2"/>':'<rect x="12" y="12" width="40" height="40" transform="rotate(45 32 32)" fill="#ffc20e" stroke="#1d1f22" stroke-width="2"/>'}<g stroke="#1d1f22" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
 document.getElementById('signs').innerHTML=[
- [sg('<path d="M24,46 V18 M40,46 V34 Q40,26 32,20"/>'),'Lane ends / merge left'],
- [sg('<path d="M26,46 V18 M38,46 V30 Q38,24 42,20"/>'),'Added lane'],
- [sg('<path d="M32,46 V30 M20,30 H44"/>'),'T (3-way) intersection'],
+ [sg('<path d="M24,48 V16 M42,48 V38 L33,27 V16"/>'),'Lane ends / merge left'],
+ [sg('<path d="M26,48 V19 M21,24 L26,18 L31,24 M42,48 Q36,42 36,33 V21 M31,26 L36,20 L41,26"/>'),'Added lane'],
+ [sg('<path d="M32,48 V24 M17,24 H47"/>'),'T (3-way) intersection'],
  [sg('<path d="M32,48 V16 M18,32 H46"/>'),'Crossroad'],
  [sg('<rect x="26" y="16" width="12" height="30" rx="2" fill="#1d1f22"/><circle cx="32" cy="22" r="3" fill="#ff3b30" stroke="none"/><circle cx="32" cy="31" r="3" fill="#ffc20e" stroke="none"/><circle cx="32" cy="40" r="3" fill="#2fd36b" stroke="none"/>'),'Signal ahead'],
- [sg('<path d="M26,48 V32 Q26,26 32,22 Q38,26 38,32 V48"/>'),'Divided highway ends'],
- [sg('<path d="M22,44 L22,32 Q22,26 30,26 L40,26 L44,22 M24,26 L22,20 M38,44 V32 M28,44 V32"/>'),'Animal crossing / open range'],
- [sg('<path d="M18,44 L32,24 L46,44"/>'),'Hill'],
- [sg('<path d="M24,40 Q28,34 24,28 M32,40 Q36,34 32,28 M40,40 Q44,34 40,28"/>'),'Slippery when wet'],
- [sg('<path d="M24,18 V46 M40,46 V18 M20,24 L24,18 L28,24 M36,40 L40,46 L44,40"/>'),'Two-way traffic'],
- [sg('<path d="M20,20 L44,44 M44,20 L20,44"/><text x="32" y="60" font-size="1" fill="none"></text>','r'),'Railroad crossing ahead'],
- [sg('<circle cx="32" cy="20" r="4" fill="#1d1f22"/><path d="M32,25 V38 M32,38 L26,48 M32,38 L38,48 M24,30 H40"/>'),'Pedestrian crossing']
+ [sg('<path d="M19,48 Q19,34 26,28 V16 M45,48 Q45,34 38,28 V16"/><path d="M28,48 Q28,38 32,34 Q36,38 36,48 Z" fill="#1d1f22" stroke="none"/>'),'Divided highway ends'],
+ [sg('<ellipse cx="29" cy="34" rx="10" ry="4.5" fill="#1d1f22" stroke="none"/><path d="M36,32 L42,24 L47,24 L45,27 L40,29 Z" fill="#1d1f22" stroke-width="1"/><path d="M22,37 L19,46 M26,38 L25,46 M33,38 L35,46 M37,36 L41,44 M20,32 L17,29" stroke-width="2.4"/><path d="M42,24 L39,17 M40,20 L37,18 M43,24 L46,17 M45,20 L48,18" stroke-width="1.6"/>'),'Deer crossing'],
+ [sg('<path d="M16,37 L48,46 H16 Z" fill="#1d1f22" stroke="none"/><g transform="translate(31 40) rotate(15)" stroke="none" fill="#1d1f22"><rect x="-11" y="-10" width="14" height="8"/><path d="M4,-2 V-8 H8 L11,-5 V-2 Z"/><circle cx="-7" cy="-1" r="2"/><circle cx="7" cy="-1" r="2"/></g>'),'Hill'],
+ [sg('<rect x="22" y="21" width="20" height="9" rx="3" fill="#1d1f22" stroke="none"/><path d="M25,21 L28,16 H36 L39,21 Z" fill="#1d1f22" stroke="none"/><path d="M27,33 C22,38 32,41 27,47 M37,33 C32,38 42,41 37,47" stroke-width="2.4"/>'),'Slippery when wet'],
+ [sg('<path d="M40,46 V19 M35,25 L40,18 L45,25 M24,18 V45 M19,39 L24,46 L29,39"/>'),'Two-way traffic'],
+ [sg('<path d="M21,15 L43,49 M43,15 L21,49"/><g fill="#1d1f22" stroke="none" font-family="Arial,system-ui,sans-serif" font-weight="800" font-size="12" text-anchor="middle"><text x="15" y="36.5">R</text><text x="49" y="36.5">R</text></g>','r'),'Railroad crossing ahead'],
+ [sg('<circle cx="33" cy="17" r="3.6" fill="#1d1f22" stroke="none"/><path d="M32,23 L29,34 L23,46 M29,34 L35,40 L37,47 M31,25 L25,31 M31,25 L37,31" stroke-width="3.6"/>'),'Pedestrian crossing']
 ].map(([v,n])=>`<figure>${v}<figcaption>${n}</figcaption></figure>`).join('');
 
 /* ---------- blind spot diagram ---------- */
