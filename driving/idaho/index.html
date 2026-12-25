@@ -185,7 +185,7 @@ nav a.cn{background:color-mix(in srgb,var(--rd) 14%,var(--bg));color:var(--rd)}
 .signs svg{width:64px;height:64px;display:block;margin:0 auto 4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .bsk{color:#e0218a}
-#autoAll,#loopAll{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--mut);border-radius:999px;margin-right:8px;position:relative}#loopAll::after{content:'';position:absolute;right:-9px;top:15%;height:70%;border-right:1px solid var(--mut);opacity:.5}#autoAll.on,#loopAll.on{border-color:#1d9a52;background:color-mix(in srgb,#1d9a52 18%,var(--bg))}.tgl{display:inline-block;width:38px;height:22px;border-radius:11px;background:light-dark(#9aa1a8,#5d646b);position:relative;transition:background .2s}.tgl i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:left .2s}#autoAll.on .tgl,#loopAll.on .tgl{background:#1d9a52}#autoAll.on .tgl i,#loopAll.on .tgl i{left:19px}.tst{min-width:2.2em;text-align:left;font-weight:800;color:var(--mut)}#autoAll.on .tst,#loopAll.on .tst{color:light-dark(#1d7a45,#4fd08a)}
+#autoAll{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--mut);border-radius:999px;margin-right:14px;position:relative}#autoAll::after{content:'';position:absolute;right:-9px;top:15%;height:70%;border-right:1px solid var(--mut);opacity:.5}#autoAll.on{border-color:#1d9a52;background:color-mix(in srgb,#1d9a52 18%,var(--bg))}.tgl{display:inline-block;width:38px;height:22px;border-radius:11px;background:light-dark(#9aa1a8,#5d646b);position:relative;transition:background .2s}.tgl i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:left .2s}#autoAll.on .tgl{background:#1d9a52}#autoAll.on .tgl i{left:19px}.tst{min-width:2.2em;text-align:left;font-weight:800;color:var(--mut)}#autoAll.on .tst{color:light-dark(#1d7a45,#4fd08a)}
 
 /* ===== clean map theme ===== */
 :root{--you:light-dark(#1a73e8,#4f8fff);--gr:light-dark(#eef0ec,#1a1e23);--asp:light-dark(#ffffff,#3a4149);--sw:light-dark(#f7f8f6,#2b3037);
@@ -294,8 +294,7 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
 .hz .hzrear3{fill:light-dark(#4c5983,#1c2335)}.hz .hzstitch{stroke:rgba(255,255,255,.14);stroke-width:3;stroke-linecap:round}.hz .hzfloor{fill:light-dark(#2a3352,#111624)}.hz .hzbeard{fill:#2b1d16;opacity:.9}.hz .hzknk1{fill:#b4764d}.hz .hzknk2{fill:#e4a882}
 .hz .hzwheel{stroke-width:17}
 .hz .hzedge{stroke:rgba(255,255,255,.85);stroke-width:1.4}.hz .hzcl{fill:#ffd23f}.hz .hzneck{fill:#000;opacity:.12}.hz .hzleaf{fill:light-dark(#2fae55,#2a8a4e)}.hz .hztrunk{fill:light-dark(#8a5a3c,#6b4a34)}
-#loopAll{margin-right:14px}
-#loopAll{margin-right:14px}
+#openAll,#closeAll{display:inline-flex;align-items:center;gap:7px}.bico{width:16px;height:16px;flex:none}.bico path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -408,7 +407,7 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
   <div class="prog"><i id="progbar"></i></div>
   <p class="lead">Open a step, watch the animations, then tick it off. Your ticks are saved on this device.</p>
   <ul class="todo" id="todo"></ul>
-  <div class="ctrl"><button class="b" type="button" id="autoAll" aria-pressed="false">Autoplay animations</button><button class="b" type="button" id="loopAll" aria-pressed="false">Replay</button><button class="b" type="button" id="openAll">Expand all steps</button><button class="b" type="button" id="closeAll">Collapse all steps</button><button class="b" type="button" id="resetAll">Clear my ticks</button></div>
+  <div class="ctrl"><button class="b" type="button" id="autoAll" aria-pressed="false">Autoplay animations</button><button class="b" type="button" id="openAll"><svg class="bico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,3.5 L8,7 L12,3.5 M4,9 L8,12.5 L12,9"/></svg>Expand all steps</button><button class="b" type="button" id="closeAll"><svg class="bico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,7 L8,3.5 L12,7 M4,12.5 L8,9 L12,12.5"/></svg>Collapse all steps</button><button class="b" type="button" id="resetAll">Clear my ticks</button></div>
  </div>
 </section>
 
@@ -2799,11 +2798,9 @@ PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySele
   const iw=new IntersectionObserver(es=>es.forEach(e=>{const w=AW.find(q=>q.el===e.target);if(!w)return;w.vis=e.isIntersecting;
    if(!auto)return;if(e.isIntersecting)w.play();else w.pause()}),{threshold:0.3});
   AW.forEach(w=>iw.observe(w.el))}
- /* Replay switch: when on, an animation that finishes waits a moment, then plays again (the next tab or case, wrapping round) */
- const lb=document.getElementById('loopAll');let loop=store.get('loop',true);
- const showL=()=>{lb.innerHTML='Replay <span class="tgl" aria-hidden="true"><i></i></span><b class="tst">'+(loop?'On':'Off')+'</b>';lb.setAttribute('aria-pressed',String(loop));lb.classList.toggle('on',loop)};
- lb.onclick=()=>{loop=!loop;store.set('loop',loop);showL()};showL();
- setInterval(()=>{if(!loop)return;const now=Date.now();
+ /* Autoplay also replays: when on, an animation that finishes waits a moment, then plays again (the next tab or case, wrapping round) */
+
+ setInterval(()=>{if(!auto)return;const now=Date.now();
   PLAYERS.forEach(p=>{if(!p.vis||p.play||p.t<p.S.dur-0.01){p._fin=0;return}if(!p._fin){p._fin=now;return}if(now-p._fin<1400)return;p._fin=0;
    if(p.ids.length>1){p.load(((p.cur||0)+1)%p.ids.length);startP(p)}else startP(p)});
   AW.forEach(w=>{if(!w.vis||w.playing()||!w.done()){w._fin=0;return}if(!w._fin){w._fin=now;return}if(now-w._fin<1400)return;w._fin=0;if(w.next)w.next();if(!w.playing())w.play()})},500);
