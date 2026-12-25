@@ -186,6 +186,60 @@ nav a.cn{background:color-mix(in srgb,var(--rd) 14%,var(--bg));color:var(--rd)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .bsk{color:#e0218a}
 #autoAll{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--mut);border-radius:999px;margin-right:14px;position:relative}#autoAll::after{content:'';position:absolute;right:-9px;top:15%;height:70%;border-right:1px solid var(--mut);opacity:.5}#autoAll.on{border-color:#1d9a52;background:color-mix(in srgb,#1d9a52 18%,var(--bg))}.tgl{display:inline-block;width:38px;height:22px;border-radius:11px;background:light-dark(#9aa1a8,#5d646b);position:relative;transition:background .2s}.tgl i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:left .2s}#autoAll.on .tgl{background:#1d9a52}#autoAll.on .tgl i{left:19px}.tst{min-width:2.2em;text-align:left;font-weight:800;color:var(--mut)}#autoAll.on .tst{color:light-dark(#1d7a45,#4fd08a)}
+
+/* ===== clean map theme ===== */
+:root{--you:light-dark(#1a73e8,#4f8fff);--gr:light-dark(#eef0ec,#1a1e23);--asp:light-dark(#ffffff,#3a4149);--sw:light-dark(#f7f8f6,#2b3037);
+--edge:light-dark(#d0d6dc,#4c545e);--dash:light-dark(#b9c0c8,#8f98a2);--mk:light-dark(#9aa3ad,#c9cdd1);--blk:light-dark(#e0e3e7,#252a31);--park:light-dark(#d2e8cd,#1c2b22);--tree:light-dark(#b9dcb2,#24402e);
+--card:light-dark(#f4f6f8,#171b20);--line:light-dark(#e3e7eb,#2c3238);--yl:#f5b800;--id:light-dark(#1a66d1,#7cb6ff)}
+.lw{stroke:var(--edge);stroke-width:1.6}.ld{stroke:var(--dash);stroke-width:1.6;stroke-dasharray:7 7;stroke-linecap:round}
+.ly{stroke:var(--yl);stroke-width:1.5}.lyd{stroke:var(--yl);stroke-width:1.5}
+.sl{stroke:var(--mk);stroke-width:3}.zb{fill:var(--mk);opacity:.7}.ce{stroke:var(--edge)}
+.ar{fill:var(--mk);opacity:1}
+.hs{fill:var(--blk);stroke:var(--edge)}.rf{fill:light-dark(#cfd5dc,#323840)}
+.isl{fill:var(--park);stroke:var(--edge)}
+.blk{fill:var(--blk)}.park{fill:var(--park)}.tree{fill:var(--tree)}
+.guide{stroke:var(--you);stroke-width:5;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
+.lbl{fill:light-dark(#1d2125,#e9ecef);font-weight:700}.lblw{font-weight:700}
+.nbg{fill:light-dark(#ffffff,#2a2f36);stroke:none;opacity:1}
+.chip{filter:drop-shadow(0 1.5px 2px light-dark(rgba(30,40,60,.25),rgba(0,0,0,.6)))}
+.cb{stroke:rgba(0,0,0,.14);stroke-width:.5;filter:drop-shadow(0 1.2px 1.3px light-dark(rgba(30,40,60,.32),rgba(0,0,0,.65)))}
+.cby{stroke:#fff;stroke-width:1.4}
+.halo{fill:var(--you);opacity:.13}
+/* UI */
+h1,h2{letter-spacing:-.01em}
+header{background:light-dark(#e9f1fc,#151a21);color:var(--ink)}
+header p,.facts span,.herocap{color:var(--mut)}
+.facts b{color:var(--you)}
+.herostage{background:var(--bg);box-shadow:0 6px 24px light-dark(rgba(30,60,110,.14),rgba(0,0,0,.5));border-radius:20px}
+.herostage svg{border-radius:14px}
+header .b,header button{background:var(--you);color:#fff;border-color:var(--you)}
+.step{background:color-mix(in srgb,var(--you) 13%,var(--bg));color:var(--you);border-radius:999px;padding:3px 12px}
+.prog{height:10px;border-radius:5px}.prog i{background:var(--you);border-radius:5px}
+button.b,.ctrl select{border-radius:999px;padding:6px 16px;box-shadow:0 1px 2px light-dark(rgba(20,30,50,.08),rgba(0,0,0,.4))}
+button.b:hover{border-color:var(--you)}
+.tabs button{border-radius:999px;box-shadow:0 1px 2px light-dark(rgba(20,30,50,.06),rgba(0,0,0,.35))}
+.tabs button[aria-selected=true]{background:var(--you);color:#fff;border-color:var(--you)}
+.card,.q,.dash div{border-radius:16px;box-shadow:0 1px 3px light-dark(rgba(20,30,50,.06),rgba(0,0,0,.35))}
+.stage{border-radius:16px;box-shadow:0 3px 14px light-dark(rgba(20,40,80,.12),rgba(0,0,0,.5))}
+.hud span{border-radius:999px}
+.tl{height:6px;border-radius:3px}
+ol.steps button{border-radius:14px}
+ol.steps li.on button{background:color-mix(in srgb,var(--you) 7%,var(--bg))}
+.todo li,.chk label{border-radius:14px;box-shadow:0 1px 2px light-dark(rgba(20,30,50,.05),rgba(0,0,0,.3))}
+.todo input,.chk input,.got input{accent-color:var(--you)}
+.ck{border-color:var(--edge)}
+.isdone .ck{background:var(--you);border-color:var(--you)}
+.tag{border-radius:999px;padding:1px 9px}
+details{border-radius:14px}
+.caution{border-block-width:2px}
+input[type=range]{accent-color:var(--you)}
+.dvw{margin-top:10px;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px light-dark(rgba(20,40,80,.12),rgba(0,0,0,.5))}.dvw svg{display:block;width:100%;height:auto}.dvw[hidden]{display:none}
+.dvsky{fill:light-dark(#cfe3f6,#1d2a3a)}.dvroad{fill:light-dark(#c9ced4,#3a4149)}.dvedge{stroke:#f4f4f4;stroke-width:2}.dvdash{stroke:#f4f4f4;stroke-width:2;stroke-linecap:round}.dvdash2{fill:#22262b}.dvcar{stroke:rgba(0,0,0,.25);stroke-width:.6}
+.vt{display:inline-flex;padding:4px;gap:4px;border-radius:999px;background:var(--card);border:2px solid var(--you);margin-bottom:10px}.vt[hidden]{display:none}
+.vt button{font:inherit;font-weight:800;font-size:15px;min-height:40px;padding:4px 18px;border-radius:999px;border:0;background:transparent;color:var(--you);cursor:pointer}
+.vt button[aria-pressed=true]{background:var(--you);color:#fff;box-shadow:0 2px 6px light-dark(rgba(26,115,232,.35),rgba(0,0,0,.5))}
+.stage[hidden]{display:none}
+@keyframes dvp{0%,100%{opacity:1}50%{opacity:.35}}.dvring{animation:dvp 1s infinite}
 </style>
 </head>
 <body>
@@ -201,7 +255,7 @@ nav a.cn{background:color-mix(in srgb,var(--rd) 14%,var(--bg));color:var(--rd)}
    </div>
   </div>
   <div class="herostage">
-   <svg id="hero" viewBox="0 0 400 300" role="img" aria-label="Animated top-down view of a car yielding, entering a roundabout and turning left"></svg>
+   <svg id="hero" viewBox="0 0 400 300" role="img" aria-label="Animated map view of a car stopping at a stop sign, turning right and changing lanes"></svg>
    <div class="herocap"><span>Blue car = you. Here: a left turn through a roundabout.</span><button class="b" id="heroBtn" type="button">Pause</button></div>
   </div>
  </div>
@@ -425,7 +479,7 @@ nav a.cn{background:color-mix(in srgb,var(--rd) 14%,var(--bg));color:var(--rd)}
   <summary><span class="ck" aria-hidden="true"></span><span class="step">Step 7</span><span class="sh">Lane changes, and when it's safe to switch</span><span class="chev" aria-hidden="true"></span></summary>
   <div class="body">
   <p class="lead">Every lane change follows the same four beats, often taught as S-M-O-G: Signal, Mirrors, Over the shoulder, Go. Idaho asks for at least 5 seconds of signal before a lane change on a highway, and a blind-spot check every time.</p>
-  <div class="player" data-s="lc,lend"></div>
+  <div class="player" data-s="lc,lcr,lend"></div>
   <h3>Blind spots: where drivers can't see <span class="tag twt">Widely taught</span></h3>
   <p>The <b class="bsk">pink zones</b> are blind spots: places a driver can't see in any mirror. Never stay in someone else's pink zone, and check yours with a shoulder look before you move over. A big truck's blind spots (its "No-Zones") are much larger: if you can't see the truck driver's face in their side mirror, they can't see you.</p>
   <div class="card"><svg id="bsSvg" viewBox="0 0 600 190" style="width:100%;height:auto;display:block;border-radius:10px" role="img" aria-label="Blind spots around a car and a truck, shaded pink"></svg></div>
@@ -798,8 +852,8 @@ const oct=(x,y,r)=>{let p=[];for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;
 const stopS=(x,y)=>`<polygon points="${oct(x,y,8)}" fill="#c8261c" stroke="#fff" stroke-width="1.2"/><text x="${x}" y="${y+1.8}" text-anchor="middle" font-size="5" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">STOP</text>`;
 const yieldS=(x,y)=>`<polygon points="${x-8},${y-6} ${x+8},${y-6} ${x},${y+8}" fill="#fff" stroke="#c8261c" stroke-width="2.4"/>`;
 const sigH=(x,y,c)=>`<rect x="${x-4.5}" y="${y-11}" width="9" height="22" rx="2" fill="#1d1f22"/>`+['r','y','g'].map((k,i)=>`<circle cx="${x}" cy="${y-6.5+i*6.5}" r="2.5" fill="${c===k?({r:'#ff3b30',y:'#ffc20e',g:'#2fd36b'})[k]:'#3a3d41'}"/>`).join('')+(c==='ga'?`<path d="M${x+2},${y+6.5} h-4 m0 0 l2,-2 m-2,2 l2,2" stroke="#2fd36b" stroke-width="1.3" fill="none"/>`:'');
-const arrowL=(x,y,r)=>`<g transform="rotate(${r} ${x} ${y})"><path d="M${x-11},${y} H${x} Q${x+6},${y} ${x+6},${y-6} V${y-8}" stroke="#f4f4f4" stroke-width="2.2" fill="none"/><polygon points="${x+6},${y-14} ${x+2},${y-8} ${x+10},${y-8}" fill="#f4f4f4"/></g>`;
-const note=(x,y,t,red)=>{const w=t.length*5.6+12;return `<g><rect x="${x-w/2}" y="${y-9}" width="${w}" height="16" rx="4" class="${red?'rbg':'nbg'}"/><text x="${x}" y="${y+2.8}" text-anchor="middle" class="${red?'lblw':'lbl'}">${esc(t)}</text></g>`};
+const arrowL=(x,y,r)=>`<g transform="rotate(${r} ${x} ${y})"><path d="M${x-11},${y} H${x} Q${x+6},${y} ${x+6},${y-6} V${y-8}" style="stroke:var(--mk)" stroke-width="2.2" fill="none"/><polygon points="${x+6},${y-14} ${x+2},${y-8} ${x+10},${y-8}" fill="#f4f4f4"/></g>`;
+const note=(x,y,t,red)=>{const w=t.length*5.6+14;return `<g class="chip"><rect x="${x-w/2}" y="${y-9.5}" width="${w}" height="17" rx="8.5" class="${red?'rbg':'nbg'}"/><text x="${x}" y="${y+2.8}" text-anchor="middle" class="${red?'lblw':'lbl'}">${esc(t)}</text></g>`};
 const house=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" class="hs"/><rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" rx="1" class="rf" opacity=".55"/>`;
 
 /* single-lane 4-way */
@@ -835,9 +889,10 @@ function actorSVG(a,id){
  if(T==='car'){const l=26,w=13;
   g+=`<polygon class="hlo" points="12,-5 58,-22 58,22 12,5" fill="rgba(255,236,170,.38)" opacity="0"/><polygon class="hhi" points="12,-5 130,-38 130,38 12,5" fill="rgba(255,236,170,.3)" opacity="0"/>`;
   if(a.bs)g+=BSL+BSR;
-  g+=`<rect x="${-l/2}" y="${-w/2}" width="${l}" height="${w}" rx="3.2" style="fill:${a.c||'#8b9299'}" stroke="rgba(0,0,0,.45)" stroke-width=".7"/>`+
-  `<rect x="2.5" y="${-w/2+1.8}" width="4.5" height="${w-3.6}" rx="1.2" fill="rgba(15,25,35,.6)"/><rect x="-10" y="${-w/2+2.2}" width="3.2" height="${w-4.4}" rx="1" fill="rgba(15,25,35,.5)"/>`+
-  `<rect x="-6.5" y="${-w/2+2}" width="8.5" height="${w-4}" rx="1.5" fill="rgba(255,255,255,.14)"/>`+
+  if(a.you)g+=`<circle r="17" class="halo"/>`;
+  g+=`<rect x="${-l/2}" y="${-w/2}" width="${l}" height="${w}" rx="4.6" class="cb${a.you?' cby':''}" style="fill:${a.c||'#8b9299'}"/>`+
+  `<rect x="2.2" y="${-w/2+1.9}" width="5" height="${w-3.8}" rx="1.6" fill="rgba(255,255,255,.55)"/><rect x="-10" y="${-w/2+2.2}" width="3.4" height="${w-4.4}" rx="1.3" fill="rgba(255,255,255,.45)"/>`+
+  `<rect x="-6" y="${-w/2+2}" width="7.5" height="${w-4}" rx="1.6" fill="rgba(0,0,0,.08)"/>`+
   `<rect class="brk" x="${-l/2-.6}" y="${-w/2+.8}" width="1.8" height="3" fill="#ff2a1a" opacity=".35"/><rect class="brk" x="${-l/2-.6}" y="${w/2-3.8}" width="1.8" height="3" fill="#ff2a1a" opacity=".35"/>`+
   `<rect class="rev" x="${-l/2-.6}" y="-1.2" width="1.6" height="2.4" fill="#fff" opacity="0"/>`+
   `<circle class="bL" cx="${l/2-1.3}" cy="${-w/2+1.3}" r="1.9" fill="#ffae00" opacity="0"/><circle class="bL" cx="${-l/2+1.3}" cy="${-w/2+1.3}" r="1.9" fill="#ffae00" opacity="0"/>`+
@@ -938,14 +993,14 @@ class Player{
     const p=o.P.getPointAtLength(d);let q,dx,dy;
     if(seg.mov&&d<o.len-0.7){q=o.P.getPointAtLength(d+0.7);dx=q.x-p.x;dy=q.y-p.y}else if(d>0.7){q=o.P.getPointAtLength(d-0.7);dx=p.x-q.x;dy=p.y-q.y}else{q=o.P.getPointAtLength(d+0.7);dx=q.x-p.x;dy=q.y-p.y}
     ang=Math.atan2(dy,dx);if(seg.rev)ang+=Math.PI;if(a.yaw){const Y=a.yaw;let yv=0;if(t<=Y[0][0])yv=Y[0][1];else if(t>=Y[Y.length-1][0])yv=Y[Y.length-1][1];else for(let n=1;n<Y.length;n++)if(t<=Y[n][0]){yv=Y[n-1][1]+(Y[n][1]-Y[n-1][1])*(t-Y[n-1][0])/(Y[n][0]-Y[n-1][0]);break}ang+=yv*Math.PI/180}x=p.x;y=p.y;brake=seg.brake;rev=seg.rev}
-   o.el.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(ang*180/Math.PI).toFixed(2)})`);if(a.from!=null)o.el.setAttribute('visibility',t<a.from?'hidden':'visible');
+   o.el.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(ang*180/Math.PI).toFixed(2)})`);if(a.from!=null)o.el.setAttribute('visibility',t<a.from?'hidden':'visible');o.wx=x;o.wy=y;o.wa=ang;o.hid=a.from!=null&&t<a.from;
    let sl=0,sr=0,sx=0,emer=0;
    (a.s||[]).forEach(([t0,t1,k])=>{if(t>=t0&&t<=t1){const on=Math.floor((t-t0)*3)%2===0;if(k==='L')sl=on;if(k==='R')sr=on;if(k==='H'){sl=sr=on}if(k==='X')sx=1+(Math.floor((t-t0)*3)%2);if(k==='E')emer=1+(Math.floor(t*6)%2)}});
    o.bl.forEach(e=>e.setAttribute('opacity',sl?1:0));o.br.forEach(e=>e.setAttribute('opacity',sr?1:0));
    o.bx.forEach((e,i)=>e.setAttribute('opacity',sx?((a.type==='rx')?(sx===1?1:.15):(sx===1?1:.25)):0));o.bx2.forEach(e=>e.setAttribute('opacity',sx?(sx===2?1:.15):0));
    if(o.arm)o.arm.setAttribute('opacity',sx?1:0);
    if(o.lr){o.lr.setAttribute('opacity',emer===1?1:.25);o.lb.setAttribute('opacity',emer===2?1:.25)}
-   o.brk.forEach(e=>e.setAttribute('opacity',brake?1:.35));
+   o.brk.forEach(e=>e.setAttribute('opacity',brake?1:.35));o.wb=brake;o.wsl=sl;o.wsr=sr;
    let hl='';(a.hl||[]).forEach(([t0,t1,k])=>{if(t>=t0&&t<=t1)hl=k});o.hlo.forEach(e=>e.setAttribute('opacity',hl==='lo'?1:0));o.hhi.forEach(e=>e.setAttribute('opacity',hl==='hi'?1:0));
    if(a.ph){let st=a.ph[0][1];for(const [pt,ps] of a.ph)if(t>=pt)st=ps;const bk=Math.floor(t*2.5)%2===0,set=(c,v)=>{const e=o.q(c);if(e)e.setAttribute('opacity',v)};
     if(a.type==='sig'){set('.sR',st==='r'?1:.18);set('.sY',st==='y'||(st==='fy'&&bk)?1:.18);set('.sG',st==='g'?1:.18)}
@@ -962,7 +1017,7 @@ class Player{
  }
 }
 /* ---------- scenes ---------- */
-const G1='#8b9299',G2='#6d747b',RED='#c8392e',WHT='#e9ecef';
+const G1='#8f9ba6',G2='#5f8a9a',RED='#e8513f',WHT='#e9ecef';
 const SC={};
 const cross=X1;
 
@@ -1016,7 +1071,7 @@ SC.bus={tab:'School bus',title:'School bus with red lights flashing',dur:8.6,
 SC.rr={tab:'Railroad: lights',title:'Railroad crossing with lights flashing',dur:7.8,
  bg:(()=>{let s=road(110,190);for(let y=0;y<300;y+=9)s+=`<rect x="236" y="${y}" width="28" height="4" fill="#6b5a48"/>`;s+=L(244,0,244,300,'ce')+L(256,0,256,300,'ce');
   s+=`<g stroke="#f4f4f4" stroke-width="2.6"><line x1="214" y1="198" x2="226" y2="210"/><line x1="226" y1="198" x2="214" y2="210"/></g>`;
-  s+=`<line x1="157" y1="230" x2="218" y2="230" stroke="#fff" stroke-width="1.4"/><line x1="157" y1="224" x2="157" y2="236" stroke="#fff" stroke-width="1.4"/><line x1="218" y1="224" x2="218" y2="236" stroke="#fff" stroke-width="1.4"/>`+note(188,250,'Stop 15–50 ft from the rail');return s})(),
+  s+=`<line x1="157" y1="230" x2="218" y2="230" style="stroke:var(--mut)" stroke-width="1.4"/><line x1="157" y1="224" x2="157" y2="236" style="stroke:var(--mut)" stroke-width="1.4"/><line x1="218" y1="224" x2="218" y2="236" style="stroke:var(--mut)" stroke-width="1.4"/>`+note(188,250,'Stop 15–50 ft from the rail');return s})(),
  actors:[
   {type:'rx',at:[228,92,0],s:[[0.4,5.6,'X']]},
   {type:'train',p:'M250,-320 V640',k:[[1.6,0],[5.2,960]]},
@@ -1122,7 +1177,7 @@ SC.lc={tab:'Lane change',title:'Lane change: Signal, Mirrors, Over the shoulder,
  notes:[[1.2,2.8,90,228,'Car in your blind spot!',true],[3,3.6,250,228,'Shoulder check: clear']],
  steps:[[0,'You want the left lane. Plan it early.','Hold your speed','Straight','wt'],
   [0.6,'S: Signal left. On a highway, Idaho asks for at least 5 seconds of signal before you move.','Hold speed','Straight','id'],
-  [1.2,'M: Mirrors. Rear-view, then left side mirror. A car is in your blind spot (the orange zone). Wait.','Hold speed','Straight','id'],
+  [1.2,'M: Mirrors. Rear-view, then left side mirror. A car is in your blind spot (the pink zone). Wait.','Hold speed','Straight','id'],
   [3,'O: Over the shoulder. A quick head turn to the left. The lane is clear now.','Hold speed','Straight','id'],
   [3.4,'G: Go. Drift over gradually, over about 3 seconds. Keep your speed. Don\'t brake.','Hold speed','Tiny move left, then straighten','wt'],
   [5.4,'Centered in the new lane. Make sure the signal is off.','Hold speed','Straight']]};
@@ -1303,7 +1358,7 @@ SC.leave={tab:'Leaving the curb',title:'Pulling out from the curb',dur:6.6,
 /* yield sign */
 SC.yld={tab:'Yield sign',title:'Yield sign: slow down, stop only if needed',dur:6.8,
  bg:(()=>{let s=GROUND+R(0,110,400,80,'as')+R(160,190,80,110,'as')+L(0,110,400,110,'ce')+L(0,190,160,190,'ce')+L(240,190,400,190,'ce')+L(160,190,160,300,'ce')+L(240,190,240,300,'ce')+dblH(150,0,400)+dblV(200,206,300);
-  for(let x=202;x<240;x+=8)s+=`<polygon points="${x},204 ${x+6},204 ${x+3},198" fill="#f4f4f4"/>`;return s+yieldS(252,218)})(),
+  for(let x=202;x<240;x+=8)s+=`<polygon points="${x},204 ${x+6},204 ${x+3},198" style="fill:var(--mk)"/>`;return s+yieldS(252,218)})(),
  actors:[
   {type:'car',c:G2,p:'M420,130 H-20',k:[[0,0],[2.4,440]]},
   {type:'car',c:RED,p:'M-20,170 H420',k:[[0.8,0],[4,440]]},
@@ -1559,7 +1614,7 @@ SC.truckturn={tab:'Truck turning',title:'A truck making a wide right turn',dur:6
 const POL={type:'amb',pol:1};
 const SHO=(y1,y2)=>R(0,y2,400,26,'as')+L(0,y2,400,y2,'lw');
 const arrowRt=(x,y)=>`<g transform="translate(0 ${2*y}) scale(1 -1)">${arrowL(x,y,0)}</g>`;
-const arrowS=(x,y)=>`<path d="M${x-11},${y} H${x+4}" stroke="#f4f4f4" stroke-width="2.2"/><polygon points="${x+10},${y} ${x+3},${y-4} ${x+3},${y+4}" fill="#f4f4f4"/>`;
+const arrowS=(x,y)=>`<path d="M${x-11},${y} H${x+4}" stroke="#f4f4f4" stroke-width="2.2"/><polygon points="${x+10},${y} ${x+3},${y-4} ${x+3},${y+4}" style="fill:var(--mk)"/>`;
 
 /* beginners */
 SC.lot={tab:'First drive',title:'First practice in an empty parking lot',dur:9,
@@ -1934,7 +1989,7 @@ SC.workpilot={tab:'Flaggers and a pilot car',title:'One-lane road: flaggers take
   [7.6,'Follow the pilot car through the open lane, even across the yellow line. Keep a steady gap and never pass it.','Pilot car\'s speed','Small move left, then right','wt']]};
 
 SC.worksig={tab:'Temporary signal',title:'One-lane road with temporary traffic signals',dur:9.6,
- bg:oneLaneBg(`<rect x="116" y="152" width="3" height="37" fill="#f4f4f4"/><rect x="351" y="111" width="3" height="37" fill="#f4f4f4"/>`),
+ bg:oneLaneBg(`<rect x="116" y="152" width="3" height="37" style="fill:var(--mk)"/><rect x="351" y="111" width="3" height="37" style="fill:var(--mk)"/>`),
  actors:[
   {type:'sig',at:[128,204,0],ph:[[0,'r'],[5.6,'g']]},
   {type:'sig',at:[352,98,0],ph:[[0,'g'],[2.6,'y'],[3.4,'r']]},
@@ -2029,6 +2084,105 @@ SC.moto={tab:'Motorcycle behind a car',title:'Turning left: a motorcycle hidden 
   [1.8,'A car is coming, and a motorcycle is close behind it. Motorcycles are small, so they look farther away and slower than they really are.','0 mph','Straight','wt'],
   [3,'Look twice before you go. Wait until the motorcycle has passed too.','0 mph','Straight','wt'],
   [4.4,'Now it\'s clear. Turn into the nearest lane.','10–15 mph','Turn left','id']]};
+
+/* ---------- hero: clean map preview route ---------- */
+SC.hero={tab:'Preview',title:'A short drive: stop sign, right turn, lane change',dur:8.2,
+ bg:(()=>{const blk=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="blk"/>`;
+  const park=(x,y,w,h)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="park"/>`;for(let i=0;i<Math.floor(w/26);i++)s+=`<circle cx="${x+14+i*26}" cy="${y+h/2+(i%2?6:-6)}" r="7" class="tree"/>`;return s};
+  let s=GROUND+blk(10,12,110,96)+park(138,12,124,96)+blk(280,12,110,96)+blk(10,222,166,70)+park(276,238,114,54);
+  s+=R(0,116,400,6,'sw')+R(0,210,190,6,'sw')+R(250,210,150,6,'sw')+R(184,216,6,84,'sw')+R(250,216,6,84,'sw');
+  s+=R(0,120,400,90,'as')+R(190,210,60,90,'as');
+  s+=L(0,121,400,121,'lw')+L(0,209,190,209,'lw')+L(250,209,400,209,'lw')+L(190,210,190,300,'lw')+L(250,210,250,300,'lw');
+  s+=L(0,142.5,400,142.5,'ld')+L(0,187.5,400,187.5,'ld')+dblH(165,0,400)+L(220,222,220,300,'ld')+L(221,216,249,216,'sl')+stopS(264,226);
+  return s})(),
+ actors:[
+  {type:'car',c:G1,p:'M420,131 H-20',k:[[0,0],[5,440]]},
+  {type:'car',c:G2,p:'M420,153 H-20',k:[[2.4,0],[6.6,440]]},
+  {type:'car',c:'#f2a541',p:'M-20,176 H460',k:[[0,70],[3.8,480]]},
+  {type:'car',c:RED,p:'M-20,198 H460',k:[[0.5,0],[3.3,480]]},
+  {you:1,c:YOU,g:1,p:'M235,320 V230 Q235,198 267,198 H320 C345,198 350,176 375,176 H470',k:[[0,0],[1.2,70],[1.7,88,'o'],[3.1,88],[4,140],[4.6,193],[5.6,250],[7,350.4]],s:[[0.2,3.8,'R'],[4.4,6,'L']]}],
+ notes:[[1.7,3.1,320,250,'Full stop, then look',true],[3.2,4.4,320,250,'Right turn, into the right lane'],[4.4,6.2,320,250,'Signal, shoulder check, move over']],
+ steps:[[0,'Drive up to the stop sign.','Slowing','Straight','id'],[1.7,'Full stop at the line, then look both ways.','0 mph','Straight','id'],[3.1,'Right turn into the nearest lane.','10–15 mph','Turn right','id'],[4.4,'Signal, check, and change lanes.','Speed up','Small move left','id']]};
+/* ---------- driver's view add-on ---------- */
+['lc','lend','merge','exit','pass','truck','tl','fya','moto','hazbrake'].forEach(k=>{if(SC[k])SC[k].dv=1});
+function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
+ const me=p.A.find(o=>o.a.you);if(!me||me.wx==null)return;
+ const X=me.wx,Y=me.wy,A=me.wa,ca=Math.cos(A),sa=Math.sin(A),HY=92,F=300,H=6;
+ const rel=o=>{const dx=o.wx-X,dy=o.wy-Y;return {f:dx*ca+dy*sa,l:-dx*sa+dy*ca,rh:Math.cos(o.wa-A)}};
+ const others=p.A.filter(o=>o!==me&&o.wx!=null&&!o.hid&&['car','truck','bike','bus','amb'].includes(o.a.type||'car')).map(o=>({o,...rel(o)}));
+ const pr=(f,l)=>[200+l/f*F,HY+H/f*F];
+ let h=`<defs><clipPath id="${p.id}rv"><rect x="150" y="6" width="100" height="34" rx="9"/></clipPath><clipPath id="${p.id}ml"><rect x="12" y="116" width="84" height="50" rx="12"/></clipPath><clipPath id="${p.id}mr"><rect x="304" y="116" width="84" height="50" rx="12"/></clipPath></defs>`;
+ h+=`<rect width="400" height="${HY}" class="dvsky"/><rect y="${HY}" width="400" height="${220-HY}" class="gr"/>`;
+ const e1=pr(16,-62),e2=pr(900,-62),e3=pr(900,62),e4=pr(16,62);
+ h+=`<polygon points="${e1} ${e2} ${e3} ${e4}" class="dvroad"/>`;
+ for(const L of [-60,60]){const a=pr(16,L),b=pr(900,L);h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="dvedge"/>`}
+ for(const L of [-20,20]){for(let f=16;f<900;f*=1.32){const a=pr(f,L),b=pr(f*1.14,L);h+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="dvdash"/>`}}
+ const col=o=>o.a.type==='truck'?'#d9dde1':o.a.type==='bike'?'#2f8f4e':(o.a.c||'#8b9299');
+ const carV=(x,y,w,o,front,brk,sl,sr)=>{const hh=w*(o.a.type==='truck'?1.05:.72),c=col(o);
+  return `<g><rect x="${x-w/2}" y="${y-hh}" width="${w}" height="${hh}" rx="${w*.14}" style="fill:${c}" class="dvcar"/><rect x="${x-w*.36}" y="${y-hh*.92}" width="${w*.72}" height="${hh*.34}" rx="${w*.06}" fill="${front?'rgba(20,30,40,.55)':'rgba(20,30,40,.45)'}"/>`+
+  `<rect x="${x-w*.44}" y="${y-hh*.45}" width="${w*.18}" height="${hh*.14}" rx="${w*.04}" fill="${front?'#fff6c8':(brk||sl?'#ff2a1a':'#a3241b')}"/><rect x="${x+w*.26}" y="${y-hh*.45}" width="${w*.18}" height="${hh*.14}" rx="${w*.04}" fill="${front?'#fff6c8':(brk||sr?'#ff2a1a':'#a3241b')}"/>`+
+  (sl&&!front?`<circle cx="${x-w*.44}" cy="${y-hh*.38}" r="${w*.08}" fill="#ffb300"/>`:'')+(sr&&!front?`<circle cx="${x+w*.44}" cy="${y-hh*.38}" r="${w*.08}" fill="#ffb300"/>`:'')+`</g>`};
+ others.filter(q=>q.f>16).sort((a,b)=>b.f-a.f).forEach(q=>{const [sx,sy]=pr(q.f,q.l);const w=(q.o.a.type==='truck'?18:q.o.a.type==='bike'?5:13)/q.f*F;if(sx<-60||sx>460)return;h+=carV(sx,sy,w,q.o,q.rh<0,q.o.wb,q.o.wsl,q.o.wsr)});
+ h+=`<path d="M0,220 L0,190 Q200,170 400,190 L400,220 Z" class="dvdash2"/><path d="M70,220 A62,40 0 0 1 194,220" fill="none" stroke="#3a3f45" stroke-width="9"/>`;
+ // mirrors
+ let bsL=false,bsR=false;
+ const rvc=[],mlc=[],mrc=[];
+ others.forEach(q=>{const back=-q.f;
+  if(q.l<-10&&q.l>-75&&q.f>-48&&q.f<10)bsL=bsL||!(back>0&&Math.atan2(-q.l,back)<0.42);
+  if(q.l>10&&q.l<75&&q.f>-48&&q.f<10)bsR=bsR||!(back>0&&Math.atan2(q.l,back)<0.42);
+  if(back>16){const an=q.l/back;if(Math.abs(an)<0.55){const w=13/back*95;rvc.push([back,`<g transform="translate(${200+an*110} 38)">${carV(0,0,w,q.o,true,false,false,false)}</g>`])}
+   const aL=Math.atan2(-q.l,back);if(aL>0.04&&aL<0.42){const d=Math.hypot(back,q.l),w=13/d*150;mlc.push([d,`<g transform="translate(${92-(aL-0.04)/0.38*78} 160)">${carV(0,0,w,q.o,true,false,false,false)}</g>`])}
+   const aR=Math.atan2(q.l,back);if(aR>0.04&&aR<0.42){const d=Math.hypot(back,q.l),w=13/d*150;mrc.push([d,`<g transform="translate(${308+(aR-0.04)/0.38*78} 160)">${carV(0,0,w,q.o,true,false,false,false)}</g>`])}}});
+ const srt=a=>a.sort((x,y)=>y[0]-x[0]).map(x=>x[1]).join('');
+ h+=`<rect x="146" y="2" width="108" height="42" rx="12" fill="#2a2f36"/><g clip-path="url(#${p.id}rv)"><rect x="150" y="6" width="100" height="34" class="dvsky"/><rect x="150" y="26" width="100" height="14" class="dvroad"/>${srt(rvc)}</g>`;
+ const mir=(x,id,cars,bs,left)=>`<rect x="${x-4}" y="112" width="92" height="58" rx="15" fill="#2a2f36"/><g clip-path="url(#${p.id}${id})"><rect x="${x}" y="116" width="84" height="50" class="dvsky"/><rect x="${x}" y="146" width="84" height="20" class="dvroad"/>${srt(cars)}<rect x="${left?x+72:x-6}" y="128" width="18" height="44" rx="5" style="fill:var(--you)"/></g>`+
+  (bs?`<g transform="translate(${left?x+12:x+72} 128)"><polygon points="0,-8 8,6 -8,6" fill="#ffb300" stroke="#1d1f22" stroke-width="1"/><text y="4.5" text-anchor="middle" font-size="9" font-weight="800" fill="#1d1f22" font-family="system-ui">!</text></g>`:'');
+ h+=mir(12,'ml',mlc,bsL,true)+mir(304,'mr',mrc,bsR,false);
+ if(bsL||bsR){const x=bsL?72:328;h+=`<g class="chip"><rect x="${x-62}" y="92" width="124" height="18" rx="9" class="rbg"/><text x="${x}" y="104.5" text-anchor="middle" class="lblw">Car in your blind spot</text></g>`}
+ const sl=me.wsl,sr=me.wsr;if(sl||sr)h+=`<g><polygon points="${sl?'176,206 186,199 186,213':'224,206 214,199 214,213'}" fill="#2fd36b"/></g>`;
+ const Q=(DVQ[p.ids[p.cur||0]]||DVQ[Object.keys(SC).find(k=>SC[k]===S)]||[]).find(q=>t>=q[0]&&t<q[1]);
+ const ring=(x,y,w,hh,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${r}" fill="none" stroke="#ffb300" stroke-width="4" class="dvring"/>`;
+ if(Q){const c=Q[2];
+  if(c==='sig'||c==='haz')h+=`<circle cx="200" cy="206" r="15" fill="none" stroke="#ffb300" stroke-width="4" class="dvring"/>`+(c==='haz'?`<polygon points="200,197 209,213 191,213" fill="#ff3b30" stroke="#fff" stroke-width="1.2"/>`:'');
+  if(c==='rv')h+=ring(143,-1,114,48,14);
+  if(c==='mirL')h+=ring(5,109,98,64,17);
+  if(c==='mirR')h+=ring(297,109,98,64,17);
+  if(c==='shL'||c==='shR'){const L=c==='shL',bs=L?bsL:bsR;h+=`<rect x="${L?0:300}" y="0" width="100" height="220" fill="${bs?'rgba(255,59,48,.22)':'rgba(47,211,107,.2)'}"/><path d="${L?'M190,150 Q120,150 60,110':'M210,150 Q280,150 340,110'}" fill="none" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><polygon points="${L?'52,104 70,104 60,122':'348,104 330,104 340,122'}" fill="#ffb300"/>`+
+   `<g class="chip"><rect x="${L?6:306}" y="70" width="88" height="18" rx="9" class="${bs?'rbg':'nbg'}"/><text x="${L?50:350}" y="82.5" text-anchor="middle" class="${bs?'lblw':'lbl'}">${bs?'Car there: wait':'Clear'}</text></g>`}
+  if(c==='goL'||c==='goR'||c==='go'){const tl=c==='goL'?-40:c==='goR'?40:0;const pts=[];for(let f=18;f<=200;f*=1.25){const k=Math.min(1,(f-18)/120),L=tl*k*k*(3-2*k);pts.push(pr(f,L).map(v=>v.toFixed(1)).join(','))}h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#2fd36b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`}
+  if(c==='gap'){const a=pr(18,-60),b=pr(600,-60),c2=pr(600,-20),d=pr(18,-20);h+=`<polygon points="${a} ${b} ${c2} ${d}" fill="rgba(255,179,0,.25)"/>`}
+  const w=Q[3].length*7.2+26;h+=`<g class="chip"><rect x="${200-w/2}" y="52" width="${w}" height="22" rx="11" fill="#1a73e8"/><text x="200" y="67" text-anchor="middle" class="lblw" style="font-size:12.5px">${Q[3]}</text></g>`}
+ h+=`<g class="chip"><rect x="318" y="196" width="76" height="17" rx="8.5" class="nbg"/><text x="356" y="208" text-anchor="middle" class="lbl">Driver's view</text></g>`;
+ svg.innerHTML=h}
+{const _r=Player.prototype.render;Player.prototype.render=function(tt){_r.call(this,tt);if(this.dvs)drawDV(this,tt??this.t)}}
+{const _l=Player.prototype.load;Player.prototype.load=function(i){this.cur=i;_l.call(this,i);if(this.vt)setView(this,this.view||'map')}}
+function setView(p,v){p.view=v;const has=!!p.S.dv;p.vt.hidden=!has;const dv=has&&v==='dv';p.root.querySelector('.stage').hidden=dv;p.dvw.hidden=!dv;
+ p.vt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(dv?'dv':'map'))));if(dv)drawDV(p,p.t)}
+
+/* right lane change: mirror of lc */
+SC.lcr={tab:'Lane change (right)',title:'Lane change to the right: Signal, Mirrors, Over the shoulder, Go',dur:6.6,
+ bg:road(90,210)+L(0,130,400,130,'ld')+L(0,170,400,170,'ld'),
+ actors:[
+  {type:'car',c:RED,p:'M-80,190 H560',k:[[0,85],[6.6,646]]},
+  {you:1,c:YOU,g:1,bs:1,p:'M-20,150 H230 C290,150 290,190 350,190 H480',k:[[0,50],[3.4,252],[5.4,378],[6.6,450]],s:[[0.6,5.3,'R']]}],
+ notes:[[1.2,2.8,90,72,'Car in your blind spot!',true],[3,3.6,250,72,'Shoulder check: clear']],
+ steps:[[0,'You want the right lane. Plan it early.','Hold your speed','Straight','wt'],
+  [0.6,'S: Signal right. On a highway, Idaho asks for at least 5 seconds of signal before you move.','Hold speed','Straight','id'],
+  [1.2,'M: Mirrors. Rear-view, then right side mirror. A car is in your right blind spot (the pink zone). Wait.','Hold speed','Straight','id'],
+  [3,'O: Over the shoulder. A quick head turn to the right. The lane is clear now.','Hold speed','Straight','id'],
+  [3.4,'G: Go. Drift over gradually, over about 3 seconds. Keep your speed.','Hold speed','Tiny move right, then straighten','wt'],
+  [5.4,'Centered in the new lane. Make sure the signal is off.','Hold speed','Straight']],dv:1};
+const DVQ={lc:[[0.6,1.2,'sig','1. Signal left'],[1.2,2.1,'rv','2. Rear-view mirror'],[2.1,3,'mirL','2. Left mirror'],[3,3.4,'shL','3. Over your left shoulder'],[3.4,5.4,'goL','4. Go: ease left']],
+ lcr:[[0.6,1.2,'sig','1. Signal right'],[1.2,2.1,'rv','2. Rear-view mirror'],[2.1,3,'mirR','2. Right mirror'],[3,3.4,'shR','3. Over your right shoulder'],[3.4,5.4,'goR','4. Go: ease right']],
+ lend:[[0,1.4,'sig','1. Signal left'],[1.4,1.7,'mirL','2. Left mirror'],[1.7,2,'shL','3. Over your left shoulder'],[2,3.8,'goL','4. Slide in']],
+ merge:[[3,3.5,'sig','1. Signal left'],[3.5,4,'mirL','2. Left mirror'],[4,4.5,'shL','3. Over your left shoulder'],[4.5,5.4,'goL','4. Blend in']],
+ exit:[[0.3,0.8,'sig','1. Signal right'],[0.8,1.1,'mirR','2. Right mirror'],[1.1,1.4,'shR','3. Over your right shoulder'],[1.4,3,'goR','4. Move into the exit lane']],
+ pass:[[0.3,0.7,'mirL','1. Left mirror'],[0.7,1,'shL','2. Over your left shoulder'],[1,1.4,'sig','3. Signal left'],[1.4,3.2,'goL','4. Pass'],[3.2,3.8,'rv','5. Is the car in your rear-view?'],[3.8,4.6,'goR','6. Move back in']],
+ truck:[[2.8,3.4,'rv','Whole truck in your rear-view?'],[3.4,4.4,'goR','Move back in']],
+ tl:[[0,1.8,'sig','1. Signal left'],[1.8,3.9,'gap','2. Wait for a safe gap'],[3.9,4.9,'go','3. Clear: go']],
+ fya:[[1.8,4,'gap','Yield: wait for a gap'],[4,5,'go','Clear: go']],
+ moto:[[1.8,3,'gap','A car, and a motorcycle behind it'],[3,4.4,'gap','Look twice'],[4.4,5.4,'go','Clear: go']],
+ hazbrake:[[1.6,3.4,'haz','Brake, hazards on'],[3.4,6.4,'rv','Watch the car behind']]};
 /* ---------- standard names (terminology pass) ---------- */
 const NM={
  tl:['Left turn on green (yield)','Permissive left turn: green light, yield to oncoming traffic'],
@@ -2154,8 +2308,8 @@ document.getElementById('crits').innerHTML=['Dangerous action','Disobeying an em
 
 /* ---------- 3-second demo ---------- */
 const gS=document.getElementById('gapSvg'),gR=document.getElementById('gapR'),gRead=document.getElementById('gapRead');
-const carMini=(c,id)=>`<g id="${id}"><rect x="-13" y="-6.5" width="26" height="13" rx="3" style="fill:${c}" stroke="rgba(0,0,0,.4)" stroke-width=".6"/><rect x="2.5" y="-4.7" width="4.5" height="9.4" rx="1" fill="rgba(15,25,35,.6)"/></g>`;
-gS.innerHTML=`<rect width="600" height="130" style="fill:var(--gr)"/><rect y="40" width="600" height="56" style="fill:var(--asp)"/><line x1="0" y1="68" x2="600" y2="68" class="ld"/><rect x="398" y="18" width="4" height="22" fill="#888"/><rect x="386" y="8" width="28" height="14" rx="2" fill="#2e7d4f"/><text x="400" y="18.5" text-anchor="middle" font-size="9" fill="#fff" font-weight="700" font-family="Overpass,system-ui">SIGN</text><line x1="400" y1="40" x2="400" y2="96" stroke="#fff" stroke-dasharray="2 3"/>`+carMini('#8b9299','gl')+carMini('var(--you)','gy')+`<text id="gc" x="300" y="120" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--ink)" font-family="Overpass,system-ui"></text>`;
+const carMini=(c,id)=>`<g id="${id}"><rect x="-13" y="-6.5" width="26" height="13" rx="4.6" class="cb${c==='var(--you)'?' cby':''}" style="fill:${c}"/><rect x="2.2" y="-4.6" width="5" height="9.2" rx="1.6" fill="rgba(255,255,255,.55)"/><rect x="-10" y="-4.3" width="3.4" height="8.6" rx="1.3" fill="rgba(255,255,255,.45)"/></g>`;
+gS.innerHTML=`<rect width="600" height="130" style="fill:var(--gr)"/><rect y="40" width="600" height="56" style="fill:var(--asp)"/><line x1="0" y1="68" x2="600" y2="68" class="ld"/><rect x="398" y="18" width="4" height="22" fill="#888"/><rect x="386" y="8" width="28" height="14" rx="2" fill="#2e7d4f"/><text x="400" y="18.5" text-anchor="middle" font-size="9" fill="#fff" font-weight="700" font-family="Overpass,system-ui">SIGN</text><line x1="400" y1="40" x2="400" y2="96" style="stroke:var(--dash)" stroke-dasharray="2 3"/>`+carMini('#8b9299','gl')+carMini('var(--you)','gy')+`<text id="gc" x="300" y="120" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--ink)" font-family="Overpass,system-ui"></text>`;
 const gl=gS.querySelector('#gl'),gy=gS.querySelector('#gy'),gc=gS.querySelector('#gc');let gt=0,gL=0;const V=55;
 function gapRead(){const g=+gR.value;gRead.textContent=`Following time: ${g} seconds, ${g<3?'too close':g<4?'OK in good weather':'good, and better in bad weather'}`;gRead.style.color=g<3?'var(--rd)':'var(--ok)'}
 function gapFrame(){const g=+gR.value;const cyc=(600+g*V+80)/V;const tt=gt%cyc;const lx=-20+V*tt,yx=lx-g*V;
@@ -2247,7 +2401,7 @@ document.getElementById('signs').innerHTML=[
  h+=`<g transform="translate(150 95) scale(1.8)">${BSL}${BSR}${carMini('var(--you)','bsc')}</g>`;
  h+=`<g transform="translate(440 95) scale(1.6)">${actorSVG({type:'truck',nz:1},'bsTr')}</g>`;
  h+=T(150,16,'Car: two blind spots')+T(430,16,'Truck: four No-Zones')+T(89,68,'')+
-  `<rect x="10" y="160" width="300" height="22" rx="5" class="nbg"/><polygon points="18,168 36,166 29,179" class="bs"/>`+`<text x="42" y="175" font-size="11" font-weight="700" fill="#15181b" font-family="Overpass,system-ui">Blind spot: the driver can't see you here</text>`;
+  `<rect x="10" y="160" width="300" height="22" rx="5" class="nbg"/><polygon points="18,168 36,166 29,179" class="bs"/>`+`<text x="42" y="175" class="lbl" style="font-size:11px;font-weight:700">Blind spot: the driver can't see you here</text>`;
  sv.innerHTML=h}}
 
 /* ---------- mirror halves widget (clear, staged) ---------- */
@@ -2368,9 +2522,13 @@ document.getElementById('signs').innerHTML=[
 
 /* ---------- players ---------- */
 const PLAYERS=[...document.querySelectorAll('.player')].map(el=>{const p=new Player(el,el.dataset.s.split(','));p.el=el;p.vis=false;return p});
+PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySelector('.stage');
+ const vt=document.createElement('div');vt.className='vt';vt.setAttribute('role','group');vt.setAttribute('aria-label','Choose a view');vt.innerHTML='<button type="button" data-v="map" aria-pressed="true">Top view</button><button type="button" data-v="dv" aria-pressed="false">Driver\'s view</button>';st.before(vt);
+ const w=document.createElement('div');w.className='dvw';w.hidden=true;w.innerHTML='<svg viewBox="0 0 400 220" role="img" aria-label="Driver\'s view through the windshield, with the mirrors"></svg>';st.after(w);
+ p.vt=vt;p.dvw=w;p.dvs=w.querySelector('svg');vt.onclick=e=>{const b=e.target.closest('button');if(b)setView(p,b.dataset.v)};setView(p,'map')});
 /* ---------- autoplay toggle ---------- */
 {const ab=document.getElementById('autoAll');let auto=store.get('auto',false);
- const startP=p=>{if(!p.play){if(p.t>=p.S.dur-0.01)p.t=0;p.toggle()}};
+ const startP=p=>{if(p.vt&&p.S.dv&&p.view!=='dv')setView(p,'dv');if(!p.play){if(p.t>=p.S.dur-0.01)p.t=0;p.toggle()}};
  const show=()=>{ab.innerHTML='Autoplay animations <span class="tgl" aria-hidden="true"><i></i></span><b class="tst">'+(auto?'On':'Off')+'</b>';ab.setAttribute('aria-pressed',String(auto));ab.classList.toggle('on',auto)};
  PLAYERS.forEach(p=>{const ld=p.load.bind(p);p.load=i=>{ld(i);if(auto&&p.vis)startP(p)}});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const p=PLAYERS.find(q=>q.el===e.target);if(!p)return;p.vis=e.isIntersecting;
@@ -2379,7 +2537,7 @@ const PLAYERS=[...document.querySelectorAll('.player')].map(el=>{const p=new Pla
  ab.onclick=()=>{auto=!auto;store.set('auto',auto);show();PLAYERS.forEach(p=>{if(auto&&p.vis)startP(p);else if(!auto&&p.play&&p.vis)p.toggle()})};
  show()}
 const heroBtn=document.getElementById('heroBtn');
-const hero=new Player(null,['rb3'],{svg:document.getElementById('hero'),loop:true,auto:true,btn:heroBtn});
+const hero=new Player(null,['hero'],{svg:document.getElementById('hero'),loop:true,auto:true,btn:heroBtn});
 heroBtn.textContent=hero.play?'Pause':'Play';
 heroBtn.onclick=()=>hero.toggle();
 }
