@@ -293,6 +293,7 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
 .dvpil{fill:light-dark(#2a2f36,#15181d)}.dvdoor{fill:light-dark(#3a414c,#1b1f26)}.dvsill{stroke:light-dark(#555d69,#2a3039);stroke-width:4}
 .hz .hzrear3{fill:light-dark(#4c5983,#1c2335)}.hz .hzstitch{stroke:rgba(255,255,255,.14);stroke-width:3;stroke-linecap:round}.hz .hzfloor{fill:light-dark(#2a3352,#111624)}.hz .hzbeard{fill:#2b1d16;opacity:.9}.hz .hzknk1{fill:#b4764d}.hz .hzknk2{fill:#e4a882}
 .hz .hzwheel{stroke-width:17}
+.hz .hzedge{stroke:rgba(255,255,255,.85);stroke-width:1.4}.hz .hzcl{fill:#ffd23f}.hz .hzneck{fill:#000;opacity:.12}.hz .hzleaf{fill:light-dark(#2fae55,#2a8a4e)}.hz .hztrunk{fill:light-dark(#8a5a3c,#6b4a34)}
 </style>
 </head>
 <body>
@@ -322,11 +323,11 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
    <rect x="104" y="22" width="196" height="64" fill="url(#hzsky)"/>
    <path d="M104,62 Q140,52 172,60 T236,58 T300,60 V86 H104 Z" class="hzhill"/>
    <rect x="104" y="62" width="196" height="24" class="hzgrass"/>
-   <path d="M150,86 L202,62 L254,86 Z" class="hzroad"/>
-   <g class="hzrec hzr1"><rect x="200" y="78" width="4" height="9" rx="1.5" class="hzdash"/></g>
-   <g class="hzrec hzr2"><rect x="200" y="78" width="4" height="9" rx="1.5" class="hzdash"/></g>
-   <g class="hzrec hzr3"><rect x="200" y="78" width="4" height="9" rx="1.5" class="hzdash"/></g>
-   <g class="hzrec hzr1"><use href="#hztree" x="132" y="80"/></g><g class="hzrec hzr2"><use href="#hztree" x="276" y="82"/></g><g class="hzrec hzr3"><use href="#hztree" x="122" y="84"/></g>
+   <path d="M150,86 L202,62 L360,86 Z" class="hzroad"/><path d="M152,86 L202,62" class="hzedge"/><path d="M358,86 L202,62" class="hzedge"/>
+   <g class="hzrec hzr1"><polygon points="238.4,78.2 241.4,78.2 251.6,83 248.6,83" class="hzcl"/></g>
+   <g class="hzrec hzr2"><polygon points="238.4,78.2 241.4,78.2 251.6,83 248.6,83" class="hzcl"/></g>
+   <g class="hzrec hzr3"><polygon points="238.4,78.2 241.4,78.2 251.6,83 248.6,83" class="hzcl"/></g>
+   <g class="hzrec hzr1"><g transform="translate(160 78)"><rect x="-1.6" y="-2" width="3.2" height="10" rx="1.5" class="hztrunk"/><circle cy="-8" r="8" class="hzleaf"/></g></g><g class="hzrec hzr2"><g transform="translate(270 74)"><rect x="-1.6" y="-2" width="3.2" height="10" rx="1.5" class="hztrunk"/><circle cy="-8" r="8" class="hzleaf"/></g></g><g class="hzrec hzr3"><g transform="translate(146 84)"><rect x="-1.6" y="-2" width="3.2" height="10" rx="1.5" class="hztrunk"/><circle cy="-8" r="8" class="hzleaf"/></g></g>
   </g>
   <rect x="104" y="22" width="196" height="64" rx="10" class="hzwinf"/>
   <!-- rear bench -->
@@ -346,15 +347,15 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
   <path d="M240,262 Q232,150 252,120 Q300,108 360,116 Q392,140 396,262 Z" class="hzseat"/>
   <!-- drivers -->
   <g class="hzd hzd1">
-   <path d="M224,264 C224,186 256,154 318,152 C380,154 404,186 404,264 Z" class="hzsh1"/>
+   <path d="M224,264 C224,194 256,164 318,162 C380,164 404,194 404,264 Z" class="hzsh1"/>
    <path d="M402,104 L276,262" class="hzbelt"/>
+   <rect x="306" y="128" width="26" height="40" rx="9" class="hzsk1"/><rect x="306" y="134" width="26" height="10" rx="5" class="hzneck"/>
    <g class="hzhead">
     <rect x="281" y="44" width="76" height="98" rx="36" class="hzsk1"/>
     <rect x="281" y="44" width="76" height="98" rx="36" fill="url(#hzshade)"/>
     <ellipse cx="281" cy="98" rx="6" ry="10" class="hzsk1"/><ellipse cx="357" cy="98" rx="6" ry="10" class="hzsk1"/>
-    <path d="M276,96 Q270,34 319,30 Q368,34 362,94 L354,72 L340,80 L326,62 L310,76 L294,70 L284,86 Z" class="hzh1"/>
-    <path d="M300,42 Q320,34 342,40 L326,48 Z" class="hzhl1"/>
-    <path d="M282,104 Q282,148 319,150 Q356,148 356,104 Q354,126 340,132 Q319,140 298,132 Q284,126 282,104 Z" class="hzbeard"/>
+    <path d="M278,96 Q272,48 300,36 Q322,24 346,34 Q366,44 360,94 Q358,72 344,64 Q326,70 304,64 Q290,62 284,78 Z" class="hzh1"/><path d="M296,40 Q318,14 350,30 Q360,38 356,52 Q344,36 322,38 Q306,40 296,40 Z" class="hzh1"/>
+    <path d="M306,32 Q326,22 344,30 Q330,30 316,36 Z" class="hzhl1"/>
     <rect x="291" y="74" width="20" height="5" rx="2.5" class="hzbr1"/><rect x="327" y="74" width="20" height="5" rx="2.5" class="hzbr1"/>
     <circle cx="295" cy="112" r="7" class="hzblush"/><circle cx="343" cy="112" r="7" class="hzblush"/>
     <rect x="315" y="96" width="9" height="12" rx="4.5" class="hzno1"/>
@@ -365,8 +366,9 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
   </g>
   <g class="hzd hzd2">
    <path d="M272,92 Q266,34 319,30 Q372,34 366,92 L372,176 Q319,188 266,176 Z" class="hzh2"/>
-   <path d="M224,264 C224,186 256,154 318,152 C380,154 404,186 404,264 Z" class="hzsh2"/>
+   <path d="M224,264 C224,194 256,164 318,162 C380,164 404,194 404,264 Z" class="hzsh2"/>
    <path d="M402,104 L276,262" class="hzbelt"/>
+   <rect x="307" y="128" width="24" height="40" rx="9" class="hzsk2"/><rect x="307" y="134" width="24" height="10" rx="5" class="hzneck"/>
    <g class="hzhead">
     <path d="M272,96 Q264,160 274,182 L292,176 Q282,140 286,98 Z M366,96 Q374,160 364,182 L346,176 Q356,140 352,98 Z" class="hzh2"/>
     <rect x="283" y="46" width="72" height="94" rx="35" class="hzsk2"/>
