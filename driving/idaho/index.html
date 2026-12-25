@@ -245,18 +245,82 @@ input[type=range]{accent-color:var(--you)}
 .gtl{font:700 7.5px system-ui,sans-serif;letter-spacing:.06em;fill:light-dark(#6b7480,#9aa4ae)}
 .goff{font:700 13px system-ui,sans-serif;fill:light-dark(#9aa3ad,#69727c)}
 .gon{font:800 13px system-ui,sans-serif;fill:#fff}
+header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 0 10px}
+.hill .hsky{fill:light-dark(#bfe6ff,#1d2a4a)}.hill .hsun{fill:light-dark(#ffd23f,#f3efe0)}.hill .hcloud{fill:light-dark(#ffffff,#33426a)}
+.hill .hhill1{fill:light-dark(#9ad6a0,#2a4a44)}.hill .hhill2{fill:light-dark(#5fbf72,#21403a)}.hill .htree rect{fill:light-dark(#8a5a3c,#5a3e2e)}.hill .htree circle{fill:light-dark(#2f9a52,#1f6a45)}
+.hill .hroad{fill:light-dark(#4a5260,#2b3038)}.hill .hdash{fill:#fff3c4}.hill .hshadow{fill:rgba(0,0,0,.22)}
+.hill .hbody{fill:#ff5a4f}.hill .hglass{fill:light-dark(#d9f1ff,#9cc6e6)}.hill .hpillar{stroke:#ff5a4f;stroke-width:6}.hill .hline{stroke:#d9433a;stroke-width:2;stroke-linecap:round}
+.hill .hlight{fill:#fff1a8}.hill .htail{fill:#b3261e}.hill .hhandle{fill:#d9433a}.hill .htire{fill:#23262b}.hill .hrim{fill:#d7dce2}.hill .hspoke{stroke:#8a929c;stroke-width:3;stroke-linecap:round}
+.hill .hskin1{fill:#c98a5e}.hill .hskin2{fill:#f1c09a}.hill .hhair1{fill:#2b1d16}.hill .hhair2{fill:#7a3e1d}.hill .hshirt1{fill:#2f6fe0}.hill .hshirt2{fill:#16a37b}
+.hill .hglasses{fill:#15181c}.hill .hwheel{fill:none;stroke:#23262b;stroke-width:4}.hill .hcol{stroke:#23262b;stroke-width:3}.hill .harm{fill:none;stroke:#c98a5e;stroke-width:6;stroke-linecap:round}
+.hill *{transform-box:view-box}
+.hill .hdash{animation:hdash .5s linear infinite}@keyframes hdash{to{transform:translateX(-80px)}}
+.hill .hmid{animation:hpan 7s linear infinite}.hill .hfar{animation:hpan 26s linear infinite}.hill .hcl{animation:hpan 60s linear infinite}@keyframes hpan{to{transform:translateX(-400px)}}
+.hill .hcar{animation:hbob .7s ease-in-out infinite alternate}@keyframes hbob{to{transform:translateY(-2px)}}
+.hill .hwh{animation:hspin .45s linear infinite}@keyframes hspin{to{transform:rotate(360deg)}}
+.hill .hdrv1{animation:hswap 12s ease-in-out infinite}.hill .hdrv2{animation:hswap 12s ease-in-out -6s infinite}
+@keyframes hswap{0%,42%{opacity:1;transform:translateY(0)}50%,92%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+.hill.paused *{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.hill *{animation:none!important}.hill .hdrv2{opacity:0}}
 </style>
 </head>
 <body>
 <header class="band">
  <div class="wrap">
   <div>
-   <h1>Idaho road test guide</h1>
-   <p>For brand-new drivers: from your first time behind the wheel to everything the Idaho skills test checks, one skill at a time. Press play on any diagram to watch the move, tap a step to jump to it, and come back whenever you forget something.</p>
+   <h1>Driver's Guide: Idaho</h1>
+   <p class="sub">Every rule, explained for a beginner.</p>
+   <p>Made for people who have never driven. Thirteen steps take you from your first time in the driver's seat to the Idaho skills test. Each move has an animation you can play, pause and step through, and a checklist lets you tick off what you've practised.</p>
   </div>
   <div class="herostage">
-   <svg id="hero" viewBox="0 0 400 300" role="img" aria-label="Animated map view of a car stopping at a stop sign, turning right and changing lanes"></svg>
-   <div class="herocap"><span>Blue car = you. Here: a left turn through a roundabout.</span><button class="b" id="heroBtn" type="button">Pause</button></div>
+<svg id="hero" class="hill" viewBox="0 0 400 260" role="img" aria-label="Illustration of a driver in sunglasses cruising down a road. The driver switches between a man and a woman.">
+ <defs><clipPath id="hwin"><path d="M150,150 L166,112 Q170,106 178,106 H246 Q254,106 259,112 L280,150 Z"/></clipPath>
+  <clipPath id="hclip"><rect width="400" height="260" rx="14"/></clipPath></defs>
+ <g clip-path="url(#hclip)">
+ <rect width="400" height="260" class="hsky"/>
+ <circle cx="330" cy="54" r="26" class="hsun"/>
+ <g class="hcl"><ellipse cx="80" cy="46" rx="26" ry="9" class="hcloud"/><ellipse cx="96" cy="40" rx="16" ry="10" class="hcloud"/><ellipse cx="250" cy="30" rx="20" ry="7" class="hcloud"/><ellipse cx="480" cy="46" rx="26" ry="9" class="hcloud"/><ellipse cx="496" cy="40" rx="16" ry="10" class="hcloud"/><ellipse cx="650" cy="30" rx="20" ry="7" class="hcloud"/></g>
+ <g class="hfar"><path d="M0,170 Q50,118 110,150 T220,140 T330,150 T400,160 Q450,118 510,150 T620,140 T730,150 T800,160 V200 H0 Z" class="hhill1"/></g>
+ <g class="hmid"><path d="M0,184 Q70,150 140,176 T280,170 T400,182 Q470,150 540,176 T680,170 T800,182 V210 H0 Z" class="hhill2"/>
+  <g class="htree"><rect x="58" y="160" width="5" height="22" rx="2"/><circle cx="60.5" cy="154" r="13"/><rect x="238" y="158" width="5" height="22" rx="2"/><circle cx="240.5" cy="150" r="15"/><rect x="338" y="164" width="5" height="20" rx="2"/><circle cx="340.5" cy="158" r="11"/>
+   <rect x="458" y="160" width="5" height="22" rx="2"/><circle cx="460.5" cy="154" r="13"/><rect x="638" y="158" width="5" height="22" rx="2"/><circle cx="640.5" cy="150" r="15"/><rect x="738" y="164" width="5" height="20" rx="2"/><circle cx="740.5" cy="158" r="11"/></g></g>
+ <rect y="198" width="400" height="62" class="hroad"/>
+ <g class="hdash"><rect x="0" y="234" width="40" height="5" rx="2.5"/><rect x="80" y="234" width="40" height="5" rx="2.5"/><rect x="160" y="234" width="40" height="5" rx="2.5"/><rect x="240" y="234" width="40" height="5" rx="2.5"/><rect x="320" y="234" width="40" height="5" rx="2.5"/><rect x="400" y="234" width="40" height="5" rx="2.5"/></g>
+ <ellipse cx="200" cy="222" rx="118" ry="7" class="hshadow"/>
+ <g class="hcar">
+  <path d="M84,200 Q78,200 78,190 V172 Q78,156 96,154 L150,150 L166,112 Q170,104 180,104 H246 Q256,104 262,112 L284,150 L316,156 Q330,160 330,176 V190 Q330,200 322,200 Z" class="hbody"/>
+  <path d="M150,150 L166,112 Q170,106 178,106 H246 Q254,106 259,112 L280,150 Z" class="hglass"/>
+  <g clip-path="url(#hwin)">
+   <g class="hdrv hdrv1"><path d="M222,138 Q236,134 245,128" class="harm" style="stroke:#c98a5e"/>
+    <path d="M196,150 Q196,132 214,130 Q232,132 234,150 Z" class="hshirt1"/>
+    <rect x="208" y="122" width="10" height="11" class="hskin1"/>
+    <circle cx="214" cy="116" r="13" class="hskin1"/>
+    <path d="M201,116 Q199,100 214,99 Q229,99 228,110 Q220,104 210,108 Q205,111 204,118 Z" class="hhair1"/>
+    <rect x="216" y="111" width="14" height="6.5" rx="3" class="hglasses"/><rect x="208" y="112.5" width="9" height="2" class="hglasses"/>
+    <path d="M222,123 Q226,124 228,121" fill="none" stroke="#7a3b2a" stroke-width="1.6" stroke-linecap="round"/>
+   </g>
+   <g class="hdrv hdrv2"><path d="M222,138 Q236,134 245,128" class="harm" style="stroke:#f1c09a"/>
+    <path d="M196,150 Q196,132 214,130 Q232,132 234,150 Z" class="hshirt2"/>
+    <path d="M199,114 Q196,98 214,98 Q231,98 229,112 L229,132 Q214,136 201,134 Z" class="hhair2"/>
+    <rect x="208" y="122" width="10" height="11" class="hskin2"/>
+    <circle cx="214" cy="116" r="13" class="hskin2"/>
+    <path d="M201,117 Q199,100 214,99 Q228,99 228,108 Q218,103 208,108 Q204,111 203,119 Z" class="hhair2"/>
+    <circle cx="203" cy="102" r="6" class="hhair2"/>
+    <rect x="216" y="111" width="14" height="6.5" rx="3" class="hglasses"/><rect x="208" y="112.5" width="9" height="2" class="hglasses"/>
+    <path d="M222,123 Q226,124 228,121" fill="none" stroke="#a0442f" stroke-width="1.6" stroke-linecap="round"/>
+   </g>
+   <path d="M246,122 L238,140" class="hcol"/><ellipse cx="248" cy="130" rx="4" ry="13" class="hwheel"/>
+  </g>
+  <path d="M189,106 V150" class="hpillar"/>
+  <rect x="300" y="166" width="22" height="8" rx="4" class="hlight"/><rect x="80" y="166" width="12" height="8" rx="4" class="htail"/>
+  <rect x="180" y="160" width="16" height="4" rx="2" class="hhandle"/>
+  <path d="M86,186 H322" class="hline"/>
+  <g class="hwh" style="transform-origin:130px 200px"><circle cx="130" cy="200" r="22" class="htire"/><circle cx="130" cy="200" r="11" class="hrim"/><path d="M130,189 V211 M119,200 H141" class="hspoke"/></g>
+  <g class="hwh" style="transform-origin:276px 200px"><circle cx="276" cy="200" r="22" class="htire"/><circle cx="276" cy="200" r="11" class="hrim"/><path d="M276,189 V211 M265,200 H287" class="hspoke"/></g>
+ </g>
+ </g>
+</svg>
+   <div class="herocap"><span>Two drivers take turns behind the wheel.</span><button class="b" id="heroBtn" type="button">Pause</button></div>
   </div>
  </div>
 </header>
@@ -2571,8 +2635,8 @@ PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySele
  ab.onclick=()=>{auto=!auto;store.set('auto',auto);show();PLAYERS.forEach(p=>{if(auto&&p.vis)startP(p);else if(!auto&&p.play&&p.vis)p.toggle()})};
  show()}
 const heroBtn=document.getElementById('heroBtn');
-const hero=new Player(null,['hero'],{svg:document.getElementById('hero'),loop:true,auto:true,btn:heroBtn});
-heroBtn.textContent=hero.play?'Pause':'Play';
-heroBtn.onclick=()=>hero.toggle();
+const heroSvg=document.getElementById('hero');let heroOn=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroSet=()=>{heroSvg.classList.toggle('paused',!heroOn);heroBtn.textContent=heroOn?'Pause':'Play'};heroSet();
+heroBtn.onclick=()=>{heroOn=!heroOn;heroSet()};
 }
 </script></body></html>
