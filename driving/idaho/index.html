@@ -290,6 +290,7 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
 .hz .hzn{animation:hznt 3s ease-out infinite}.hz .hzn2{animation-delay:1s}.hz .hzn3{animation-delay:2s}
 @keyframes hznt{0%{opacity:0;transform:translate(322px,132px) scale(.6) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(262px,52px) scale(1.15) rotate(-18deg)}}
 @media (prefers-reduced-motion: reduce){.hz *{animation:none!important}.hz .hzd2,.hz .hzn{opacity:0}}
+.dvpil{fill:light-dark(#2a2f36,#15181d)}.dvdoor{fill:light-dark(#3a414c,#1b1f26)}.dvsill{stroke:light-dark(#555d69,#2a3039);stroke-width:4}
 </style>
 </head>
 <body>
@@ -1328,13 +1329,13 @@ SC.k3={tab:'Three-point turn',title:'Three-point turn on a narrow street',dur:9.
 SC.lc={tab:'Lane change',title:'Lane change: Signal, Mirrors, Over the shoulder, Go',dur:6.6,
  bg:road(90,210)+L(0,130,400,130,'ld')+L(0,170,400,170,'ld'),
  actors:[
-  {type:'car',c:RED,p:'M-80,110 H560',k:[[0,85],[6.6,646]]},
+  {type:'car',c:RED,p:'M-80,110 H1100',k:[[0,60],[2.2,250],[3,420],[6.6,1160]]},
   {you:1,c:YOU,g:1,bs:1,p:'M-20,150 H230 C290,150 290,110 350,110 H480',k:[[0,50],[3.4,252],[5.4,378],[6.6,450]],s:[[0.6,5.3,'L']]}],
- notes:[[1.2,2.8,90,228,'Car in your blind spot!',true],[3,3.6,250,228,'Shoulder check: clear']],
+ notes:[[1.2,2.4,90,228,'Car in your blind spot!',true],[2.6,3.4,250,228,'Shoulder check: clear']],
  steps:[[0,'You want the left lane. Plan it early.','Hold your speed','Straight','wt'],
   [0.6,'S: Signal left. On a highway, Idaho asks for at least 5 seconds of signal before you move.','Hold speed','Straight','id'],
   [1.2,'M: Mirrors. Rear-view, then left side mirror. A car is in your blind spot (the pink zone). Wait.','Hold speed','Straight','id'],
-  [3,'O: Over the shoulder. A quick head turn to the left. The lane is clear now.','Hold speed','Straight','id'],
+  [2.6,'O: Over the shoulder. A quick head turn to the left. The lane is clear now.','Hold speed','Straight','id'],
   [3.4,'G: Go. Drift over gradually, over about 3 seconds. Keep your speed. Don\'t brake.','Hold speed','Tiny move left, then straighten','wt'],
   [5.4,'Centered in the new lane. Make sure the signal is off.','Hold speed','Straight']]};
 
@@ -2296,16 +2297,19 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
  const G=dvGeo(key),YAW=G.yaw&&G.yaw(me.wx)?Math.atan2(Math.sin(me.wa),Math.cos(me.wa)):0,ca=Math.cos(YAW),sa=Math.sin(YAW);
  const X=me.wx,Y=me.wy;
  const cam=(x,y)=>{const dx=x-X,dy=y-Y;return [dx*ca+dy*sa,-dx*sa+dy*ca]};
+ const QS=DVQ[key]||[],GZ=dvGaze(QS,t),cp=Math.cos(GZ.psi),sp=Math.sin(GZ.psi),SH=GZ.psi*F;
+ const rot=(f,l)=>[f*cp-l*sp,f*sp+l*cp];
+ const camH=(x,y)=>{const [f,l]=cam(x,y);return rot(f,l)};
  const rel=o=>{const [f,l]=cam(o.wx,o.wy);return {f,l,rh:Math.cos(o.wa-YAW)}};
  const others=p.A.filter(o=>o!==me&&o.wx!=null&&!o.hid&&['car','truck','bike','bus','amb'].includes(o.a.type||'car')).map(o=>({o,...rel(o)}));
  const pr=(f,l)=>{f=Math.max(f,1);return [200+l/f*F,HY+H/f*F]};
  let h=`<defs><clipPath id="${p.id}rv"><rect x="150" y="6" width="100" height="34" rx="9"/></clipPath><clipPath id="${p.id}ml"><rect x="12" y="116" width="84" height="50" rx="12"/></clipPath><clipPath id="${p.id}mr"><rect x="304" y="116" width="84" height="50" rx="12"/></clipPath></defs>`;
- h+=`<rect width="400" height="${HY}" class="dvsky"/><rect y="${HY}" width="400" height="${220-HY}" class="gr"/>`;
+ h+=`<g transform="translate(${GZ.ox} ${GZ.oy}) scale(${GZ.z.toFixed(3)}) translate(${(-GZ.cx).toFixed(1)} ${(-GZ.cy).toFixed(1)})"><rect x="-600" y="-200" width="1600" height="${HY+200}" class="dvsky"/><rect x="-600" y="${HY}" width="1600" height="400" class="gr"/>`;
  const NEAR=FMIN*0.6;
  const clipPoly=pts=>{const out=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],ia=a[0]>=NEAR,ib=b[0]>=NEAR;if(ia)out.push(a);if(ia!==ib){const t=(NEAR-a[0])/(b[0]-a[0]);out.push([NEAR,a[1]+t*(b[1]-a[1])])}}return out};
  const P=q=>pr(q[0],q[1]).map(v=>v.toFixed(1)).join(',');
- for(const poly of G.surf){const c=clipPoly(poly.map(q=>cam(q[0],q[1])));if(c.length>2)h+=`<polygon points="${c.map(P).join(' ')}" class="dvroad"/>`}
- const seg=(a,b,cls)=>{let A=cam(a[0],a[1]),B=cam(b[0],b[1]);if(A[0]<NEAR&&B[0]<NEAR)return;if(A[0]<NEAR){const t=(NEAR-A[0])/(B[0]-A[0]);A=[NEAR,A[1]+t*(B[1]-A[1])]}if(B[0]<NEAR){const t=(NEAR-B[0])/(A[0]-B[0]);B=[NEAR,B[1]+t*(A[1]-B[1])]}
+ for(const poly of G.surf){const c=clipPoly(poly.map(q=>camH(q[0],q[1])));if(c.length>2)h+=`<polygon points="${c.map(P).join(' ')}" class="dvroad"/>`}
+ const seg=(a,b,cls)=>{let A=camH(a[0],a[1]),B=camH(b[0],b[1]);if(A[0]<NEAR&&B[0]<NEAR)return;if(A[0]<NEAR){const t=(NEAR-A[0])/(B[0]-A[0]);A=[NEAR,A[1]+t*(B[1]-A[1])]}if(B[0]<NEAR){const t=(NEAR-B[0])/(A[0]-B[0]);B=[NEAR,B[1]+t*(A[1]-B[1])]}
   const pa=pr(A[0],A[1]),pb=pr(B[0],B[1]);h+=`<line x1="${pa[0].toFixed(1)}" y1="${pa[1].toFixed(1)}" x2="${pb[0].toFixed(1)}" y2="${pb[1].toFixed(1)}" class="${cls}"/>`};
  for(const [pts,tp] of G.lines){const cls=tp==='y'?'dvyel':tp==='d'?'dvdash':'dvedge';
   if(tp==='d'){for(const d of pts)seg(d[0],d[1],cls)}else for(let i=1;i<pts.length;i++)seg(pts[i-1],pts[i],cls)}
@@ -2315,7 +2319,8 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
   `<rect x="${x-w*.44}" y="${y-hh*.45}" width="${w*.18}" height="${hh*.14}" rx="${w*.04}" fill="${front?'#fff6c8':(brk||sl?'#ff2a1a':'#a3241b')}"/><rect x="${x+w*.26}" y="${y-hh*.45}" width="${w*.18}" height="${hh*.14}" rx="${w*.04}" fill="${front?'#fff6c8':(brk||sr?'#ff2a1a':'#a3241b')}"/>`+
   (sl&&!front?`<circle cx="${x-w*.44}" cy="${y-hh*.38}" r="${w*.08}" fill="#ffb300"/>`:'')+(sr&&!front?`<circle cx="${x+w*.44}" cy="${y-hh*.38}" r="${w*.08}" fill="#ffb300"/>`:'')+`</g>`};
  p._dvpos=[];
- others.filter(q=>q.f>FMIN&&q.f<FMAX).sort((a,b)=>b.f-a.f).forEach(q=>{const [sx,sy]=pr(q.f,q.l);const w=(q.o.a.type==='truck'?24:q.o.a.type==='bike'?6:18)/q.f*F;p._dvpos.push({o:q.o,f:q.f,l:q.l,sx,sy,w});if(sx+w/2<-10||sx-w/2>410)return;h+=carV(sx,sy,w,q.o,q.rh<0,q.o.wb,q.o.wsl,q.o.wsr)});
+ others.map(q=>{const [fh,lh]=rot(q.f,q.l);return {...q,fh,lh}}).filter(q=>q.fh>FMIN&&q.fh<FMAX).sort((a,b)=>b.fh-a.fh).forEach(q=>{const [sx,sy]=pr(q.fh,q.lh);const w=(q.o.a.type==='truck'?24:q.o.a.type==='bike'?6:18)/q.fh*F;p._dvpos.push({o:q.o,f:q.f,l:q.l,sx,sy,w});if(sx+w/2<-200||sx-w/2>600)return;h+=carV(sx,sy,w,q.o,q.rh<0,q.o.wb,q.o.wsl,q.o.wsr)});
+ h+=`<g transform="translate(${SH.toFixed(1)} 0)">`+DVCAB;
  h+=`<path d="M0,220 L0,190 Q200,170 400,190 L400,220 Z" class="dvdash2"/><path d="M70,220 A62,40 0 0 1 194,220" fill="none" stroke="#3a3f45" stroke-width="9"/>`;
  // mirrors
  let bsL=false,bsR=false;
@@ -2340,11 +2345,12 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
   if(c==='rv')h+=ring(143,-1,114,48,14);
   if(c==='mirL')h+=ring(5,109,98,64,17);
   if(c==='mirR')h+=ring(297,109,98,64,17);
-  if(c==='shL'||c==='shR'){const L=c==='shL',bs=L?bsL:bsR;h+=`<rect x="${L?0:300}" y="0" width="100" height="220" fill="${bs?'rgba(255,59,48,.22)':'rgba(47,211,107,.2)'}"/><path d="${L?'M190,150 Q120,150 60,110':'M210,150 Q280,150 340,110'}" fill="none" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><polygon points="${L?'52,104 70,104 60,122':'348,104 330,104 340,122'}" fill="#ffb300"/>`+
-   `<g class="chip"><rect x="${L?6:306}" y="70" width="88" height="18" rx="9" class="${bs?'rbg':'nbg'}"/><text x="${L?50:350}" y="82.5" text-anchor="middle" class="${bs?'lblw':'lbl'}">${bs?'Car there: wait':'Clear'}</text></g>`}
-  if(c==='goL'||c==='goR'||c==='go'){const tl=c==='goL'?-40:c==='goR'?40:0;const pts=[];for(let f=FMIN;f<=320;f*=1.18){const k=Math.min(1,(f-FMIN)/200),L=tl*k*k*(3-2*k);pts.push(pr(f,L).map(v=>v.toFixed(1)).join(','))}h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#2fd36b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`}
-  if(c==='gap'){const a=pr(FMIN,-60),b=pr(900,-60),c2=pr(900,-20),d=pr(FMIN,-20);h+=`<polygon points="${a} ${b} ${c2} ${d}" fill="rgba(255,179,0,.25)"/>`}
-  const w=Q[3].length*7.2+26;h+=`<g class="chip"><rect x="${200-w/2}" y="52" width="${w}" height="22" rx="11" fill="#1a73e8"/><text x="200" y="67" text-anchor="middle" class="lblw" style="font-size:12.5px">${Q[3]}</text></g>`}
+  if(c==='goL'||c==='goR'||c==='go'){const tl=c==='goL'?-40:c==='goR'?40:0;const pts=[];for(let f=FMIN;f<=320;f*=1.18){const k=Math.min(1,(f-FMIN)/200),L=tl*k*k*(3-2*k);{const [fh,lh]=rot(f,L);if(fh>NEAR)pts.push(pr(fh,lh).map(v=>v.toFixed(1)).join(','))}}h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#2fd36b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`}
+  if(c==='gap'){const a=pr(...rot(FMIN,-60)),b=pr(...rot(900,-60)),c2=pr(...rot(900,-20)),d=pr(...rot(FMIN,-20));h+=`<polygon points="${a} ${b} ${c2} ${d}" fill="rgba(255,179,0,.25)"/>`}
+}
+ h+='</g></g>';
+ const sh=Q&&(Q[2]==='shL'||Q[2]==='shR')&&(t-Q[0])>0.3;if(sh){const bs=Q[2]==='shL'?bsL:bsR;h+=`<g class="chip"><rect x="140" y="84" width="120" height="20" rx="10" class="${bs?'rbg':'nbg'}"/><text x="200" y="98" text-anchor="middle" class="${bs?'lblw':'lbl'}">${bs?'Car there: wait':'Clear beside you'}</text></g>`}
+ h+=dvStepper(QS,t,8,8);
  h+=`<g class="chip"><rect x="318" y="196" width="76" height="17" rx="8.5" class="nbg"/><text x="356" y="208" text-anchor="middle" class="lbl">Driver's view</text></g>`;
  svg.innerHTML=h}
 {const _r=Player.prototype.render;Player.prototype.render=function(tt){_r.call(this,tt);if(this.dvs)drawDV(this,tt??this.t)}}
@@ -2356,26 +2362,38 @@ function setView(p,v){p.view=v;const has=!!p.S.dv;p.vt.hidden=!has;const dv=has&
 SC.lcr={tab:'Lane change (right)',title:'Lane change to the right: Signal, Mirrors, Over the shoulder, Go',dur:6.6,
  bg:road(90,210)+L(0,130,400,130,'ld')+L(0,170,400,170,'ld'),
  actors:[
-  {type:'car',c:RED,p:'M-80,190 H560',k:[[0,85],[6.6,646]]},
+  {type:'car',c:RED,p:'M-80,190 H1100',k:[[0,60],[2.2,250],[3,420],[6.6,1160]]},
   {you:1,c:YOU,g:1,bs:1,p:'M-20,150 H230 C290,150 290,190 350,190 H480',k:[[0,50],[3.4,252],[5.4,378],[6.6,450]],s:[[0.6,5.3,'R']]}],
- notes:[[1.2,2.8,90,72,'Car in your blind spot!',true],[3,3.6,250,72,'Shoulder check: clear']],
+ notes:[[1.2,2.4,90,72,'Car in your blind spot!',true],[2.6,3.4,250,72,'Shoulder check: clear']],
  steps:[[0,'You want the right lane. Plan it early.','Hold your speed','Straight','wt'],
   [0.6,'S: Signal right. On a highway, Idaho asks for at least 5 seconds of signal before you move.','Hold speed','Straight','id'],
   [1.2,'M: Mirrors. Rear-view, then right side mirror. A car is in your right blind spot (the pink zone). Wait.','Hold speed','Straight','id'],
-  [3,'O: Over the shoulder. A quick head turn to the right. The lane is clear now.','Hold speed','Straight','id'],
+  [2.6,'O: Over the shoulder. A quick head turn to the right. The lane is clear now.','Hold speed','Straight','id'],
   [3.4,'G: Go. Drift over gradually, over about 3 seconds. Keep your speed.','Hold speed','Tiny move right, then straighten','wt'],
   [5.4,'Centered in the new lane. Make sure the signal is off.','Hold speed','Straight']],dv:1};
-const DVQ={lc:[[0.6,1.2,'sig','1. Signal left'],[1.2,2.1,'rv','2. Rear-view mirror'],[2.1,3,'mirL','2. Left mirror'],[3,3.4,'shL','3. Over your left shoulder'],[3.4,5.4,'goL','4. Go: ease left']],
- lcr:[[0.6,1.2,'sig','1. Signal right'],[1.2,2.1,'rv','2. Rear-view mirror'],[2.1,3,'mirR','2. Right mirror'],[3,3.4,'shR','3. Over your right shoulder'],[3.4,5.4,'goR','4. Go: ease right']],
- lend:[[0,1.4,'sig','1. Signal left'],[1.4,1.7,'mirL','2. Left mirror'],[1.7,2,'shL','3. Over your left shoulder'],[2,3.8,'goL','4. Slide in']],
- merge:[[3,3.5,'sig','1. Signal left'],[3.5,4,'mirL','2. Left mirror'],[4,4.5,'shL','3. Over your left shoulder'],[4.5,5.4,'goL','4. Blend in']],
- exit:[[0.3,0.8,'sig','1. Signal right'],[0.8,1.1,'mirR','2. Right mirror'],[1.1,1.4,'shR','3. Over your right shoulder'],[1.4,3,'goR','4. Move into the exit lane']],
- pass:[[0.3,0.7,'mirL','1. Left mirror'],[0.7,1,'shL','2. Over your left shoulder'],[1,1.4,'sig','3. Signal left'],[1.4,3.2,'goL','4. Pass'],[3.2,3.8,'rv','5. Is the car in your rear-view?'],[3.8,4.6,'goR','6. Move back in']],
+const DVQ={lc:[[0.6,1.2,'sig','Signal left'],[1.2,1.7,'rv','Rear-view mirror'],[1.7,2.5,'mirL','Left mirror'],[2.6,3.4,'shL','Look over your left shoulder'],[3.4,5.4,'goL','Ease into the left lane']],
+ lcr:[[0.6,1.2,'sig','Signal right'],[1.2,1.7,'rv','Rear-view mirror'],[1.7,2.5,'mirR','Right mirror'],[2.6,3.4,'shR','Look over your right shoulder'],[3.4,5.4,'goR','Ease into the right lane']],
+ lend:[[0,1.0,'sig','Signal left'],[1.0,1.6,'mirL','Left mirror'],[1.6,2.3,'shL','Look over your left shoulder'],[2.3,3.8,'goL','Slide into the gap']],
+ merge:[[3,3.5,'sig','Signal left'],[3.5,4,'mirL','Left mirror'],[4,4.5,'shL','Look over your left shoulder'],[4.5,5.4,'goL','Blend in']],
+ exit:[[0.2,0.6,'sig','Signal right'],[0.6,1.0,'mirR','Right mirror'],[1.0,1.45,'shR','Look over your right shoulder'],[1.45,3,'goR','Move into the exit lane']],
  truck:[[2.8,3.4,'rv','Whole truck in your rear-view?'],[3.4,4.4,'goR','Move back in']],
- tl:[[0,1.8,'sig','1. Signal left'],[1.8,3.9,'gap','2. Wait for a safe gap'],[3.9,4.9,'go','3. Clear: go']],
- fya:[[1.8,4,'gap','Yield: wait for a gap'],[4,5,'go','Clear: go']],
- moto:[[1.8,3,'gap','A car, and a motorcycle behind it'],[3,4.4,'gap','Look twice'],[4.4,5.4,'go','Clear: go']],
  hazbrake:[[1.6,3.4,'haz','Brake, hazards on'],[3.4,6.4,'rv','Watch the car behind']]};
+const GZT={sig:{psi:0,z:1.18,cx:200,cy:150},haz:{psi:0,z:1.18,cx:200,cy:150},rv:{psi:0,z:1.9,cx:200,cy:30},
+ mirL:{psi:.32,z:1.65,cx:54+.32*230,cy:141},mirR:{psi:-.32,z:1.65,cx:346-.32*230,cy:141},shL:{psi:1.2,z:1,cx:200,cy:105},shR:{psi:-1.2,z:1,cx:200,cy:105}};
+const GZ0={psi:0,z:1,cx:200,cy:110};
+function dvGaze(QS,t){const segs=[];let c=0;for(const q of QS){if(q[0]>c)segs.push([c,q[0],GZ0]);segs.push([q[0],q[1],GZT[q[2]]||GZ0]);c=q[1]}segs.push([c,1e9,GZ0]);
+ const sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},mix=(a,b,u)=>({psi:a.psi+(b.psi-a.psi)*u,z:a.z+(b.z-a.z)*u,cx:a.cx+(b.cx-a.cx)*u,cy:a.cy+(b.cy-a.cy)*u});
+ let v=GZ0;for(const [t0,t1,g] of segs){if(t<t1)return {...mix(v,g,sm((t-t0)/0.45)),ox:200,oy:110};v=mix(v,g,sm((t1-t0)/0.45))}return {...GZ0,ox:200,oy:110}}
+function dvStepper(QS,t,x,y){if(!QS.length)return '';let cur=-1;QS.forEach((q,i)=>{if(t>=q[0])cur=i});const act=cur>=0&&t<QS[cur][1];
+ let h=`<g class="chip"><rect x="${x}" y="${y}" width="${QS.length*22+8}" height="26" rx="13" class="nbg"/>`;
+ QS.forEach((q,i)=>{const cx=x+15+i*22,on=i===cur&&act,done=i<cur||(i===cur&&!act);h+=`<circle cx="${cx}" cy="${y+13}" r="9" style="fill:${on?'#1a73e8':done?'var(--mut)':'none'};stroke:${on?'#1a73e8':'var(--mut)'}" stroke-width="1.5"/><text x="${cx}" y="${y+17}" text-anchor="middle" style="font:700 11px system-ui,sans-serif;fill:${on||done?'#fff':'var(--mut)'}">${i+1}</text>`});
+ if(act){const L=QS[cur][3],w=L.length*6.6+20,lx=x+QS.length*22+14;h+=`<rect x="${lx}" y="${y}" width="${w}" height="26" rx="13" fill="#1a73e8"/><text x="${lx+w/2}" y="${y+17.5}" text-anchor="middle" style="font:700 12px system-ui,sans-serif;fill:#fff">${L}</text>`}
+ return h+'</g>'}
+const DVCAB=`<polygon points="-14,0 14,0 26,188 -2,188" class="dvpil"/><polygon points="386,0 414,0 402,188 374,188" class="dvpil"/>`+
+ `<rect x="-430" y="150" width="420" height="80" class="dvdoor"/><path d="M-430,150 H-12" class="dvsill"/><rect x="-340" y="-10" width="34" height="240" class="dvpil"/>`+
+ `<rect x="410" y="150" width="420" height="80" class="dvdoor"/><path d="M412,150 H830" class="dvsill"/><rect x="706" y="-10" width="34" height="240" class="dvpil"/>`;
+
+if(SC.lc){SC.lc.tab='Lane change (left)';SC.lc.title='Lane change to the left: Signal, Mirrors, Over the shoulder, Go'}
 /* ---------- gear selector (P R N D) for scenes with a gear change ---------- */
 var GEAR={stall:{e:1},angle:{e:1},curb:{e:1},para:{e:1},para2:{e:1},para3:{e:1},para4:{e:1},parachk:{e:1},
  backout:{s:1},paraout:{s:1},leave:{s:1},lot:{s:1,e:1},k3:{}};
@@ -2396,6 +2414,12 @@ function drawGear(p,t){if(!p.root||!p.S)return;const key=p.ids[p.cur||0],cfg=GEA
   h+=(on?`<circle cx="378" cy="${y}" r="10.5" style="fill:${L==='R'?'#e8513f':'var(--you)'}"/>`:'')+`<text x="378" y="${y+4.6}" text-anchor="middle" class="${on?'gon':'goff'}">${L}</text>`});
  g.innerHTML=h}
 {const _r2=Player.prototype.render;Player.prototype.render=function(tt){_r2.call(this,tt);drawGear(this,tt??this.t)}}
+
+function drawStepTop(p,t){const svg=p.root&&p.root.querySelector('.stage svg');if(!svg||!p.S)return;const key=p.ids[p.cur||0],QS=typeof DVQ!=='undefined'&&p.S.dv?DVQ[key]:null;
+ let g=svg.querySelector('g.stepbox');if(!QS){if(g)g.remove();return}
+ if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','stepbox');g.setAttribute('aria-hidden','true')}svg.appendChild(g);
+ const html=dvStepper(QS,t,8,8);if(g._h!==html){g._h=html;g.innerHTML=html}}
+{const _r3=Player.prototype.render;Player.prototype.render=function(tt){_r3.call(this,tt);drawStepTop(this,tt??this.t)}}
 /* ---------- standard names (terminology pass) ---------- */
 const NM={
  tl:['Left turn: solid green (yield)','Left turn on a solid green light: wait and yield to oncoming traffic'],
