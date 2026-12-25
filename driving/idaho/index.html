@@ -272,11 +272,11 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
 .hz .hzseat{fill:light-dark(#2f3a5e,#151a29)}.hz .hzseat2{fill:light-dark(#3a4670,#1a2033)}.hz .hzseat3{fill:light-dark(#38446c,#191f31)}.hz .hzpost{fill:#9aa3b5}
 .hz .hzcons{fill:light-dark(#283252,#121725)}.hz .hzcons2{fill:light-dark(#3a4670,#1c2236)}
 .hz .hzsk1{fill:#c98a5e}.hz .hzsk2{fill:#f3c39d}.hz .hzh1{fill:#2b1d16}.hz .hzh2{fill:#8a3f1c}.hz .hzhl1{fill:#5a4234}.hz .hzhl2{fill:#c0682e}
-.hz .hzsh1{fill:#ff8a3d}.hz .hzsh2{fill:#7c5cff}.hz .hzbelt{stroke:#2a2f3a;stroke-width:9;stroke-linecap:round}
+.hz .hzsh1{fill:#00bfff}.hz .hzsh2{fill:#7c5cff}.hz .hzbelt{stroke:#2a2f3a;stroke-width:9;stroke-linecap:round}
 .hz .hzbr1{fill:#2b1d16}.hz .hzbr2{fill:#8a3f1c}.hz .hzno1{fill:#b4764d}.hz .hzno2{fill:#e4a882}.hz .hzblush{fill:#ff7b7b;opacity:.35}.hz .hzear{fill:#ffd23f}
 .hz .hzsg{fill:#15181c}.hz .hzshine{stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round}
 .hz .hzlip1{fill:#9a4a3a}.hz .hzlip2{fill:#d9536a}.hz .hzmouth{fill:#3a1418}
-.hz .hzarm1{stroke:#ff8a3d;stroke-width:20;stroke-linecap:round}.hz .hzarm2{stroke:#7c5cff;stroke-width:19;stroke-linecap:round}
+.hz .hzarm1{stroke:#00aee8;stroke-width:20;stroke-linecap:round}.hz .hzarm2{stroke:#7c5cff;stroke-width:19;stroke-linecap:round}
 .hz .hzdash2{fill:light-dark(#232a3d,#0e121c)}.hz .hzcol{fill:#1d2129}.hz .hzwheel{fill:none;stroke:#1d2129;stroke-width:15}.hz .hzspoke{fill:none;stroke:#1d2129;stroke-width:10;stroke-linecap:round}
 .hz .hzn{fill:light-dark(#ffffff,#ffe27a);opacity:0}
 .hz .hzrec,.hz .hzside{transform-origin:202px 62px}
@@ -1451,8 +1451,22 @@ SC.para={tab:'Parallel',title:'Parallel parking, step by step',dur:8.4,
 const RC=[200,150];
 const rot=(p,k)=>{let [x,y]=p;for(let i=0;i<k;i++)[x,y]=[y,-x];return [x+RC[0],y+RC[1]]};
 const pt=(p,k)=>rot(p,k).map(v=>v.toFixed(1)).join(',');
+/* roundabout street markings (US style): yield-line triangles at each entry, yellow lines on the left of
+   entries and exits along the splitter island and around the central island, set-back crosswalks, lane-use arrows */
+const poly4=(pts,k,cls,st)=>`<polygon points="${pts.map(p=>pt(p,k)).join(' ')}"${cls?` class="${cls}"`:''}${st?` style="${st}"`:''}/>`;
+function rbMarks(o){let s='';const {yld,x0,x1,cw0,cw1,hw,spl,spw,spl1,arrows,inner}=o;
+ s+=`<circle cx="200" cy="150" r="${inner}" fill="none" style="stroke:#f5b800" stroke-width="2"/>`;
+ for(let k=0;k<4;k++){
+  for(let x=x0;x+5<=x1;x+=7)s+=poly4([[x,yld],[x+5,yld],[x+2.5,yld+6]],k,'','fill:var(--mk)');
+  s+=poly4([[0,spl],[-spw,spl1],[spw,spl1]],k,'','fill:none;stroke:#f5b800;stroke-width:1.6;stroke-linejoin:round');
+  for(let x=-hw+2;x+3<=hw-2;x+=6){if(Math.abs(x+1.5)<spw+3)continue;s+=poly4([[x,cw0],[x+3.2,cw0],[x+3.2,cw1],[x,cw1]],k,'','fill:var(--mk);opacity:.92')}
+  (arrows||[]).forEach(([ax,ay,kind])=>{const sh=[[ax,ay+12],[ax,ay-4]];let d=`M${pt(sh[0],k)} L${pt(sh[1],k)}`;
+   s+=`<path d="${d}" style="stroke:var(--mk)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`+poly4([[ax,ay-9],[ax-3.5,ay-3],[ax+3.5,ay-3]],k,'','fill:var(--mk)');
+   if(kind){const sg=kind==='L'?-1:1,b0=[ax,ay+4],b1=[ax+sg*7,ay+4];s+=`<path d="M${pt(b0,k)} L${pt(b1,k)}" style="stroke:var(--mk)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`+poly4([[ax+sg*11,ay+4],[ax+sg*6,ay+0.5],[ax+sg*6,ay+7.5]],k,'','fill:var(--mk)')}})}
+ return s}
 const RBG=(()=>{let s=GROUND+R(0,120,400,60,'as')+R(170,0,60,300,'as')+`<circle cx="200" cy="150" r="84" class="as"/><circle cx="200" cy="150" r="50" style="fill:light-dark(#c2c6ca,#55595e)"/><circle cx="200" cy="150" r="44" class="isl"/>`;
- for(let k=0;k<4;k++){s+=`<polygon points="${pt([0,92],k)} ${pt([-5,140],k)} ${pt([5,140],k)}" class="isl"/>`;s+=`<line x1="${rot([3,88],k)[0]}" y1="${rot([3,88],k)[1]}" x2="${rot([29,88],k)[0]}" y2="${rot([29,88],k)[1]}" class="ld" style="stroke-dasharray:3 3;stroke-width:2.4"/>`}
+ for(let k=0;k<4;k++){s+=`<polygon points="${pt([0,92],k)} ${pt([-5,140],k)} ${pt([5,140],k)}" class="isl"/>`}
+ s+=rbMarks({yld:86,x0:6,x1:29,cw0:104,cw1:116,hw:30,spl:92,spw:5,spl1:140,inner:50});
  return s})();
 function rbPath(ex){
  const a0=60,b=130-90*ex;
@@ -1570,8 +1584,8 @@ SC.pass={tab:'Passing',title:'Passing on a two-lane highway',dur:8,
 /* two-lane roundabouts */
 const RB2G=(()=>{let s=GROUND+R(0,90,400,120,'as')+R(140,0,120,300,'as')+`<circle cx="200" cy="150" r="98" class="as"/><circle cx="200" cy="150" r="70" class="ld" style="stroke-dasharray:6 6"/><circle cx="200" cy="150" r="50" style="fill:light-dark(#c2c6ca,#55595e)"/><circle cx="200" cy="150" r="44" class="isl"/>`;
  for(let k=0;k<4;k++){s+=`<polygon points="${pt([0,104],k)} ${pt([-7,150],k)} ${pt([7,150],k)}" class="isl"/>`;
-  const y1=rot([6,101],k),y2=rot([58,101],k);s+=`<line x1="${y1[0]}" y1="${y1[1]}" x2="${y2[0]}" y2="${y2[1]}" class="ld" style="stroke-dasharray:3 3;stroke-width:2.4"/>`;
   const a1=rot([30,106],k),a2=rot([30,150],k),b1=rot([-30,106],k),b2=rot([-30,150],k);s+=`<line x1="${a1[0]}" y1="${a1[1]}" x2="${a2[0]}" y2="${a2[1]}" class="ld"/><line x1="${b1[0]}" y1="${b1[1]}" x2="${b2[0]}" y2="${b2[1]}" class="ld"/>`}
+ s+=rbMarks({yld:98,x0:8,x1:59,cw0:110,cw1:121,hw:60,spl:104,spw:7,spl1:150,inner:50,arrows:[[15,136,'L'],[45,136,'R']]});
  return s})();
 const D2R=Math.PI/180;
 // lane: 'L' (inner circle, x=15, r=58) or 'R' (outer, x=45, r=82). k: approach (0=S,1=E,2=N,3=W). ex: exit index.
