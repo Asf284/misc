@@ -234,7 +234,7 @@ details{border-radius:14px}
 .caution{border-block-width:2px}
 input[type=range]{accent-color:var(--you)}
 .dvw{margin-top:10px;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px light-dark(rgba(20,40,80,.12),rgba(0,0,0,.5))}.dvw svg{display:block;width:100%;height:auto}.dvw[hidden]{display:none}
-.dvsky{fill:light-dark(#cfe3f6,#1d2a3a)}.dvroad{fill:light-dark(#c9ced4,#3a4149)}.dvedge{stroke:#f4f4f4;stroke-width:2}.dvdash{stroke:#f4f4f4;stroke-width:2;stroke-linecap:round}.dvdash2{fill:#22262b}.dvcar{stroke:rgba(0,0,0,.25);stroke-width:.6}
+.dvsky{fill:light-dark(#cfe3f6,#1d2a3a)}.dvroad{fill:light-dark(#aeb5bf,#3a4149)}.dvedge{stroke:#f4f4f4;stroke-width:2}.dvdash{stroke:#f4f4f4;stroke-width:2;stroke-linecap:round}.dvdash2{fill:#22262b}.dvcar{stroke:rgba(0,0,0,.25);stroke-width:.6}
 .vt{display:inline-flex;padding:4px;gap:4px;border-radius:999px;background:var(--card);border:2px solid var(--you);margin-bottom:10px}.vt[hidden]{display:none}
 .vt button{font:inherit;font-weight:800;font-size:15px;min-height:40px;padding:4px 18px;border-radius:999px;border:0;background:transparent;color:var(--you);cursor:pointer}
 .vt button[aria-pressed=true]{background:var(--you);color:#fff;box-shadow:0 2px 6px light-dark(rgba(26,115,232,.35),rgba(0,0,0,.5))}
@@ -1323,12 +1323,13 @@ SC.lc={tab:'Lane change',title:'Lane change: Signal, Mirrors, Over the shoulder,
  bg:road(90,210)+L(0,130,400,130,'ld')+L(0,170,400,170,'ld'),
  actors:[
   {type:'car',c:RED,p:'M-80,110 H1100',k:[[0,60],[2.2,250],[3,420],[6.6,1160]]},
+  {type:'car',c:G2,p:'M-300,110 H900',k:[[0,150],[6.6,533]]},
   {you:1,c:YOU,g:1,bs:1,p:'M-20,150 H230 C290,150 290,110 350,110 H480',k:[[0,50],[3.4,252],[5.4,378],[6.6,450]],s:[[0.6,5.3,'L']]}],
  notes:[[1.2,2.4,90,228,'Car in your blind spot!',true],[2.6,3.4,250,228,'Shoulder check: clear']],
  steps:[[0,'You want the left lane. Plan it early.','Hold your speed','Straight','wt'],
   [0.6,'S: Signal left. On a highway, Idaho asks for at least 5 seconds of signal before you move.','Hold speed','Straight','id'],
   [1.2,'M: Mirrors. Rear-view, then left side mirror. A car is in your blind spot (the pink zone). Wait.','Hold speed','Straight','id'],
-  [2.6,'O: Over the shoulder. A quick head turn to the left. The lane is clear now.','Hold speed','Straight','id'],
+  [2.6,'O: Over the shoulder. Glance back over your left shoulder, past the pillar behind your door, into your blind spot. It\'s clear now.','Hold speed','Straight','id'],
   [3.4,'G: Go. Drift over gradually, over about 3 seconds. Keep your speed. Don\'t brake.','Hold speed','Tiny move left, then straighten','wt'],
   [5.4,'Centered in the new lane. Make sure the signal is off.','Hold speed','Straight']]};
 
@@ -1376,7 +1377,7 @@ SC.merge={tab:'Merging on',title:'Entering the freeway: speed up, then merge',du
  notes:[[3.4,4.6,250,190,'Gap here']],
  steps:[[0,'On the ramp, look at the freeway early to spot a gap.','Speed up','Follow the ramp','wt'],
   [1.5,'Use the ramp and acceleration lane to reach the speed of freeway traffic.','Up to traffic speed','Straight','id'],
-  [3,'Signal left and look over your left shoulder for a gap.','Match traffic speed','Straight','id'],
+  [3,'Signal left and glance back over your left shoulder for a gap.','Match traffic speed','Straight','id'],
   [4.5,'Blend into the gap. Don\'t stop at the end of the ramp unless you truly must.','Same speed as traffic','Small move left','wt'],
   [5.4,'In the lane. Turn off the signal and keep at least 3 seconds behind the car ahead.','Freeway speed','Straight','id']]};
 SC.exit={tab:'Exiting',title:'Leaving the freeway',dur:6.2,bg:HW(1),
@@ -1539,11 +1540,11 @@ SC.lend={tab:'Lane ends',title:'Your lane ends: merge like a zipper',dur:5.8,
   s+=WS(130,214,'<path d="M24,48 V16 M42,48 V38 L33,27 V16"/>',0.5);return s})(),
  actors:[
   {type:'car',c:RED,p:'M-80,130 H500',k:[[0,140],[5.8,596]]},
-  {type:'car',c:G1,p:'M-80,130 H500',k:[[0,0],[5.8,371]]},
+  {type:'car',c:G1,p:'M-200,130 H500',k:[[0,60],[5.8,431]]},
   {you:1,c:YOU,g:1,p:'M-20,170 H150 C200,170 200,130 250,130 H440',k:[[0,0],[1.4,90],[3.6,250],[5.8,430]],s:[[0.4,3.8,'L']]}],
  notes:[[1.4,3.4,250,220,'Lane ends: merge left']],
  steps:[[0,'A sign shows your lane ends ahead. Signal left early.','Hold speed','Straight','id'],
-  [1.4,'Check your mirror and look over your left shoulder for a gap.','Match the other lane','Straight','id'],
+  [1.4,'Check your mirror and glance back over your left shoulder for a gap.','Match the other lane','Straight','id'],
   [2,'Slide in smoothly, taking turns with the other lane like a zipper. Don\'t stop at the end of your lane unless you must.','Same speed as traffic','Small move left','wt'],
   [3.8,'In the lane. Make sure the signal is off and keep your 3-second gap.','Hold speed','Straight','id']]};
 
@@ -2298,7 +2299,7 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
  const pr=(f,l)=>{f=Math.max(f,1);return [200+l/f*F,HY+H/f*F]};
  let h=`<defs><clipPath id="${p.id}rv"><rect x="150" y="6" width="100" height="34" rx="9"/></clipPath><clipPath id="${p.id}ml"><rect x="12" y="116" width="84" height="50" rx="12"/></clipPath><clipPath id="${p.id}mr"><rect x="304" y="116" width="84" height="50" rx="12"/></clipPath></defs>`;
  h+=`<g transform="translate(${GZ.ox} ${GZ.oy}) scale(${GZ.z.toFixed(3)}) translate(${(-GZ.cx).toFixed(1)} ${(-GZ.cy).toFixed(1)})"><rect x="-600" y="-200" width="1600" height="${HY+200}" class="dvsky"/><rect x="-600" y="${HY}" width="1600" height="400" class="gr"/>`;
- const NEAR=FMIN*0.6;
+ const NEAR=10;
  const clipPoly=pts=>{const out=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],ia=a[0]>=NEAR,ib=b[0]>=NEAR;if(ia)out.push(a);if(ia!==ib){const t=(NEAR-a[0])/(b[0]-a[0]);out.push([NEAR,a[1]+t*(b[1]-a[1])])}}return out};
  const P=q=>pr(q[0],q[1]).map(v=>v.toFixed(1)).join(',');
  for(const poly of G.surf){const c=clipPoly(poly.map(q=>camH(q[0],q[1])));if(c.length>2)h+=`<polygon points="${c.map(P).join(' ')}" class="dvroad"/>`}
@@ -2330,7 +2331,7 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
   (bs?`<g transform="translate(${left?x+12:x+72} 128)"><polygon points="0,-8 8,6 -8,6" fill="#ffb300" stroke="#1d1f22" stroke-width="1"/><text y="4.5" text-anchor="middle" font-size="9" font-weight="800" fill="#1d1f22" font-family="system-ui">!</text></g>`:'');
  h+=mir(12,'ml',mlc,bsL,true)+mir(304,'mr',mrc,bsR,false);
  if(bsL||bsR){const x=bsL?72:328;h+=`<g class="chip"><rect x="${x-62}" y="92" width="124" height="18" rx="9" class="rbg"/><text x="${x}" y="104.5" text-anchor="middle" class="lblw">Car in your blind spot</text></g>`}
- const sl=me.wsl,sr=me.wsr;if(sl||sr)h+=`<g><polygon points="${sl?'176,206 186,199 186,213':'224,206 214,199 214,213'}" fill="#2fd36b"/></g>`;
+ const sl=me.wsl,sr=me.wsr;h+=`<g><polygon points="176,206 186,199 186,213" fill="${sl?'#2fd36b':'#3a3f45'}"/><polygon points="224,206 214,199 214,213" fill="${sr?'#2fd36b':'#3a3f45'}"/></g>`;
  const Q=(DVQ[p.ids[p.cur||0]]||DVQ[Object.keys(SC).find(k=>SC[k]===S)]||[]).find(q=>t>=q[0]&&t<q[1]);
  const ring=(x,y,w,hh,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${r}" fill="none" stroke="#ffb300" stroke-width="4" class="dvring"/>`;
  if(Q){const c=Q[2];
@@ -2342,7 +2343,7 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
   if(c==='gap'){const a=pr(...rot(FMIN,-60)),b=pr(...rot(900,-60)),c2=pr(...rot(900,-20)),d=pr(...rot(FMIN,-20));h+=`<polygon points="${a} ${b} ${c2} ${d}" fill="rgba(255,179,0,.25)"/>`}
 }
  h+='</g></g>';
- const sh=Q&&(Q[2]==='shL'||Q[2]==='shR')&&(t-Q[0])>0.3;if(sh){const bs=Q[2]==='shL'?bsL:bsR;h+=`<g class="chip"><rect x="140" y="84" width="120" height="20" rx="10" class="${bs?'rbg':'nbg'}"/><text x="200" y="98" text-anchor="middle" class="${bs?'lblw':'lbl'}">${bs?'Car there: wait':'Clear beside you'}</text></g>`}
+ const sh=Q&&(Q[2]==='shL'||Q[2]==='shR')&&(t-Q[0])>0.3;if(sh){const L=Q[2]==='shL',bs=L?bsL:bsR,far=(L?mlc:mrc).length>0,tx=bs?'Car there: wait':far?'Blind spot clear, car far behind':'Blind spot clear',w=tx.length*5.9+22;h+=`<g class="chip"><rect x="${200-w/2}" y="84" width="${w}" height="20" rx="10" class="${bs?'rbg':'nbg'}"/><text x="200" y="98" text-anchor="middle" class="${bs?'lblw':'lbl'}">${tx}</text></g>`}
  h+=dvStepper(QS,t,8,8);
  h+=`<g class="chip"><rect x="318" y="196" width="76" height="17" rx="8.5" class="nbg"/><text x="356" y="208" text-anchor="middle" class="lbl">Driver's view</text></g>`;
  svg.innerHTML=h}
@@ -2356,23 +2357,24 @@ SC.lcr={tab:'Lane change (right)',title:'Lane change to the right: Signal, Mirro
  bg:road(90,210)+L(0,130,400,130,'ld')+L(0,170,400,170,'ld'),
  actors:[
   {type:'car',c:RED,p:'M-80,190 H1100',k:[[0,60],[2.2,250],[3,420],[6.6,1160]]},
+  {type:'car',c:G2,p:'M-300,190 H900',k:[[0,150],[6.6,533]]},
   {you:1,c:YOU,g:1,bs:1,p:'M-20,150 H230 C290,150 290,190 350,190 H480',k:[[0,50],[3.4,252],[5.4,378],[6.6,450]],s:[[0.6,5.3,'R']]}],
  notes:[[1.2,2.4,90,72,'Car in your blind spot!',true],[2.6,3.4,250,72,'Shoulder check: clear']],
  steps:[[0,'You want the right lane. Plan it early.','Hold your speed','Straight','wt'],
   [0.6,'S: Signal right. On a highway, Idaho asks for at least 5 seconds of signal before you move.','Hold speed','Straight','id'],
   [1.2,'M: Mirrors. Rear-view, then right side mirror. A car is in your right blind spot (the pink zone). Wait.','Hold speed','Straight','id'],
-  [2.6,'O: Over the shoulder. A quick head turn to the right. The lane is clear now.','Hold speed','Straight','id'],
+  [2.6,'O: Over the shoulder. Glance back over your right shoulder, past the pillar behind the passenger door, into your blind spot. It\'s clear now.','Hold speed','Straight','id'],
   [3.4,'G: Go. Drift over gradually, over about 3 seconds. Keep your speed.','Hold speed','Tiny move right, then straighten','wt'],
   [5.4,'Centered in the new lane. Make sure the signal is off.','Hold speed','Straight']],dv:1};
-const DVQ={lc:[[0.6,1.2,'sig','Signal left'],[1.2,1.7,'rv','Rear-view mirror'],[1.7,2.5,'mirL','Left mirror'],[2.6,3.4,'shL','Look over your left shoulder'],[3.4,5.4,'goL','Ease into the left lane']],
- lcr:[[0.6,1.2,'sig','Signal right'],[1.2,1.7,'rv','Rear-view mirror'],[1.7,2.5,'mirR','Right mirror'],[2.6,3.4,'shR','Look over your right shoulder'],[3.4,5.4,'goR','Ease into the right lane']],
- lend:[[0,1.0,'sig','Signal left'],[1.0,1.6,'mirL','Left mirror'],[1.6,2.3,'shL','Look over your left shoulder'],[2.3,3.8,'goL','Slide into the gap']],
- merge:[[3,3.5,'sig','Signal left'],[3.5,4,'mirL','Left mirror'],[4,4.5,'shL','Look over your left shoulder'],[4.5,5.4,'goL','Blend in']],
- exit:[[0.2,0.6,'sig','Signal right'],[0.6,1.0,'mirR','Right mirror'],[1.0,1.45,'shR','Look over your right shoulder'],[1.45,3,'goR','Move into the exit lane']],
+const DVQ={lc:[[0.6,1.2,'sig','Signal left'],[1.2,1.7,'rv','Rear-view mirror'],[1.7,2.5,'mirL','Left mirror'],[2.6,3.4,'shL','Glance back over your left shoulder'],[3.4,5.4,'goL','Ease into the left lane']],
+ lcr:[[0.6,1.2,'sig','Signal right'],[1.2,1.7,'rv','Rear-view mirror'],[1.7,2.5,'mirR','Right mirror'],[2.6,3.4,'shR','Glance back over your right shoulder'],[3.4,5.4,'goR','Ease into the right lane']],
+ lend:[[0,1.0,'sig','Signal left'],[1.0,1.6,'mirL','Left mirror'],[1.6,2.3,'shL','Glance back over your left shoulder'],[2.3,3.8,'goL','Slide into the gap']],
+ merge:[[3,3.5,'sig','Signal left'],[3.5,4,'mirL','Left mirror'],[4,4.5,'shL','Glance back over your left shoulder'],[4.5,5.4,'goL','Blend in']],
+ exit:[[0.2,0.6,'sig','Signal right'],[0.6,1.0,'mirR','Right mirror'],[1.0,1.45,'shR','Glance back over your right shoulder'],[1.45,3,'goR','Move into the exit lane']],
  truck:[[2.8,3.4,'rv','Whole truck in your rear-view?'],[3.4,4.4,'goR','Move back in']],
  hazbrake:[[1.6,3.4,'haz','Brake, hazards on'],[3.4,6.4,'rv','Watch the car behind']]};
 const GZT={sig:{psi:0,z:1.18,cx:200,cy:150},haz:{psi:0,z:1.18,cx:200,cy:150},rv:{psi:0,z:1.9,cx:200,cy:30},
- mirL:{psi:.32,z:1.65,cx:54+.32*230,cy:141},mirR:{psi:-.32,z:1.65,cx:346-.32*230,cy:141},shL:{psi:1.2,z:1,cx:200,cy:105},shR:{psi:-1.2,z:1,cx:200,cy:105}};
+ mirL:{psi:.32,z:1.65,cx:54+.32*230,cy:141},mirR:{psi:-.32,z:1.65,cx:346-.32*230,cy:141},shL:{psi:2.2,z:1,cx:200,cy:110},shR:{psi:-2.2,z:1,cx:200,cy:110}};
 const GZ0={psi:0,z:1,cx:200,cy:110};
 function dvGaze(QS,t){const segs=[];let c=0;for(const q of QS){if(q[0]>c)segs.push([c,q[0],GZ0]);segs.push([q[0],q[1],GZT[q[2]]||GZ0]);c=q[1]}segs.push([c,1e9,GZ0]);
  const sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},mix=(a,b,u)=>({psi:a.psi+(b.psi-a.psi)*u,z:a.z+(b.z-a.z)*u,cx:a.cx+(b.cx-a.cx)*u,cy:a.cy+(b.cy-a.cy)*u});
@@ -2383,8 +2385,12 @@ function dvStepper(QS,t,x,y){if(!QS.length)return '';let cur=-1;QS.forEach((q,i)
  if(act){const L=QS[cur][3],w=L.length*6.6+20,lx=x+QS.length*22+14;h+=`<rect x="${lx}" y="${y}" width="${w}" height="26" rx="13" fill="#1a73e8"/><text x="${lx+w/2}" y="${y+17.5}" text-anchor="middle" style="font:700 12px system-ui,sans-serif;fill:#fff">${L}</text>`}
  return h+'</g>'}
 const DVCAB=`<polygon points="-14,0 14,0 26,188 -2,188" class="dvpil"/><polygon points="386,0 414,0 402,188 374,188" class="dvpil"/>`+
- `<rect x="-430" y="150" width="420" height="80" class="dvdoor"/><path d="M-430,150 H-12" class="dvsill"/><rect x="-340" y="-10" width="34" height="240" class="dvpil"/>`+
- `<rect x="410" y="150" width="420" height="80" class="dvdoor"/><path d="M412,150 H830" class="dvsill"/><rect x="706" y="-10" width="34" height="240" class="dvpil"/>`;
+ /* left side: front door window, B pillar, rear door window, C pillar (seen when the head turns back over the left shoulder) */
+ `<rect x="-900" y="192" width="888" height="60" class="dvdoor"/><path d="M-900,192 H-12" class="dvsill"/><rect x="-900" y="-10" width="888" height="24" class="dvpil"/>`+
+ `<path d="M-252,-10 H-214 L-206,232 H-258 Z" class="dvpil"/><rect x="-660" y="-10" width="60" height="242" class="dvpil"/><rect x="-560" y="200" width="70" height="10" rx="5" class="dvsill"/>`+
+ /* right side, mirrored */
+ `<rect x="412" y="192" width="888" height="60" class="dvdoor"/><path d="M412,192 H1300" class="dvsill"/><rect x="412" y="-10" width="888" height="24" class="dvpil"/>`+
+ `<path d="M652,-10 H614 L606,232 H658 Z" class="dvpil"/><rect x="1000" y="-10" width="60" height="242" class="dvpil"/><rect x="890" y="200" width="70" height="10" rx="5" class="dvsill"/>`;
 
 if(SC.lc){SC.lc.tab='Lane change (left)';SC.lc.title='Lane change to the left: Signal, Mirrors, Over the shoulder, Go'}
 /* ---------- gear selector (P R N D) for scenes with a gear change ---------- */
@@ -2665,6 +2671,7 @@ document.getElementById('signs').innerHTML=[
  function go(t){T=t;dR.value=t;if(!raf){lt=performance.now();raf=requestAnimationFrame(loop)}}
  dR.oninput=()=>{pl=false;pb.textContent='Play all three';go(+dR.value)};
  pb.onclick=()=>{if(pl){pl=false;pb.textContent='Play all three';return}T=D=9;pl=true;pb.textContent='Pause';go(9)};
+ (window.__AW=window.__AW||[]).push({el:mir.closest('.card')||mir,play(){if(!pl)pb.onclick()},pause(){if(pl)pb.onclick()},playing:()=>pl});
  draw()}}
 
 /* ---------- rear-view check (clear, staged) ---------- */
@@ -2695,6 +2702,7 @@ document.getElementById('signs').innerHTML=[
  function go(t){T=t;dR.value=t;if(!raf){lt=performance.now();raf=requestAnimationFrame(loop)}}
  dR.oninput=()=>{pl=false;pb.textContent='Play: finish the pass';go(+dR.value)};
  pb.onclick=()=>{if(pl){pl=false;pb.textContent='Play: finish the pass';return}T=D=0.2;pl=true;pb.textContent='Pause';go(0.2)};
+ (window.__AW=window.__AW||[]).push({el:mir.closest('.card')||mir,play(){if(!pl)pb.onclick()},pause(){if(pl)pb.onclick()},playing:()=>pl});
  draw()}}
 
 /* ---------- center line: one animation per case ---------- */
@@ -2749,6 +2757,8 @@ document.getElementById('signs').innerHTML=[
   raf=requestAnimationFrame(tick)}
  function start(){if(raf)cancelAnimationFrame(raf);const sgn=dir==='e'?1:-1,sx=dir==='e'?30:570;P={x0:sx,x:sx,s:sx+sgn*46,L:0,ph:'wait',passed:0,trail:[],cross:null};pl=true;pb.textContent='Pause';lt=performance.now();draw();raf=requestAnimationFrame(tick)}
  pb.onclick=()=>{if(pl){pl=false;if(raf)cancelAnimationFrame(raf);raf=0;pb.textContent='Resume';return}if(!P||pb.textContent==='Replay'){start();return}pl=true;pb.textContent='Pause';lt=performance.now();raf=requestAnimationFrame(tick)};
+ (window.__AW=window.__AW||[]).push({el:sv.closest('.card')||sv,play(){if(!pl)pb.onclick()},pause(){if(pl)pb.onclick()},playing:()=>pl,
+  next(){if(pb.textContent!=='Replay')return;const ks=['dd','ds','sd','ss','pz'],bs=[...document.querySelectorAll('#clCase button')],i=(ks.indexOf(mode)+1)%ks.length;if(bs[i])bs[i].click()}});
  P={x0:30,x:30,s:76,L:0,ph:'wait',passed:0,trail:[],cross:null};draw()}}
 
 /* ---------- players ---------- */
@@ -2759,14 +2769,23 @@ PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySele
  const w=document.createElement('div');w.className='dvw';w.hidden=true;w.innerHTML='<svg viewBox="0 0 400 220" role="img" aria-label="Driver\'s view through the windshield, with the mirrors"></svg>';st.after(w);
  p.vt=vt;p.dvw=w;p.dvs=w.querySelector('svg');vt.onclick=e=>{const b=e.target.closest('button');if(b)setView(p,b.dataset.v)};setView(p,'map')});
 /* ---------- autoplay toggle ---------- */
-{const ab=document.getElementById('autoAll');let auto=store.get('auto',false);
+{const ab=document.getElementById('autoAll');let auto=store.get('auto',false);const AW=window.__AW||[];
  const startP=p=>{if(!p.play){if(p.t>=p.S.dur-0.01)p.t=0;p.toggle()}};
  const show=()=>{ab.innerHTML='Autoplay animations <span class="tgl" aria-hidden="true"><i></i></span><b class="tst">'+(auto?'On':'Off')+'</b>';ab.setAttribute('aria-pressed',String(auto));ab.classList.toggle('on',auto)};
  PLAYERS.forEach(p=>{const ld=p.load.bind(p);p.load=i=>{ld(i);if(auto&&p.vis)startP(p)}});
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const p=PLAYERS.find(q=>q.el===e.target);if(!p)return;p.vis=e.isIntersecting;
-   if(!auto)return;if(e.isIntersecting)startP(p);else if(p.play)p.toggle()}),{threshold:0.45});
-  PLAYERS.forEach(p=>io.observe(p.el))}
- ab.onclick=()=>{auto=!auto;store.set('auto',auto);show();PLAYERS.forEach(p=>{if(auto&&p.vis)startP(p);else if(!auto&&p.play&&p.vis)p.toggle()})};
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const p=PLAYERS.find(q=>q.obs===e.target);if(!p)return;p.vis=e.isIntersecting;
+   if(!auto)return;if(e.isIntersecting)startP(p);else if(p.play)p.toggle()}),{threshold:0.3});
+  PLAYERS.forEach(p=>{p.obs=p.el.querySelector('.pmain')||p.el;io.observe(p.obs)});
+  const iw=new IntersectionObserver(es=>es.forEach(e=>{const w=AW.find(q=>q.el===e.target);if(!w)return;w.vis=e.isIntersecting;
+   if(!auto)return;if(e.isIntersecting)w.play();else w.pause()}),{threshold:0.3});
+  AW.forEach(w=>iw.observe(w.el))}
+ /* keep going while autoplay is on: when an animation ends, wait a moment, then play the next tab or case */
+ setInterval(()=>{if(!auto)return;const now=Date.now();
+  PLAYERS.forEach(p=>{if(!p.vis||p.play){p._fin=0;return}if(p.t<p.S.dur-0.01)return;if(!p._fin){p._fin=now;return}if(now-p._fin<1400)return;p._fin=0;
+   if(p.ids.length>1)p.load(((p.cur||0)+1)%p.ids.length);else startP(p)});
+  AW.forEach(w=>{if(!w.vis||w.playing()){w._fin=0;return}if(!w._fin){w._fin=now;return}if(now-w._fin<1400)return;w._fin=0;if(w.next)w.next();if(!w.playing())w.play()})},500);
+ ab.onclick=()=>{auto=!auto;store.set('auto',auto);show();PLAYERS.forEach(p=>{if(auto&&p.vis)startP(p);else if(!auto&&p.play&&p.vis)p.toggle()});AW.forEach(w=>{if(auto&&w.vis)w.play();else if(!auto&&w.vis)w.pause()})};
  show()}
 
 }
