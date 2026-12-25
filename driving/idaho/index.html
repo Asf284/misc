@@ -1554,16 +1554,16 @@ function rbPath(ex){
  const E=`M${pt(e[0],0)} L${pt(e[1],0)} Q${pt(e[2],0)} ${pt(e[3],0)}`;
  let delta=((a0-b)%360+360)%360;
  const xa=[62*Math.cos(130*Math.PI/180),62*Math.sin(130*Math.PI/180)];
- const xp=[xa,[-15,68.2],[-15,90],[-15,170]];
+ const xp=[xa,[-15,68.2],[-15,90],[-15,260]];
  const A=` A62 62 0 ${delta>180?1:0} 0 ${pt(xp[0],ex)}`;
  const X=` Q${pt(xp[1],ex)} ${pt(xp[2],ex)} L${pt(xp[3],ex)}`;
  return {d:E+A+X,dE:plen(E),dA:plen(E+A),L:plen(E+A+X)};
 }
 function rbGrey(){
- const k=3,a0=60-90*k+360,b=130-90*1,ex=1;const e=[[15,170],[15,82],[15,62.9],[31,53.7]];
+ const k=3,a0=60-90*k+360,b=130-90*1,ex=1;const e=[[15,260],[15,82],[15,62.9],[31,53.7]];
  const E=`M${pt(e[0],k)} L${pt(e[1],k)} Q${pt(e[2],k)} ${pt(e[3],k)}`;
  const delta=((a0-b)%360+360)%360;const xa=[62*Math.cos(130*Math.PI/180),62*Math.sin(130*Math.PI/180)];
- const A=` A62 62 0 ${delta>180?1:0} 0 ${pt(xa,ex)}`;const X=` Q${pt([-15,68.2],ex)} ${pt([-15,90],ex)} L${pt([-15,170],ex)}`;
+ const A=` A62 62 0 ${delta>180?1:0} 0 ${pt(xa,ex)}`;const X=` Q${pt([-15,68.2],ex)} ${pt([-15,90],ex)} L${pt([-15,260],ex)}`;
  const dE=plen(E),dA=plen(E+A),Lt=plen(E+A+X);const d60=dE+(a0-60)/delta*(dA-dE);
  const v=70,tP=3.0,t0=Math.max(0,tP-d60/v),d0=Math.max(0,d60-v*tP);
  return {type:'car',c:RED,p:E+A+X,k:[[t0,d0],[tP+(Lt-d60)/v,Lt]],s:[[tP+(dA-dE)*0+(dA-30-d60)/v,tP+(dA-d60)/v+0.4,'R']]};
@@ -1669,19 +1669,19 @@ const RB2G=(()=>{let s=GROUND+R(0,90,400,120,'as')+R(140,0,120,300,'as')+`<circl
  return s})();
 const D2R=Math.PI/180;
 // lane: 'L' (inner circle, x=15, r=58) or 'R' (outer, x=45, r=82). k: approach (0=S,1=E,2=N,3=W). ex: exit index.
-function rb2(lane,k,ex){
+function rb2(lane,k,ex,s0=170){
  const lx=lane==='L'?15:45,r=lane==='L'?58:82,a=lane==='L'?60:40,b=lane==='L'?120:140,ex0=lane==='L'?-15:-45;
- if(lane==='R'&&((ex-k+4)%4)===1){const d=`M${pt([45,170],k)} L${pt([45,110],k)} C${pt([45,62],k)} ${pt([62,45],k)} ${pt([110,45],k)} L${pt([170,45],k)}`;const Lt=plen(d);return {d,dA:plen(`M${pt([45,170],k)} L${pt([45,110],k)} C${pt([45,62],k)} ${pt([62,45],k)} ${pt([110,45],k)}`)-40,L:Lt}}
+ if(lane==='R'&&((ex-k+4)%4)===1){const d=`M${pt([45,s0],k)} L${pt([45,110],k)} C${pt([45,62],k)} ${pt([62,45],k)} ${pt([110,45],k)} L${pt([260,45],k)}`;const Lt=plen(d);return {d,dA:plen(`M${pt([45,s0],k)} L${pt([45,110],k)} C${pt([45,62],k)} ${pt([62,45],k)} ${pt([110,45],k)}`)-40,L:Lt}}
  const J=[r*Math.cos(a*D2R),r*Math.sin(a*D2R)],t=(J[0]-lx)/Math.sin(a*D2R),C=[lx,J[1]+t*Math.cos(a*D2R)];
  const P=[r*Math.cos(b*D2R),r*Math.sin(b*D2R)],u=(ex0-P[0])/Math.sin(b*D2R),C2=[ex0,P[1]-u*Math.cos(b*D2R)];
  const ea=a-90*k,xb=b-90*ex;const delta=((ea-xb)%360+360)%360;
- const E=`M${pt([lx,170],k)} L${pt([lx,C[1]+14],k)} Q${pt(C,k)} ${pt(J,k)}`;
+ const E=`M${pt([lx,s0],k)} L${pt([lx,C[1]+14],k)} Q${pt(C,k)} ${pt(J,k)}`;
  const A=` A${r} ${r} 0 ${delta>180?1:0} 0 ${pt(P,ex)}`;
- const X=` Q${pt(C2,ex)} ${pt([ex0,C2[1]+16],ex)} L${pt([ex0,170],ex)}`;
+ const X=` Q${pt(C2,ex)} ${pt([ex0,C2[1]+16],ex)} L${pt([ex0,260],ex)}`;
  return {d:E+A+X,dE:plen(E),dA:plen(E+A),L:plen(E+A+X),ea,delta};
 }
 function rb2Circ(){// red car circulating in inner lane from W to E, passing our entries around t=3
- const g=rb2('L',3,1);const ang=60;const dpass=g.dE+((g.ea-ang+720)%360)/g.delta*(g.dA-g.dE);
+ const g=rb2('L',3,1,260);const ang=60;const dpass=g.dE+((g.ea-ang+720)%360)/g.delta*(g.dA-g.dE);
  const v=72,tP=3.0,t0=Math.max(0,tP-dpass/v),d0=Math.max(0,dpass-v*tP);
  return {type:'car',c:RED,p:g.d,k:[[t0,d0],[tP+(g.L-dpass)/v,g.L]],s:[[tP+(g.dA-30-dpass)/v,tP+(g.dA-dpass)/v+0.5,'R']]};
 }
