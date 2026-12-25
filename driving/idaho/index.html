@@ -2075,7 +2075,7 @@ SC.hit={tab:'About to hit',title:'Car ahead stops suddenly',dur:4.2,bg:road(110,
 
 SC.skid={tab:'Skid',title:'Back of the car slides on ice',dur:5.6,bg:road(110,190)+dblH(150,0,400)+`<g opacity=".55">${[40,90,150,210,260,320].map((x,i)=>`<ellipse cx="${x}" cy="${160+(i%3)*12}" rx="22" ry="5" fill="#e8f4ff"/>`).join('')}</g>`,
  actors:[{you:1,c:YOU,g:1,p:'M-20,170 H420',k:[[0,0],[1.4,130],[3.6,280],[5.2,370,'o']],yaw:[[1.4,0],[2,28],[2.6,-12],[3.1,5],[3.5,0]]}],
- notes:[[1.4,3.5,200,90,'Look and steer where you want to go',true]],
+ notes:[[1.4,3.5,200,90,'Look and steer where you want to go',true],[1.4,3.5,200,226,'Don\'t press the brake. Ease off the gas.',true]],
  steps:[[0,'Ice or snow: slow down before you need to. Most skids start from too much speed, braking or steering.','Slow','Straight','wt'],
   [1.4,'The back slides out and the car points right. Ease off the gas and the brake. Don\'t slam the brakes.','Ease off','Straight','wt'],
   [2,'Look down your lane and steer gently that way, here a little left. Small, smooth corrections.','Coast','Gently toward where you want to go','wt'],
