@@ -368,6 +368,37 @@ details.notr::details-content{transition:none!important}
  .player.both{--vw2:min(100%,calc((100vh - 190px) / 1.3));--vw2:min(100%,calc((100svh - 190px) / 1.3))}
  .player.both .pmain{position:static}
 }
+
+/* Step 7 practice panel: its own violet look so it stands apart from everything else */
+:root{--qz:light-dark(#6d28d9,#b794ff);--qzbg:light-dark(#f5f0ff,#1f1830);--qzln:light-dark(#c9b5f5,#4b3a78)}
+.quiz{position:relative;margin:22px 0;padding:18px 18px 16px;border-radius:18px;background:var(--qzbg);border:2px solid var(--qz);box-shadow:0 0 0 5px color-mix(in srgb,var(--qz) 14%,transparent),0 14px 30px -16px color-mix(in srgb,var(--qz) 60%,transparent)}
+.quiz h3{margin:8px 0 4px;color:var(--qz);font-size:1.25em}
+.quiz>p{margin:0 0 10px}
+.qzhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.qzbadge{display:inline-flex;align-items:center;gap:6px;background:var(--qz);color:light-dark(#fff,#1a1030);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px 5px 9px;border-radius:999px}
+.qzbadge svg{width:15px;height:15px;fill:currentColor}
+.qzreq{font-size:13.5px;font-weight:700;color:var(--qz)}
+.qzprog{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 12px}
+.qzpips{display:flex;gap:6px}
+.qzpips button{width:34px;height:34px;border-radius:50%;border:2px solid var(--qzln);background:var(--panel);color:var(--ink);font:700 14px/1 inherit;cursor:pointer;padding:0;display:grid;place-items:center}
+.qzpips button.cur{border-color:var(--qz);box-shadow:0 0 0 3px color-mix(in srgb,var(--qz) 30%,transparent)}
+.qzpips button.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.qzpips button.n{background:var(--rd);border-color:var(--rd);color:#fff}
+.qzpips button.cur.y,.qzpips button.cur.n{box-shadow:0 0 0 3px color-mix(in srgb,var(--qz) 45%,transparent)}
+.qzcount{font-weight:800;color:var(--qz)}
+.quiz .card.game{background:var(--panel);border:1px solid var(--qzln)}
+.quiz .opts .b{font-weight:700;border-width:2px;border-color:var(--qz);color:var(--qz);background:transparent;min-height:44px}
+.quiz .opts .b.pick{background:var(--qz);color:light-dark(#fff,#1a1030)}
+.quiz .opts .b:focus-visible,.qzpips button:focus-visible{outline:3px solid var(--qz);outline-offset:2px}
+.qzdone{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:700;background:color-mix(in srgb,var(--ok) 16%,transparent);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.qzdone.on{display:block}
+.qzgate{flex-basis:100%;margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1.5px dashed var(--qz);color:var(--ink);background:var(--qzbg);font-size:15px}
+.qzgate a{color:var(--qz);font-weight:800}
+.qzwarn{margin:12px 0 0;padding:10px 14px;border-radius:12px;font-weight:800;color:light-dark(#fff,#1a1030);background:var(--qz)}
+.quiz.flash{animation:qzf 1.6s ease 2}
+@keyframes qzf{0%,100%{box-shadow:0 0 0 5px color-mix(in srgb,var(--qz) 14%,transparent)}50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--qz) 45%,transparent)}}
+@media(prefers-reduced-motion:reduce){.quiz.flash{animation:none}}
+@media(max-width:700px){.quiz{padding:14px 12px;margin:18px -4px;border-radius:14px}.qzpips button{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -730,8 +761,11 @@ details.notr::details-content{transition:none!important}
     </div>
    </div>
   </div>
-  <h3>Safe to switch? Try it</h3>
-  <p>You're the blue car and want the lane on your left. Decide, then check your answer.</p>
+  <div class="quiz" id="lgQuiz" role="region" aria-labelledby="lgTitle">
+  <div class="qzhead"><span class="qzbadge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 9.9 5.6 14.4 6.1 11 9.1 12 13.6 8 11.3 4 13.6 5 9.1 1.6 6.1 6.1 5.6Z"/></svg>Your turn</span><span class="qzreq">Needed to finish Step 7</span></div>
+  <h3 id="lgTitle">Safe to switch? Answer all 6 situations</h3>
+  <p>You're the blue car and want the lane on your left. Pick an answer for each situation. A wrong answer still counts, and you can try it again.</p>
+  <div class="qzprog"><div class="qzpips" id="lgPips" role="group" aria-label="Situations"></div><span id="lgCount" class="qzcount" aria-live="polite"></span></div>
   <div class="card game">
    <svg id="lgSvg" viewBox="0 0 400 220" style="width:100%;height:auto;border-radius:10px;display:block" role="img" aria-label="Lane change scenario"></svg>
    <div>
@@ -740,6 +774,9 @@ details.notr::details-content{transition:none!important}
     <div class="fb" id="lgFb" role="status"></div>
     <div class="ctrl"><button class="b" type="button" id="lgNext">Next situation</button><span id="lgN" style="color:var(--mut)"></span></div>
    </div>
+  </div>
+  <div class="qzdone" id="lgDone" role="status"></div>
+  <p class="qzwarn" id="lgWarn" role="alert" hidden></p>
   </div>
   <div class="grid2">
    <div class="card"><h3>Good signs it's safe</h3><ul><li>The blind-spot check shows an empty lane.</li><li>You can see the whole front of the car behind in your rear-view mirror.</li><li>There's a gap of about 3 seconds ahead and behind you in the new lane.</li><li>Dashed white line between the lanes.</li></ul></div>
@@ -775,7 +812,7 @@ details.notr::details-content{transition:none!important}
    <div class="card"><h3>Never pass here</h3><ul><li>On hills, curves or anywhere you can't see oncoming traffic.</li><li>Within 100 ft of an intersection or a railroad crossing.</li><li>Within 100 ft of a bridge or tunnel when the view is blocked.</li><li>Past a car stopped at a crosswalk.</li></ul><p style="margin-top:6px">When someone passes you: move to the right side of your lane and don't speed up. Keep steady or slow down.</p></div>
   <div class="card tip"><h3>Did you know?</h3><ul><li>Zipper merge: when a lane ends, use the whole lane and take turns at the merge point. It's smoother than merging early.</li><li>Move over gradually: about 3 seconds from start to finish, keeping your speed.</li><li>If someone is riding close behind you, slow down a little and let them pass rather than speeding up.</li><li>Check your blind spot even with blind-spot warning lights. Sensors can miss motorcycles and bikes.</li></ul></div>
   </div>
-  <div class="donebar"><button class="b pri dn" type="button" data-id="lanes">Mark done, open next step</button><span class="dnote"></span></div>
+  <div class="donebar"><button class="b pri dn" type="button" data-id="lanes" aria-describedby="lgGate">Mark done, open next step</button><span class="dnote"></span><p class="qzgate" id="lgGate" hidden>Answer all 6 situations in <a href="#lgQuiz">Safe to switch?</a> to finish this step. <span class="lgGateN"></span></p></div>
   </div>
  </details>
 </section>
@@ -2589,18 +2626,34 @@ function goTop(m){const y=()=>m.getBoundingClientRect().top+window.scrollY-10;wi
  let moved=false;const st=()=>{moved=true};['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,st,{once:true,passive:true}));
  setTimeout(()=>{['wheel','touchstart','keydown'].forEach(e=>removeEventListener(e,st));const t=y();if(!moved&&Math.abs(window.scrollY-t)>4)window.scrollTo({top:t,behavior:'smooth'})},1100)}
 function openMod(id,scroll){const m=document.getElementById(id);if(!m)return;const d=m.querySelector('details');snapDetails([d],()=>{if(d)d.open=true});if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>goTop(m)))}
+const GATE='lanes';
+/* Step 7 can only be finished once all 6 lane-change situations have an answer (hoisted, so prog() can run before the quiz code) */
+function lgN(){return window.__lgReady?LG.filter((_,i)=>i in lgA).length:0}
+function lgAll(){return lgN()===6}
+function lgOK(){return !window.__lgReady||lgAll()}
+function lgGate(){prog()}
+function lgFirstOpen(){for(let i=0;i<6;i++)if(!(i in lgA))return i;return 0}
+function lgSendBack(){/* finish pressed too early: open Step 7, jump to the quiz on the first unanswered situation */
+ const m=document.getElementById(GATE),d=m.querySelector('details');snapDetails([d],()=>{d.open=true});
+ li=lgFirstOpen();lgDraw();const q=document.getElementById('lgQuiz'),g=document.getElementById('lgWarn');
+ g.textContent=`Answer all 6 situations to finish this step. ${lgN()} of 6 done so far; situation ${li+1} is next.`;g.hidden=false;
+ q.classList.remove('flash');void q.offsetWidth;q.classList.add('flash');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>goTop(q)))}
+function lgReset(){Object.keys(lgA).forEach(k=>delete lgA[k]);Object.keys(lgPick).forEach(k=>delete lgPick[k]);store.set('lgq',lgA);li=0;document.getElementById('lgWarn').hidden=true;lgDraw()}
 function prog(){const n=mods.filter(m=>done[m.id]).length;document.getElementById('progbar').style.width=(100*n/mods.length)+'%';
  document.getElementById('planCount').textContent=`${n} of ${mods.length} done`;
  mods.forEach((m,i)=>{const on=!!done[m.id];m.classList.toggle('isdone',on);const cb=document.getElementById('td-'+m.id);cb.checked=on;cb.closest('li').classList.toggle('on',on);
-  const b=m.querySelector('.dn');const nx=mods[i+1];b.textContent=on?(nx?'Done. Open next step':'Done. Back to the checklist'):(nx?'Mark done, open next step':'Mark done');m.querySelector('.dnote').textContent=on?'Ticked off. Untick it in the checklist above if you want to review again.':''});
+  const b=m.querySelector('.dn');const nx=mods[i+1];b.textContent=on?(nx?'Done. Open next step':'Done. Back to the checklist'):(nx?'Mark done, open next step':'Mark done');m.querySelector('.dnote').textContent=on?'Ticked off. Untick it in the checklist above if you want to review again.':'';
+  if(m.id===GATE){const ok=lgOK();cb.closest('li').title=!ok&&!on?'Answer all 6 situations in Step 7 first':'';const g=document.getElementById('lgGate');if(g){g.hidden=ok||on;const gn=g.querySelector('.lgGateN');if(gn)gn.textContent=`(${lgN()} of 6 done)`}if(ok){const w=document.getElementById('lgWarn');if(w)w.hidden=true}}});
  if(nav)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.id]))}
-todo.addEventListener('change',e=>{const id=e.target.id.slice(3);done[id]=e.target.checked;store.set('done',done);prog()});
+todo.addEventListener('change',e=>{const id=e.target.id.slice(3);if(id===GATE&&e.target.checked&&!lgOK()){e.target.checked=false;lgSendBack();history.replaceState(null,'','#'+GATE);return}done[id]=e.target.checked;store.set('done',done);prog()});
 document.addEventListener('click',e=>{const a=e.target.closest('#todo a');if(a){e.preventDefault();openMod(a.dataset.id,true);history.replaceState(null,'','#'+a.dataset.id);return}
- const b=e.target.closest('.dn');if(b){const id=b.dataset.id,i=mods.findIndex(m=>m.id===id);done[id]=true;store.set('done',done);prog();const cd=mods[i].querySelector('details'),nm=mods[i+1];
+ const b=e.target.closest('.dn');if(b&&b.dataset.id===GATE&&!lgOK()&&!done[GATE]){lgSendBack();return}
+ if(b){const id=b.dataset.id,i=mods.findIndex(m=>m.id===id);done[id]=true;store.set('done',done);prog();const cd=mods[i].querySelector('details'),nm=mods[i+1];
   if(nm){const nd=nm.querySelector('details');snapDetails([cd,nd],()=>{cd.open=false;if(nd)nd.open=true});requestAnimationFrame(()=>requestAnimationFrame(()=>goTop(nm)))}else{snapDetails([cd],()=>{cd.open=false});requestAnimationFrame(()=>requestAnimationFrame(()=>goTop(document.getElementById('plan'))))}}});
 document.getElementById('openAll').onclick=()=>mods.forEach(m=>m.querySelector('details').open=true);
 document.getElementById('closeAll').onclick=()=>mods.forEach(m=>m.querySelector('details').open=false);
-document.getElementById('resetAll').onclick=()=>{mods.forEach(m=>delete done[m.id]);store.set('done',done);prog()};
+document.getElementById('resetAll').onclick=()=>{mods.forEach(m=>delete done[m.id]);store.set('done',done);lgReset();prog()};
 const go=()=>{const h=location.hash.slice(1);if(h&&(h==='testday'||mods.some(m=>m.id===h)))openMod(h,true)};addEventListener('hashchange',go);go();
 prog();
 
@@ -2677,6 +2730,15 @@ const LG=[
  {q:'The intersection is just ahead and you\'re about to cross it.',cars:[[60,110]],ans:'wait',why:'Don\'t change lanes in or right next to an intersection. Cross it first, then change lanes. (Widely taught)',inter:1},
  {q:'A car in the left lane is ahead of you and pulling away, and the lane behind it is clear.',cars:[[300,110]],ans:'go',why:'The gap behind it is open and growing. With a shoulder check showing clear, this is a safe change.'}];
 let li=0;const lS=document.getElementById('lgSvg');
+/* answers are saved on this device like the ticks: index -> true (right) / false (wrong) */
+let lgA=store.get('lgq',{});const lgPick={};
+const lgPips=document.getElementById('lgPips');lgPips.innerHTML=LG.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Situation ${i+1}">${i+1}</button>`).join('');
+lgPips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){li=+b.dataset.i;lgDraw()}});
+function lgUI(){const n=lgN();lgPips.querySelectorAll('button').forEach((b,i)=>{const a=i in lgA;b.className=(i===li?'cur ':'')+(a?(lgA[i]?'y':'n'):'');b.setAttribute('aria-label',`Situation ${i+1}: ${a?(lgA[i]?'right':'wrong, try again'):'not answered'}`);if(i===li)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+ document.getElementById('lgCount').textContent=`${n} of ${LG.length} answered`;
+ const r=LG.filter((_,i)=>lgA[i]===true).length,d=document.getElementById('lgDone');d.classList.toggle('on',n===LG.length);
+ d.textContent=n===LG.length?(r===LG.length?`All 6 answered, all right. You can finish Step 7 now.`:`All 6 answered, ${r} right. You can finish Step 7 now. Tap a red number to try that one again.`):'';
+ lgGate()}
 function lgDraw(){const s=LG[li];let h=`<rect width="400" height="220" style="fill:var(--gr)"/><rect y="${s.three?50:90}" width="400" height="${s.three?160:120}" style="fill:var(--asp)"/>`;
  if(s.three)h+=`<line x1="0" y1="90" x2="400" y2="90" class="ld"/>`;
  h+=s.solid?`<line x1="0" y1="128" x2="400" y2="128" class="lw"/><line x1="0" y1="132" x2="400" y2="132" class="lw"/>`:`<line x1="0" y1="130" x2="400" y2="130" class="ld"/>`;
@@ -2685,10 +2747,17 @@ function lgDraw(){const s=LG[li];let h=`<rect width="400" height="220" style="fi
  h+=`<g transform="translate(200 150)">${BSL}${carMini('var(--you)','x')}<circle cx="-2" r="2.3" fill="#fff"/><circle cx="11.7" cy="-5.2" r="1.9" fill="#ffae00"/></g>`;
  s.cars.forEach(([x,y,sig])=>{h+=`<g transform="translate(${x} ${y})">${carMini('#c8392e','y')}${sig?'<circle cx="11.7" cy="5.2" r="1.9" fill="#ffae00"/>':''}</g>`});
  h+=`<text x="200" y="${s.three?40:80}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)" font-family="Overpass,system-ui">Traffic moves left to right →</text>`;
- lS.innerHTML=h;document.getElementById('lgQ').textContent=s.q;const fb=document.getElementById('lgFb');fb.className='fb';fb.textContent='';document.getElementById('lgN').textContent=`Situation ${li+1} of ${LG.length}`}
-const lgAns=a=>{const s=LG[li],fb=document.getElementById('lgFb');const ok=a===s.ans;fb.className='fb '+(ok?'y':'n');fb.textContent=(ok?'Right. ':'Not this time. ')+s.why};
+ lS.innerHTML=h;document.getElementById('lgQ').textContent=s.q;const fb=document.getElementById('lgFb');fb.className='fb';fb.textContent='';document.getElementById('lgN').textContent=`Situation ${li+1} of ${LG.length}`;
+ ['lgGo','lgWait'].forEach(id=>document.getElementById(id).classList.remove('pick'));if(li in lgA&&lgPick[li]){document.getElementById(lgPick[li]==='go'?'lgGo':'lgWait').classList.add('pick');lgShow(lgPick[li])}lgUI()}
+
+const lgShow=a=>{const s=LG[li],fb=document.getElementById('lgFb');const ok=a===s.ans;fb.className='fb '+(ok?'y':'n');fb.textContent=(ok?'Right. ':'Not this time. ')+s.why};
+const lgAns=a=>{const ok=a===LG[li].ans;lgA[li]=ok;lgPick[li]=a;store.set('lgq',lgA);['lgGo','lgWait'].forEach(id=>document.getElementById(id).classList.toggle('pick',id===(a==='go'?'lgGo':'lgWait')));lgShow(a);lgUI()};
 document.getElementById('lgGo').onclick=()=>lgAns('go');document.getElementById('lgWait').onclick=()=>lgAns('wait');
-document.getElementById('lgNext').onclick=()=>{li=(li+1)%LG.length;lgDraw()};lgDraw();
+document.getElementById('lgNext').onclick=()=>{let j=li;for(let k=1;k<=LG.length;k++){const c=(li+k)%LG.length;if(!(c in lgA)){j=c;break}}if(j===li)j=(li+1)%LG.length;li=j;lgDraw()};window.__lgReady=1;
+/* a tick saved before the quiz existed doesn't count until the 6 are answered */
+if(done[GATE]&&!lgAll()){delete done[GATE];store.set('done',done)}
+li=lgFirstOpen();lgDraw();
+document.querySelector('#lgGate a').addEventListener('click',e=>{e.preventDefault();lgSendBack()});
 
 /* ---------- hill parking ---------- */
 let hd='down',hc='curb';
