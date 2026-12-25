@@ -2050,18 +2050,22 @@ SC.arrows={tab:'Turn-only lane',title:'Lane arrows: right lane must turn right',
   [2.6,'Go straight from the correct lane. Missed your chance? Turn as the lane says, then find another way back.','At the limit','Straight','wt']]};
 
 /* parallel space check */
-SC.parachk={tab:'Is the space big enough?',title:'Choosing a parallel parking space',dur:5,
+SC.parachk={tab:'Is the space big enough?',title:'Choosing a parallel parking space',dur:5.8,
  bg:road(90,210)+R(0,210,400,40,'sw')+L(0,210,400,210,'ce')+dblH(130,0,400)+
   `<g stroke-width="2"><line x1="73" y1="226" x2="103" y2="226" stroke="#c8261c"/><line x1="129" y1="226" x2="174" y2="226" stroke="#1d7a45"/></g>`+
   `<text x="88" y="242" text-anchor="middle" font-size="9" font-weight="700" fill="#c8261c" font-family="system-ui">too short</text><text x="152" y="242" text-anchor="middle" font-size="9" font-weight="700" fill="#1d7a45" font-family="system-ui">fits</text>`,
  actors:[{type:'car',c:G2,at:[60,201.5,0]},{type:'car',c:RED,at:[116,201.5,0]},{type:'car',c:G1,at:[187,201.5,0]},{type:'car',c:'#3c7d6a',at:[262,201.5,0]},
-  {you:1,c:YOU,g:1,p:'M-20,183 H420',k:[[0,0],[1.4,80],[3,190],[4.4,207,'o']],s:[[3,5,'R']]}],
- notes:[[0.8,2.4,100,70,'About 1¼ car lengths: keep going',true],[2.6,5,170,70,'1½ car lengths or more: try it']],
+  {you:1,c:YOU,g:1,p:'M-20,183 H420',k:[[0,0],[1.4,80],[2.4,148,'o'],[3.4,148],[4.4,190,'i'],[5.4,207,'o']],s:[[3.6,5.8,'R']]}],
+ notes:[[0.8,2.4,100,70,'About 1¼ car lengths: keep going',true],[3.4,5.8,170,70,'1½ car lengths or more: try it']],
+ marks:[[2.4,3.4,`<line x1="129" y1="174" x2="129" y2="196" stroke="#e5383b" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="129" cy="189.5" r="2.4" fill="#e5383b"/><rect x="171" y="192" width="32" height="19" rx="3" fill="none" stroke="#e5383b" stroke-width="1.6"/>`+
+  `<rect x="66" y="160" width="126" height="11" rx="3" fill="#e5383b"/><text x="129" y="168" text-anchor="middle" font-size="7.4" font-weight="700" fill="#fff" font-family="Overpass,system-ui">Your B-pillar level with its front</text>`+
+  `<rect x="138" y="213" width="100" height="11" rx="3" fill="#e5383b"/><text x="188" y="221" text-anchor="middle" font-size="7.4" font-weight="700" fill="#fff" font-family="Overpass,system-ui">Whole car ahead in view</text>`]],
  steps:[[0,'Drive slowly along the parked cars, looking at the gaps before you commit.','About 5 mph','Straight','wt'],
   [0.8,'This gap is only a little longer than your car. Don\'t try it. Keep going.','About 5 mph','Straight','wt'],
-  [2.6,'This gap is at least one and a half times your car\'s length. A quick check: as you pass it, you should see clearly more than one car length of curb.','About 5 mph','Straight','wt'],
-  [3,'Also check: no fire hydrant within 15 feet, not within 20 feet of a crosswalk, not across a driveway, no No Parking sign.','Slowing','Straight','id'],
-  [4.4,'Signal right and stop next to the car in front of the space, about 2 to 3 feet away, back bumpers even. Now start the parallel park.','0 mph','Straight','wt']]};
+  [2.4,'Instructor\'s tip: when your B-pillar (the post behind your door) is level with the front of the car behind the gap, and you can still see the whole car in front of the gap, the space is big enough.','0 mph','Straight','id'],
+  [3.4,'This gap is at least one and a half times your car\'s length. As you pass it, you should see clearly more than one car length of curb.','About 5 mph','Straight','wt'],
+  [4,'Also check: no fire hydrant within 15 feet, not within 20 feet of a crosswalk, not across a driveway, no No Parking sign.','Slowing','Straight','id'],
+  [5.4,'Signal right and stop next to the car in front of the space, about 2 to 3 feet away, back bumpers even. Now start the parallel park.','0 mph','Straight','wt']]};
 
 /* emergencies */
 SC.hit={tab:'About to hit',title:'Car ahead stops suddenly',dur:4.2,bg:road(110,190)+L(0,150,400,150,'ld'),
