@@ -1533,19 +1533,19 @@ SC.merge={tab:'Merging on',title:'Entering the freeway: speed up, then merge',du
   [3,'Signal left and glance back over your left shoulder for a gap.','Match traffic speed','Straight','id'],
   [4.5,'Blend into the gap. Don\'t stop at the end of the ramp unless you truly must.','Same speed as traffic','Small move left','wt'],
   [5.4,'In the lane. Turn off the signal and keep at least 3 seconds behind the car ahead.','Freeway speed','Straight','id']]};
-SC.exit={tab:'Exiting',title:'Leaving the freeway',dur:6.2,bg:HW(1),
+SC.exit={tab:'Exiting',title:'Leaving the freeway',dur:6.6,bg:HW(1),
  actors:[
   {type:'car',c:G2,p:'M-300,80 H800',k:[[0,330],[6.2,1050]]},
   {type:'car',c:G1,p:'M-300,120 H800',k:[[0,80],[6.2,730]]},
-  {type:'car',c:RED,p:'M-300,155 H300 C350,155 360,210 410,282 L520,440',k:[[0,190],[1,380],[2,570],[3.2,780],[4.4,960]],s:[[1.5,3.4,'R']]},
-  {you:1,c:YOU,g:1,p:'M-20,120 H150 C180,120 185,155 215,155 H300 C350,155 360,210 410,282 L520,440',k:[[0,0],[2,210],[3,300],[4.6,385],[6.2,520]],s:[[0.3,2.4,'R']]}],
- notes:[[1.5,3.2,220,200,'Dotted line: exit only']],
+  {type:'car',c:RED,p:'M-300,155 H300 C350,155 360,210 410,282 L520,440',k:[[0,100],[0.9,260],[1.4,360],[1.8,435],[2.05,478],[5.1,932]],s:[[2.2,4,'R']]},
+  {you:1,c:YOU,g:1,p:'M-20,120 H150 C180,120 185,155 215,155 H300 C350,155 360,210 410,282 L520,440',k:[[0,0],[2,170],[3.2,280],[4.9,390],[6.6,525]],s:[[0.3,2.9,'R']]}],
+ notes:[[2,3.4,220,200,'Dotted line: exit only']],
  steps:[[0,'Your exit is ahead. The right lane is a normal lane until the wide dotted line starts; from there it becomes exit-only.','Freeway speed','Straight','wt'],
   [0.3,'Signal right at least 5 seconds before you exit.','Hold speed','Straight','id'],
   [0.6,'Right mirror: a red car is coming up in the right lane.','Hold speed','Straight','id'],
-  [1.0,'Glance over your right shoulder: the red car is beside you, in your blind spot. Wait for it to pass.','Hold speed','Straight','id'],
-  [1.45,'Clear. Move over where the dotted line starts. Don\'t slow down while still in a freeway lane.','Hold speed','Small move right','wt'],
-  [3,'Now in the exit lane, slow down for the ramp.','Slow to the ramp speed','Follow the ramp','wt']]};
+  [1.0,'Glance over your right shoulder: the red car is beside you, in your blind spot. Keep looking and wait for it to pass.','Hold speed','Straight','id'],
+  [2.0,'It has passed and the lane is clear. Move over where the dotted line starts. Don\'t slow down while still in a freeway lane.','Hold speed','Small move right','wt'],
+  [3.2,'Now in the exit lane, slow down for the ramp.','Slow to the ramp speed','Follow the ramp','wt']]};
 
 /* parking */
 const LOT=(angle)=>{let s=`<rect width="400" height="300" class="as"/>`+R(0,0,400,58,'gr')+R(0,232,400,68,'gr')+L(0,62,400,62,'ce')+L(0,228,400,228,'ce');
@@ -2494,7 +2494,7 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||(p.view!=='dv'&&p.view!=='b
   `<rect x="${x-w*.44}" y="${y-hh*.45}" width="${w*.18}" height="${hh*.14}" rx="${w*.04}" fill="${front?'#fff6c8':(brk||sl?'#ff2a1a':'#a3241b')}"/><rect x="${x+w*.26}" y="${y-hh*.45}" width="${w*.18}" height="${hh*.14}" rx="${w*.04}" fill="${front?'#fff6c8':(brk||sr?'#ff2a1a':'#a3241b')}"/>`+
   (sl&&!front?`<circle cx="${x-w*.44}" cy="${y-hh*.38}" r="${w*.08}" fill="#ffb300"/>`:'')+(sr&&!front?`<circle cx="${x+w*.44}" cy="${y-hh*.38}" r="${w*.08}" fill="#ffb300"/>`:'')+`</g>`};
  p._dvpos=[];
- others.map(q=>{const [fh,lh]=rot(q.f,q.l);return {...q,fh,lh}}).filter(q=>q.fh>FMIN&&q.fh<FMAX).sort((a,b)=>b.fh-a.fh).forEach(q=>{const [sx,sy]=pr(q.fh,q.lh);const w=(q.o.a.type==='truck'?24:q.o.a.type==='bike'?6:18)/q.fh*F;p._dvpos.push({o:q.o,f:q.f,l:q.l,sx,sy,w});if(sx+w/2<-200||sx-w/2>600)return;h+=carV(sx,sy,w,q.o,q.rh<0,q.o.wb,q.o.wsl,q.o.wsr)});
+ others.map(q=>{const [fh,lh]=rot(q.f,q.l);return {...q,fh,lh}}).filter(q=>q.fh>(Math.abs(GZ.psi)>1?16:FMIN)&&q.fh<FMAX).sort((a,b)=>b.fh-a.fh).forEach(q=>{const [sx,sy]=pr(q.fh,q.lh);const w=(q.o.a.type==='truck'?24:q.o.a.type==='bike'?6:18)/q.fh*F;p._dvpos.push({o:q.o,f:q.f,l:q.l,sx,sy,w});if(sx+w/2<-200||sx-w/2>600)return;h+=carV(sx,sy,w,q.o,q.rh<0,q.o.wb,q.o.wsl,q.o.wsr)});
  h+=`<g transform="translate(${SH.toFixed(1)} 0)">`+DVCAB;
  h+=`<path d="M0,220 L0,190 Q200,170 400,190 L400,220 Z" class="dvdash2"/><path d="M70,220 A62,40 0 0 1 194,220" fill="none" stroke="#3a3f45" stroke-width="9"/>`;
  // mirrors
@@ -2551,7 +2551,7 @@ const DVQ={lc:[[0.6,1.2,'sig','Signal left'],[1.2,1.7,'rv','Rear-view mirror'],[
  lcr:[[0.6,1.2,'sig','Signal right'],[1.2,1.7,'rv','Rear-view mirror'],[1.7,2.5,'mirR','Right mirror'],[2.6,3.4,'shR','Glance back over your right shoulder'],[3.4,5.4,'goR','Ease into the right lane']],
  lend:[[0,1.0,'sig','Signal left'],[1.0,1.6,'mirL','Left mirror'],[1.6,2.3,'shL','Glance back over your left shoulder'],[2.3,3.8,'goL','Slide into the gap']],
  merge:[[3,3.5,'sig','Signal left'],[3.5,4,'mirL','Left mirror'],[4,4.5,'shL','Glance back over your left shoulder'],[4.5,5.4,'goL','Blend in']],
- exit:[[0.2,0.6,'sig','Signal right'],[0.6,1.0,'mirR','Right mirror'],[1.0,1.45,'shR','Glance back over your right shoulder'],[1.45,3,'goR','Move into the exit lane']],
+ exit:[[0.2,0.6,'sig','Signal right'],[0.6,1.0,'mirR','Right mirror'],[1.0,2.0,'shR','Glance back over your right shoulder'],[2.0,3.4,'goR','Move into the exit lane']],
  truck:[[2.8,3.4,'rv','Whole truck in your rear-view?'],[3.4,4.4,'goR','Move back in']],
  hazbrake:[[1.6,3.4,'haz','Brake, hazards on'],[3.4,6.4,'rv','Watch the car behind']]};
 const GZT={sig:{psi:0,z:1.18,cx:200,cy:150},haz:{psi:0,z:1.18,cx:200,cy:150},rv:{psi:0,z:1.9,cx:200,cy:30},
