@@ -320,7 +320,6 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
  </g>
  </g>
 </svg>
-   <div class="herocap"><span>Two drivers take turns behind the wheel.</span><button class="b" id="heroBtn" type="button">Pause</button></div>
   </div>
  </div>
 </header>
@@ -2650,9 +2649,6 @@ PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySele
   PLAYERS.forEach(p=>io.observe(p.el))}
  ab.onclick=()=>{auto=!auto;store.set('auto',auto);show();PLAYERS.forEach(p=>{if(auto&&p.vis)startP(p);else if(!auto&&p.play&&p.vis)p.toggle()})};
  show()}
-const heroBtn=document.getElementById('heroBtn');
-const heroSvg=document.getElementById('hero');let heroOn=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const heroSet=()=>{heroSvg.classList.toggle('paused',!heroOn);heroBtn.textContent=heroOn?'Pause':'Play'};heroSet();
-heroBtn.onclick=()=>{heroOn=!heroOn;heroSet()};
+
 }
 </script></body></html>
