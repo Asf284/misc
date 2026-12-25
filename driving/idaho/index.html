@@ -415,6 +415,10 @@ details.notr::details-content{transition:none!important}
 .mkkey ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .mkkey li{display:flex;gap:12px;align-items:flex-start}
 .mkkey .mki{flex:none;width:58px;height:34px;border-radius:6px;border:1px solid var(--line);margin-top:2px}
+.ldot{stroke:var(--mk);stroke-width:3.6;stroke-dasharray:3 6;fill:none}
+.dvdot{stroke:#f4f4f4;stroke-width:4.5;stroke-linecap:butt}
+.lnkey{list-style:none;padding:0;margin:0;display:grid;gap:8px}.lnkey li{display:flex;gap:12px;align-items:center}
+.lnkey svg{flex:none;width:58px;height:22px;border-radius:5px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -655,10 +659,8 @@ details.notr::details-content{transition:none!important}
   <p class="lead">Idaho's basic rule: drive at a "reasonable and prudent" speed. Signs give the maximum. On the test, more than 10 mph over, or an unsafe speed, is a critical error. Driving so slowly that you hold up traffic is illegal too.</p>
   <div class="grid2">
    <div class="card">
-    <h3>Idaho speed limits</h3>
-    <p style="font-size:15px;color:var(--mut)">The most you may drive on each kind of road when no sign says otherwise.</p>
-    <div class="bars" id="limits"></div>
-    <p style="font-size:14px;color:var(--mut)">School zones: obey the posted school speed.</p>
+    <h3>Speed limits</h3>
+    <ul><li><b>Follow the posted limit</b> and keep with the flow of traffic, never above the limit.</li><li><b>No sign in a residential, business or urban area:</b> 35 mph.</li><li><b>School zones:</b> the posted school speed (Step 8).</li></ul>
    </div>
    <div class="card">
     <h3>Typical speeds for each move</h3>
@@ -892,8 +894,13 @@ details.notr::details-content{transition:none!important}
  <details class="wrap" id="d-freeway">
   <summary><span class="ck" aria-hidden="true"></span><span class="step">Step 10</span><span class="sh">Highway and freeway: merging and exiting</span><span class="chev" aria-hidden="true"></span></summary>
   <div class="body">
-  <p class="lead">Idaho interstates allow 75 mph (80 where posted). The key skill is matching the speed of traffic on the ramp so you can slide into a gap.</p>
+  <p class="lead">Follow the posted limit and keep with traffic. The key skill is matching the speed of traffic on the ramp so you can slide into a gap.</p>
   <div class="player" data-s="merge,exit,hazbrake,truck"></div>
+  <div class="card"><h3>White lines at an exit</h3><ul class="lnkey">
+   <li><svg viewBox="0 0 58 22" aria-hidden="true"><rect width="58" height="22" class="as"/><line x1="3" y1="11" x2="55" y2="11" class="ld" style="stroke-width:2.2"/></svg><span><b>Dashed:</b> a normal lane line. You may change lanes when it's safe.</span></li>
+   <li><svg viewBox="0 0 58 22" aria-hidden="true"><rect width="58" height="22" class="as"/><line x1="3" y1="11" x2="55" y2="11" class="ldot"/></svg><span><b>Wide, short dots:</b> the lane ahead changes, here becoming exit-only. Move into it to exit, or out of it if you're staying on.</span></li>
+   <li><svg viewBox="0 0 58 22" aria-hidden="true"><rect width="58" height="22" class="as"/><line x1="3" y1="11" x2="55" y2="11" class="lw" style="stroke-width:2.2"/></svg><span><b>Solid:</b> stay in your lane and don't cross, for example beside the gore (the V where the ramp splits off).</span></li>
+  </ul></div>
   <div class="card"><h3>Hazard lights: when to use them</h3><ul>
    <li><b>Stopped on the shoulder</b> or broken down: always.</li>
    <li><b>Sudden slowdown or stopped traffic ahead on a highway:</b> tap your brakes and flash your hazards briefly to warn the car behind (Idaho law allows this), then turn them off once traffic moves.</li>
@@ -1086,6 +1093,7 @@ details.notr::details-content{transition:none!important}
    <li><a href="https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH9/SECT49-920/">Idaho Code 49-920: hazard warning lamps</a></li>
    <li><a href="https://apps.itd.idaho.gov/apps/MediaManagerMVC/transporter/2014/082214_Trans/082214_SchoolZones.html">ITD: School zones require lower speeds</a></li>
    <li><a href="https://ktvb.com/article/traffic/achd-school-zone-flashers/277-e524c691-de79-434d-b010-4730f0d2df53">KTVB: ACHD school zone flashers (20 mph)</a></li>
+   <li><a href="https://mutcd.fhwa.dot.gov/HTM/2009/part3/part3a.htm">MUTCD Chapter 3A: what solid, dashed and dotted lines mean</a></li>
    <li><a href="https://mutcd.fhwa.dot.gov/HTM/2009/part3/part3c.htm">MUTCD Chapter 3C: roundabout markings (yield lines, edge lines, lane lines, crosswalks, lane arrows)</a></li>
    <li><a href="https://itd.idaho.gov/news/slow-down-move-over-save-a-life/">ITD: Slow down, move over</a></li>
    <li><a href="https://apps.itd.idaho.gov/Apps/MediaManagerMVC/Transporter/2020/062620_Trans/062620_HandsFreeLaw.html">ITD: Idaho's hands-free phone law</a></li>
@@ -1510,7 +1518,8 @@ SC.curve={tab:'Curve',title:'Slow before the curve, not in it',dur:5.8,
 /* freeway */
 const HW=(exit)=>{let s=GROUND+R(0,60,400,80,'as')+L(0,62,400,62,'ly')+L(0,100,400,100,'ld');
  if(!exit){s+=`<path d="M-10,290 C60,290 70,155 130,155" style="stroke:var(--asp)" stroke-width="26" fill="none"/>`+R(110,142,190,26,'as')+`<polygon points="300,142 348,142 300,168" class="as"/>`+L(0,138,200,138,'lw')+L(200,140,300,140,'ld')+L(345,138,400,138,'lw')+L(110,168,300,168,'ce')}
- else{s+=`<polygon points="150,142 190,142 190,168" class="as"/>`+R(190,142,110,26,'as')+`<path d="M300,155 C350,155 360,210 410,282" style="stroke:var(--asp)" stroke-width="26" fill="none"/>`+L(0,138,190,138,'lw')+L(190,140,300,140,'ld')+L(190,168,300,168,'ce')}
+ else{/* the exit lane runs the whole way back like a normal lane; the wide dotted "exit only" line starts where you move over, then the solid gore line */
+  s+=R(0,140,300,28,'as')+`<path d="M300,155 C350,155 360,210 410,282 L520,440" style="stroke:var(--asp)" stroke-width="26" fill="none"/>`+L(0,140,140,140,'ld')+L(140,140,300,140,'ldot')+L(300,139,400,139,'lw')+L(0,168,300,168,'ce')}
  return s};
 SC.merge={tab:'Merging on',title:'Entering the freeway: speed up, then merge',dur:6.8,bg:HW(0),
  actors:[
@@ -1528,10 +1537,14 @@ SC.exit={tab:'Exiting',title:'Leaving the freeway',dur:6.2,bg:HW(1),
  actors:[
   {type:'car',c:G2,p:'M-300,80 H800',k:[[0,330],[6.2,1050]]},
   {type:'car',c:G1,p:'M-300,120 H800',k:[[0,80],[6.2,730]]},
-  {you:1,c:YOU,g:1,p:'M-20,120 H150 C180,120 185,155 215,155 H300 C350,155 360,210 410,282',k:[[0,0],[2,210],[3,300],[4.6,385],[6.2,455]],s:[[0.3,2.4,'R']]}],
- steps:[[0,'Be in the right lane well before your exit.','Freeway speed','Straight','wt'],
+  {type:'car',c:RED,p:'M-300,155 H300 C350,155 360,210 410,282 L520,440',k:[[0,190],[1,380],[2,570],[3.2,780],[4.4,960]],s:[[1.5,3.4,'R']]},
+  {you:1,c:YOU,g:1,p:'M-20,120 H150 C180,120 185,155 215,155 H300 C350,155 360,210 410,282 L520,440',k:[[0,0],[2,210],[3,300],[4.6,385],[6.2,520]],s:[[0.3,2.4,'R']]}],
+ notes:[[1.5,3.2,220,200,'Dotted line: exit only']],
+ steps:[[0,'Your exit is ahead. The right lane is a normal lane until the wide dotted line starts; from there it becomes exit-only.','Freeway speed','Straight','wt'],
   [0.3,'Signal right at least 5 seconds before you exit.','Hold speed','Straight','id'],
-  [1.4,'Move into the exit lane. Don\'t slow down while still in a freeway lane.','Hold speed','Small move right','wt'],
+  [0.6,'Right mirror: a red car is coming up in the right lane.','Hold speed','Straight','id'],
+  [1.0,'Glance over your right shoulder: the red car is beside you, in your blind spot. Wait for it to pass.','Hold speed','Straight','id'],
+  [1.45,'Clear. Move over where the dotted line starts. Don\'t slow down while still in a freeway lane.','Hold speed','Small move right','wt'],
   [3,'Now in the exit lane, slow down for the ramp.','Slow to the ramp speed','Follow the ramp','wt']]};
 
 /* parking */
@@ -2328,7 +2341,7 @@ SC.hazbrake={tab:'Sudden slowdown: hazards',title:'Traffic stops suddenly on the
   [6.4,'Traffic moves again. Turn the hazards off once you\'re moving with traffic, so other drivers don\'t think you\'re stopped or in trouble.','Speed up gently','Straight','wt']]};
 
 /* ---------- blind spots on more scenes ---------- */
-[['lend',2],['merge',3],['exit',2],['truck',1],['pass',2],['lc',0],['merge',0],['pass',0]].forEach(([s,i])=>{if(SC[s]&&SC[s].actors[i])SC[s].actors[i].bs=1});
+[['lend',2],['merge',3],['exit',3],['truck',1],['pass',2],['lc',0],['merge',0],['pass',0]].forEach(([s,i])=>{if(SC[s]&&SC[s].actors[i])SC[s].actors[i].bs=1});
 
 /* ---------- breakdown, clearer ---------- */
 SC.breakdown.dur=10;
@@ -2435,8 +2448,9 @@ function dvGeo(k){if(DVG[k])return DVG[k];const B=3000,R=(x0,x1,y0,y1)=>[[x0,y0]
   g={yaw:x=>x<130,surf:[R(-B,B,60,140),r.poly,R(110,300,140,168),[[300,140],[348,140],[300,168]]],
    lines:[[[[-B,62],[B,62]],'y'],[dash(-B,B,100),'d'],[[[-B,138],[200,138]],'s'],[dash(200,300,140),'d'],[[[345,138],[B,138]],'s'],[[[110,168],[300,168],[348,141]],'s'],[r.e1,'s'],[r.e2,'s']]}}
  else if(k==='exit'){const r=ramp(bez([300,155],[350,155],[360,210],[410,282]));const r2=ramp([[410,282],[520,440],[700,700]]);
-  g={yaw:x=>x>300,surf:[R(-B,B,60,140),[[150,140],[190,140],[190,168]],R(190,300,140,168),r.poly,r2.poly],
-   lines:[[[[-B,62],[B,62]],'y'],[dash(-B,B,100),'d'],[[[-B,138],[190,138]],'s'],[dash(190,300,140),'d'],[[[300,138],[B,138]],'s'],[[[150,141],[190,168],[300,168]],'s'],[r.e1,'s'],[r.e2,'s'],[r2.e1,'s'],[r2.e2,'s']]}}
+  const dots=(x0,x1,y)=>{const o=[];for(let x=x0;x+6<=x1;x+=14)o.push([[x,y],[x+6,y]]);return o};
+  g={yaw:x=>x>300,surf:[R(-B,B,60,140),R(-B,300,140,168),r.poly,r2.poly],
+   lines:[[[[-B,62],[B,62]],'y'],[dash(-B,B,100),'d'],[dash(-B,140,140),'d'],[dots(140,300,140),'o'],[[[300,139],[B,139]],'s'],[[[-B,168],[300,168]],'s'],[r.e1,'s'],[r.e2,'s'],[r2.e1,'s'],[r2.e2,'s']]}}
  else g={surf:[R(-B,B,0,300)],lines:[]};
  return DVG[k]=g}
 const Y0=o=>o.wy;
@@ -2463,8 +2477,8 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||(p.view!=='dv'&&p.view!=='b
  for(const poly of G.surf){const c=clipPoly(poly.map(q=>camH(q[0],q[1])));if(c.length>2)h+=`<polygon points="${c.map(P).join(' ')}" class="dvroad"/>`}
  const seg=(a,b,cls)=>{let A=camH(a[0],a[1]),B=camH(b[0],b[1]);if(A[0]<NEAR&&B[0]<NEAR)return;if(A[0]<NEAR){const t=(NEAR-A[0])/(B[0]-A[0]);A=[NEAR,A[1]+t*(B[1]-A[1])]}if(B[0]<NEAR){const t=(NEAR-B[0])/(A[0]-B[0]);B=[NEAR,B[1]+t*(A[1]-B[1])]}
   const pa=pr(A[0],A[1]),pb=pr(B[0],B[1]);h+=`<line x1="${pa[0].toFixed(1)}" y1="${pa[1].toFixed(1)}" x2="${pb[0].toFixed(1)}" y2="${pb[1].toFixed(1)}" class="${cls}"/>`};
- for(const [pts,tp] of G.lines){const cls=tp==='y'?'dvyel':tp==='d'?'dvdash':'dvedge';
-  if(tp==='d'){for(const d of pts)seg(d[0],d[1],cls)}else for(let i=1;i<pts.length;i++)seg(pts[i-1],pts[i],cls)}
+ for(const [pts,tp] of G.lines){const cls=tp==='y'?'dvyel':tp==='d'?'dvdash':tp==='o'?'dvdot':'dvedge';
+  if(tp==='d'||tp==='o'){for(const d of pts)seg(d[0],d[1],cls)}else for(let i=1;i<pts.length;i++)seg(pts[i-1],pts[i],cls)}
  /* green "where to go": the car's own path from the Top view, ahead of its current spot, drawn on the road in the same perspective */
  {const Qg=QS.find(q=>t>=q[0]&&t<q[1]&&/^go/.test(q[2]));
   if(Qg&&me.P&&me.d!=null){const op=Math.min(1,(t-Qg[0])/0.35),HW=4.5,pts=[],end=Math.min(me.len,me.d+380);
@@ -2724,7 +2738,7 @@ handDraw();
 
 /* ---------- bars ---------- */
 const bars=(el,rows,max,unit)=>{document.getElementById(el).innerHTML=rows.map(([n,v,lab,y])=>`<div class="bar"><div class="bt"><span>${n}</span><b>${lab||v+unit}</b></div><div class="trk"><i class="${y?'y':''}" style="width:${Math.max(4,100*v/max)}%"></i></div></div>`).join('')};
-bars('limits',[['Residential, business, urban',35,'35 mph'],['Other roads',55,'55 mph (up to 70 if posted)'],['State highways',65,'65 mph (70 if posted)'],['Interstates',75,'75 mph (80 if posted)']],80,'');
+
 bars('moveSpeeds',[['Parking lot',5,'≈5 mph',1],['Backing up',3,'≈2–3 mph',1],['Right or left turn',15,'≈10–15 mph',1],['Roundabout',20,'≈15–20 mph',1],['Freeway merge',70,'Match traffic',1]],75,'');
 bars('noPark',[['Fire hydrant',15,'15 ft'],['Crosswalk',20,'20 ft'],['Stop sign, yield sign or signal',30,'30 ft'],['Railroad tracks',50,'50 ft']],50,'');
 document.getElementById('crits').innerHTML=['Dangerous action','Disobeying an emergency or safety vehicle','Disobeying police or safety personnel','Disobeying a traffic sign or signal','Driving up onto a curb or sidewalk','Same skill error 5 times','The examiner has to step in, or you disobey the examiner','Lane violation','Passenger interference','Speeding: more than 10 mph over, or an unsafe speed','Curb parking more than 18 inches from the curb','Hitting an object'].map(t=>`<li>${t}</li>`).join('');
