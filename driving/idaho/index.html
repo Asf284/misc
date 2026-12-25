@@ -2577,7 +2577,7 @@ function goTop(m){const y=()=>m.getBoundingClientRect().top+window.scrollY-10;wi
  /* re-aim once things settle (fonts, animations drawing) */
  let moved=false;const st=()=>{moved=true};['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,st,{once:true,passive:true}));
  setTimeout(()=>{['wheel','touchstart','keydown'].forEach(e=>removeEventListener(e,st));const t=y();if(!moved&&Math.abs(window.scrollY-t)>4)window.scrollTo({top:t,behavior:'smooth'})},1100)}
-function openMod(id,scroll){const m=document.getElementById(id);if(!m)return;const d=m.querySelector('details');snapDetails([d],()=>{if(d)d.open=true});if(scroll)requestAnimationFrame(()=>goTop(m))}
+function openMod(id,scroll){const m=document.getElementById(id);if(!m)return;const d=m.querySelector('details');snapDetails([d],()=>{if(d)d.open=true});if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>goTop(m)))}
 function prog(){const n=mods.filter(m=>done[m.id]).length;document.getElementById('progbar').style.width=(100*n/mods.length)+'%';
  document.getElementById('planCount').textContent=`${n} of ${mods.length} done`;
  mods.forEach((m,i)=>{const on=!!done[m.id];m.classList.toggle('isdone',on);const cb=document.getElementById('td-'+m.id);cb.checked=on;cb.closest('li').classList.toggle('on',on);
@@ -2586,7 +2586,7 @@ function prog(){const n=mods.filter(m=>done[m.id]).length;document.getElementByI
 todo.addEventListener('change',e=>{const id=e.target.id.slice(3);done[id]=e.target.checked;store.set('done',done);prog()});
 document.addEventListener('click',e=>{const a=e.target.closest('#todo a');if(a){e.preventDefault();openMod(a.dataset.id,true);history.replaceState(null,'','#'+a.dataset.id);return}
  const b=e.target.closest('.dn');if(b){const id=b.dataset.id,i=mods.findIndex(m=>m.id===id);done[id]=true;store.set('done',done);prog();const cd=mods[i].querySelector('details'),nm=mods[i+1];
-  if(nm){const nd=nm.querySelector('details');snapDetails([cd,nd],()=>{cd.open=false;if(nd)nd.open=true});requestAnimationFrame(()=>goTop(nm))}else{snapDetails([cd],()=>{cd.open=false});requestAnimationFrame(()=>goTop(document.getElementById('plan')))}}});
+  if(nm){const nd=nm.querySelector('details');snapDetails([cd,nd],()=>{cd.open=false;if(nd)nd.open=true});requestAnimationFrame(()=>requestAnimationFrame(()=>goTop(nm)))}else{snapDetails([cd],()=>{cd.open=false});requestAnimationFrame(()=>requestAnimationFrame(()=>goTop(document.getElementById('plan'))))}}});
 document.getElementById('openAll').onclick=()=>mods.forEach(m=>m.querySelector('details').open=true);
 document.getElementById('closeAll').onclick=()=>mods.forEach(m=>m.querySelector('details').open=false);
 document.getElementById('resetAll').onclick=()=>{mods.forEach(m=>delete done[m.id]);store.set('done',done);prog()};
