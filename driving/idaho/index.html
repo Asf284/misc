@@ -272,11 +272,11 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
 .hz .hzseat{fill:light-dark(#2f3a5e,#151a29)}.hz .hzseat2{fill:light-dark(#3a4670,#1a2033)}.hz .hzseat3{fill:light-dark(#38446c,#191f31)}.hz .hzpost{fill:#9aa3b5}
 .hz .hzcons{fill:light-dark(#283252,#121725)}.hz .hzcons2{fill:light-dark(#3a4670,#1c2236)}
 .hz .hzsk1{fill:#c98a5e}.hz .hzsk2{fill:#f3c39d}.hz .hzh1{fill:#2b1d16}.hz .hzh2{fill:#8a3f1c}.hz .hzhl1{fill:#5a4234}.hz .hzhl2{fill:#c0682e}
-.hz .hzsh1{fill:#00bfff}.hz .hzsh2{fill:#7c5cff}.hz .hzbelt{stroke:#2a2f3a;stroke-width:9;stroke-linecap:round}
+.hz .hzsh1{fill:#800020}.hz .hzsh2{fill:#7c5cff}.hz .hzbelt{stroke:#2a2f3a;stroke-width:9;stroke-linecap:round}
 .hz .hzbr1{fill:#2b1d16}.hz .hzbr2{fill:#8a3f1c}.hz .hzno1{fill:#b4764d}.hz .hzno2{fill:#e4a882}.hz .hzblush{fill:#ff7b7b;opacity:.35}.hz .hzear{fill:#ffd23f}
 .hz .hzsg{fill:#15181c}.hz .hzshine{stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round}
 .hz .hzlip1{fill:#9a4a3a}.hz .hzlip2{fill:#d9536a}.hz .hzmouth{fill:#3a1418}
-.hz .hzarm1{stroke:#00aee8;stroke-width:20;stroke-linecap:round}.hz .hzarm2{stroke:#7c5cff;stroke-width:19;stroke-linecap:round}
+.hz .hzarm1{stroke:#6e001b;stroke-width:20;stroke-linecap:round}.hz .hzarm2{stroke:#7c5cff;stroke-width:19;stroke-linecap:round}
 .hz .hzdash2{fill:light-dark(#232a3d,#0e121c)}.hz .hzcol{fill:#1d2129}.hz .hzwheel{fill:none;stroke:#1d2129;stroke-width:15}.hz .hzspoke{fill:none;stroke:#1d2129;stroke-width:10;stroke-linecap:round}
 .hz .hzn{fill:light-dark(#ffffff,#ffe27a);opacity:0}
 .hz .hzrec,.hz .hzside{transform-origin:202px 62px}
@@ -294,7 +294,7 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
 .hz .hzrear3{fill:light-dark(#4c5983,#1c2335)}.hz .hzstitch{stroke:rgba(255,255,255,.14);stroke-width:3;stroke-linecap:round}.hz .hzfloor{fill:light-dark(#2a3352,#111624)}.hz .hzbeard{fill:#2b1d16;opacity:.9}.hz .hzknk1{fill:#b4764d}.hz .hzknk2{fill:#e4a882}
 .hz .hzwheel{stroke-width:17}
 .hz .hzedge{stroke:rgba(255,255,255,.85);stroke-width:1.4}.hz .hzcl{fill:#ffd23f}.hz .hzneck{fill:#000;opacity:.12}.hz .hzleaf{fill:light-dark(#2fae55,#2a8a4e)}.hz .hztrunk{fill:light-dark(#8a5a3c,#6b4a34)}
-#openAll,#closeAll{display:inline-flex;align-items:center;gap:7px}.bico{width:16px;height:16px;flex:none}.bico path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#openAll,#closeAll,#resetAll{display:inline-flex;align-items:center;gap:7px}.bico{width:16px;height:16px;flex:none}.bico path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 /* ---------- section cards (modern layout) ---------- */
 :root{--page:light-dark(#eef2f7,#0d1014);--panel:light-dark(#ffffff,#171b21);--panel2:light-dark(#f7f9fc,#1d2229);--shadow:light-dark(0 1px 2px rgba(20,40,80,.06),0 1px 2px rgba(0,0,0,.4));--shadow2:light-dark(0 10px 30px -12px rgba(20,50,110,.22),0 14px 34px -14px rgba(0,0,0,.7));interpolate-size:allow-keywords}
 body{background:var(--page)}
@@ -325,6 +325,15 @@ details.wrap[open]::details-content{block-size:auto}
 .band.caution,#sources{padding-block:12px}
 .ctrl .b,.tabs button{transition:background .2s ease,box-shadow .2s ease,transform .15s ease}
 .ctrl .b:active,.tabs button:active{transform:scale(.97)}
+
+/* icon controls under each animation */
+.ctrl .ib{width:44px;min-width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.ctrl .ib .bi2{width:20px;height:20px}
+.bico .bf{fill:currentColor;stroke:none}
+.ctrl .rtw{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 6px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 1px 2px light-dark(rgba(20,30,50,.08),rgba(0,0,0,.4));cursor:pointer}
+.ctrl .rtw select{border:0;box-shadow:none;background:transparent;padding:6px 6px;min-height:40px;font-weight:700;cursor:pointer}
+.ctrl .rtw:focus-within{outline:2px solid var(--you);outline-offset:2px}
+@media(max-width:700px){.pmain .ctrl .ib{padding:0}}
 </style>
 </head>
 <body>
@@ -437,7 +446,7 @@ details.wrap[open]::details-content{block-size:auto}
   <div class="prog"><i id="progbar"></i></div>
   <p class="lead">Open a step, watch the animations, then tick it off. Your ticks are saved on this device.</p>
   <ul class="todo" id="todo"></ul>
-  <div class="ctrl"><button class="b" type="button" id="autoAll" aria-pressed="false">Autoplay animations</button><button class="b" type="button" id="openAll"><svg class="bico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,3.5 L8,7 L12,3.5 M4,9 L8,12.5 L12,9"/></svg>Expand all steps</button><button class="b" type="button" id="closeAll"><svg class="bico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,7 L8,3.5 L12,7 M4,12.5 L8,9 L12,12.5"/></svg>Collapse all steps</button><button class="b" type="button" id="resetAll">Clear my ticks</button></div>
+  <div class="ctrl"><button class="b" type="button" id="autoAll" aria-pressed="false">Autoplay animations</button><button class="b" type="button" id="openAll"><svg class="bico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,3.5 L8,7 L12,3.5 M4,9 L8,12.5 L12,9"/></svg>Expand all steps</button><button class="b" type="button" id="closeAll"><svg class="bico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,7 L8,3.5 L12,7 M4,12.5 L8,9 L12,12.5"/></svg>Collapse all steps</button><button class="b" type="button" id="resetAll"><svg class="bico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2,8 A4.8,4.8 0 1 0 4.6,4.6 M3,2.6 V5.2 H5.6"/></svg>Clear ticks</button></div>
  </div>
 </section>
 
@@ -1095,6 +1104,14 @@ const ease=(u,f)=>f.includes('io')?u*u*(3-2*u):f.includes('i')?u*u:f.includes('o
 
 /* ---------- player ---------- */
 let pid=0;
+const ICO={play:'<svg class="bico bi2" viewBox="0 0 16 16" aria-hidden="true"><path class="bf" d="M5,3.2 L12.6,8 L5,12.8 Z"/></svg>',
+ pause:'<svg class="bico bi2" viewBox="0 0 16 16" aria-hidden="true"><rect class="bf" x="4" y="3.2" width="2.8" height="9.6" rx="1"/><rect class="bf" x="9.2" y="3.2" width="2.8" height="9.6" rx="1"/></svg>',
+ replay:'<svg class="bico bi2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2,8 A4.8,4.8 0 1 0 4.6,4.6 M3,2.6 V5.2 H5.6"/></svg>',
+ restart:'<svg class="bico bi2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6,3.4 V12.6"/><path class="bf" d="M12.6,3.4 L5.6,8 L12.6,12.6 Z"/></svg>',
+ prev:'<svg class="bico bi2" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.2,3.6 L5.6,8 L10.2,12.4"/></svg>',
+ next:'<svg class="bico bi2" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.8,3.6 L10.4,8 L5.8,12.4"/></svg>',
+ speed:'<svg class="bico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6,11.4 A5.6,5.6 0 1 1 13.4,11.4 M8,9.4 L11,5.6"/></svg>'};
+function setPP(b,st){if(!b||b.dataset.st===st)return;b.dataset.st=st;const L={play:'Play',pause:'Pause',replay:'Replay'}[st];b.innerHTML=ICO[st];b.setAttribute('aria-label',L);b.title=L}
 class Player{
  constructor(root,ids,opt={}){
   this.root=root;this.ids=ids;this.opt=opt;this.id='p'+(pid++);this.t=0;this.play=false;this.rate=1;this.last=0;
@@ -1102,8 +1119,8 @@ class Player{
    const many=ids.length>1;
    root.innerHTML=(many?`<div class="tabs" role="tablist">${ids.map((k,i)=>`<button type="button" role="tab" aria-selected="${i?'false':'true'}" data-i="${i}">${esc(SC[k].tab)}</button>`).join('')}</div>`:'')+
    `<div class="pmain"><div class="stage"><svg viewBox="0 0 400 300" role="img"></svg></div><div class="tl"><i></i></div><div class="hud"><span class="hs1"><b>Speed</b><em></em></span><span class="hs2"><b>Wheel</b><em></em></span></div>`+
-   `<div class="ctrl"><button class="b pri pp" type="button">Play</button><button class="b rs" type="button">Restart</button><button class="b pv" type="button" aria-label="Previous step">◀ Step</button><button class="b nx" type="button" aria-label="Next step">Step ▶</button>`+
-   `<select class="rt" aria-label="Playback speed"><option value="1">Normal speed</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select></div></div>`+
+   `<div class="ctrl"><button class="b pri pp ib" type="button" aria-label="Play" title="Play">${ICO.play}</button><button class="b rs ib" type="button" aria-label="Restart" title="Restart">${ICO.restart}</button><button class="b pv ib" type="button" aria-label="Previous step" title="Previous step">${ICO.prev}</button><button class="b nx ib" type="button" aria-label="Next step" title="Next step">${ICO.next}</button>`+
+   `<label class="rtw" title="Playback speed">${ICO.speed}<select class="rt" aria-label="Playback speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option></select></label></div></div>`+
    `<div><p class="ptitle"></p><ol class="steps"></ol></div>`;
    this.svg=root.querySelector('svg');
    const $=c=>root.querySelector(c);
@@ -1148,7 +1165,7 @@ class Player{
    this.lis=[...this.ol.children]}
   this.render();
  }
- toggle(){this.play=!this.play;if(this.pp)this.pp.textContent=this.play?'Pause':(this.t>=this.S.dur-0.01?'Replay':'Play');if(this.opt.btn)this.opt.btn.textContent=this.play?'Pause':'Play';
+ toggle(){this.play=!this.play;setPP(this.pp,this.play?'pause':(this.t>=this.S.dur-0.01?'replay':'play'));if(this.opt.btn)this.opt.btn.textContent=this.play?'Pause':'Play';
   if(this.play){this.last=performance.now();requestAnimationFrame(n=>this.tick(n))}}
  tick(n){if(!this.play)return;const dt=Math.min(.1,(n-this.last)/1000);this.last=n;this.t+=dt*this.rate;
   if(this.t>=this.S.dur){if(this.opt.loop){if(this.t>this.S.dur+1.5)this.t=0;else{this.render(this.S.dur);requestAnimationFrame(x=>this.tick(x));return}}else{this.t=this.S.dur;this.render();this.toggle();return}}
@@ -1164,7 +1181,7 @@ class Player{
     d=Math.max(0,Math.min(o.len,d));
     const p=o.P.getPointAtLength(d);let q,dx,dy;
     if(seg.mov&&d<o.len-0.7){q=o.P.getPointAtLength(d+0.7);dx=q.x-p.x;dy=q.y-p.y}else if(d>0.7){q=o.P.getPointAtLength(d-0.7);dx=p.x-q.x;dy=p.y-q.y}else{q=o.P.getPointAtLength(d+0.7);dx=q.x-p.x;dy=q.y-p.y}
-    ang=Math.atan2(dy,dx);if(seg.rev)ang+=Math.PI;if(a.yaw){const Y=a.yaw;let yv=0;if(t<=Y[0][0])yv=Y[0][1];else if(t>=Y[Y.length-1][0])yv=Y[Y.length-1][1];else for(let n=1;n<Y.length;n++)if(t<=Y[n][0]){yv=Y[n-1][1]+(Y[n][1]-Y[n-1][1])*(t-Y[n-1][0])/(Y[n][0]-Y[n-1][0]);break}ang+=yv*Math.PI/180}x=p.x;y=p.y;brake=seg.brake;rev=seg.rev}
+    ang=Math.atan2(dy,dx);if(seg.rev)ang+=Math.PI;if(a.yaw){const Y=a.yaw;let yv=0;if(t<=Y[0][0])yv=Y[0][1];else if(t>=Y[Y.length-1][0])yv=Y[Y.length-1][1];else for(let n=1;n<Y.length;n++)if(t<=Y[n][0]){yv=Y[n-1][1]+(Y[n][1]-Y[n-1][1])*(t-Y[n-1][0])/(Y[n][0]-Y[n-1][0]);break}ang+=yv*Math.PI/180}x=p.x;y=p.y;brake=seg.brake;rev=seg.rev;o.d=d}
    o.el.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(ang*180/Math.PI).toFixed(2)})`);if(a.from!=null||a.to!=null)o.el.setAttribute('visibility',(a.from!=null&&t<a.from)||(a.to!=null&&t>=a.to)?'hidden':'visible');o.wx=x;o.wy=y;o.wa=ang;o.hid=a.from!=null&&t<a.from;
    let sl=0,sr=0,sx=0,emer=0;
    (a.s||[]).forEach(([t0,t1,k])=>{if(t>=t0&&t<=t1){const on=Math.floor((t-t0)*3)%2===0;if(k==='L')sl=on;if(k==='R')sr=on;if(k==='H'){sl=sr=on}if(k==='X')sx=1+(Math.floor((t-t0)*3)%2);if(k==='E')emer=1+(Math.floor(t*6)%2)}});
@@ -1185,7 +1202,7 @@ class Player{
    this.lis.forEach((li,i)=>{li.className=i===c?'on':i<c?'past':''});
    const s=S.steps[c];this.h1.textContent=s[2]||'—';this.h2.textContent=s[3]||'Straight';
    this.bar.style.width=(100*Math.min(1,t/S.dur))+'%';
-   if(this.pp&&!this.play)this.pp.textContent=t>=S.dur-0.01?'Replay':(t>0?'Play':'Play')}
+   if(this.pp&&!this.play)setPP(this.pp,t>=S.dur-0.01?'replay':'play')}
  }
 }
 /* ---------- scenes ---------- */
@@ -2355,6 +2372,15 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
   const pa=pr(A[0],A[1]),pb=pr(B[0],B[1]);h+=`<line x1="${pa[0].toFixed(1)}" y1="${pa[1].toFixed(1)}" x2="${pb[0].toFixed(1)}" y2="${pb[1].toFixed(1)}" class="${cls}"/>`};
  for(const [pts,tp] of G.lines){const cls=tp==='y'?'dvyel':tp==='d'?'dvdash':'dvedge';
   if(tp==='d'){for(const d of pts)seg(d[0],d[1],cls)}else for(let i=1;i<pts.length;i++)seg(pts[i-1],pts[i],cls)}
+ /* green "where to go": the car's own path from the Top view, ahead of its current spot, drawn on the road in the same perspective */
+ {const Qg=QS.find(q=>t>=q[0]&&t<q[1]&&/^go/.test(q[2]));
+  if(Qg&&me.P&&me.d!=null){const op=Math.min(1,(t-Qg[0])/0.35),HW=4.5,pts=[],end=Math.min(me.len,me.d+380);
+   for(let s=me.d;s<=end+0.01;s+=4){const q=me.P.getPointAtLength(Math.min(s,me.len));pts.push([q.x,q.y])}
+   if(pts.length>2){const L=[],R=[];pts.forEach((q,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;L.push(camH(q[0]+dy/n*HW,q[1]-dx/n*HW));R.push(camH(q[0]-dy/n*HW,q[1]+dx/n*HW))});
+    const c=clipPoly([...L,...R.reverse()]);if(c.length>2)h+=`<polygon points="${c.map(P).join(' ')}" fill="#2fd36b" opacity="${(0.72*op).toFixed(2)}"/>`;
+    const tip=pts[pts.length-1],pv=pts[pts.length-3],dx=tip[0]-pv[0],dy=tip[1]-pv[1],n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n;
+    const head=[[tip[0]+ux*12,tip[1]+uy*12],[tip[0]-uy*9,tip[1]+ux*9],[tip[0]+uy*9,tip[1]-ux*9]].map(q=>camH(q[0],q[1]));
+    if(head.every(q=>q[0]>NEAR))h+=`<polygon points="${head.map(P).join(' ')}" fill="#2fd36b" opacity="${(0.72*op).toFixed(2)}"/>`}}}
  const col=o=>o.a.type==='truck'?'#d9dde1':o.a.type==='bike'?'#2f8f4e':(o.a.c||'#8b9299');
  const carV=(x,y,w,o,front,brk,sl,sr)=>{const hh=w*(o.a.type==='truck'?1.05:.72),c=col(o);
   return `<g><rect x="${x-w/2}" y="${y-hh}" width="${w}" height="${hh}" rx="${w*.14}" style="fill:${c}" class="dvcar"/><rect x="${x-w*.36}" y="${y-hh*.92}" width="${w*.72}" height="${hh*.34}" rx="${w*.06}" fill="${front?'rgba(20,30,40,.55)':'rgba(20,30,40,.45)'}"/>`+
@@ -2387,8 +2413,7 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
   if(c==='rv')h+=ring(143,-1,114,48,14);
   if(c==='mirL')h+=ring(5,109,98,64,17);
   if(c==='mirR')h+=ring(297,109,98,64,17);
-  if(c==='goL'||c==='goR'||c==='go'){const tl=c==='goL'?-40:c==='goR'?40:0;const pts=[];for(let f=FMIN;f<=320;f*=1.18){const k=Math.min(1,(f-FMIN)/200),L=tl*k*k*(3-2*k);{const [fh,lh]=rot(f,L);if(fh>NEAR)pts.push(pr(fh,lh).map(v=>v.toFixed(1)).join(','))}}h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#2fd36b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`}
-  if(c==='gap'){const a=pr(...rot(FMIN,-60)),b=pr(...rot(900,-60)),c2=pr(...rot(900,-20)),d=pr(...rot(FMIN,-20));h+=`<polygon points="${a} ${b} ${c2} ${d}" fill="rgba(255,179,0,.25)"/>`}
+   if(c==='gap'){const a=pr(...rot(FMIN,-60)),b=pr(...rot(900,-60)),c2=pr(...rot(900,-20)),d=pr(...rot(FMIN,-20));h+=`<polygon points="${a} ${b} ${c2} ${d}" fill="rgba(255,179,0,.25)"/>`}
 }
  h+='</g></g>';
  const sh=Q&&(Q[2]==='shL'||Q[2]==='shR')&&(t-Q[0])>0.3;if(sh){const L=Q[2]==='shL',bs=L?bsL:bsR,far=(L?mlc:mrc).length>0,tx=bs?'Car there: wait':far?'Blind spot clear, car far behind':'Blind spot clear',w=tx.length*5.9+22;h+=`<g class="chip"><rect x="${200-w/2}" y="84" width="${w}" height="20" rx="10" class="${bs?'rbg':'nbg'}"/><text x="200" y="98" text-anchor="middle" class="${bs?'lblw':'lbl'}">${tx}</text></g>`}
