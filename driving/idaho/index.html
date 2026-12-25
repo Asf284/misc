@@ -185,7 +185,7 @@ nav a.cn{background:color-mix(in srgb,var(--rd) 14%,var(--bg));color:var(--rd)}
 .signs svg{width:64px;height:64px;display:block;margin:0 auto 4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .bsk{color:#e0218a}
-#autoAll{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--mut);border-radius:999px;margin-right:14px;position:relative}#autoAll::after{content:'';position:absolute;right:-9px;top:15%;height:70%;border-right:1px solid var(--mut);opacity:.5}#autoAll.on{border-color:#1d9a52;background:color-mix(in srgb,#1d9a52 18%,var(--bg))}.tgl{display:inline-block;width:38px;height:22px;border-radius:11px;background:light-dark(#9aa1a8,#5d646b);position:relative;transition:background .2s}.tgl i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:left .2s}#autoAll.on .tgl{background:#1d9a52}#autoAll.on .tgl i{left:19px}.tst{min-width:2.2em;text-align:left;font-weight:800;color:var(--mut)}#autoAll.on .tst{color:light-dark(#1d7a45,#4fd08a)}
+#autoAll,#loopAll{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--mut);border-radius:999px;margin-right:8px;position:relative}#loopAll::after{content:'';position:absolute;right:-9px;top:15%;height:70%;border-right:1px solid var(--mut);opacity:.5}#autoAll.on,#loopAll.on{border-color:#1d9a52;background:color-mix(in srgb,#1d9a52 18%,var(--bg))}.tgl{display:inline-block;width:38px;height:22px;border-radius:11px;background:light-dark(#9aa1a8,#5d646b);position:relative;transition:background .2s}.tgl i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:left .2s}#autoAll.on .tgl,#loopAll.on .tgl{background:#1d9a52}#autoAll.on .tgl i,#loopAll.on .tgl i{left:19px}.tst{min-width:2.2em;text-align:left;font-weight:800;color:var(--mut)}#autoAll.on .tst,#loopAll.on .tst{color:light-dark(#1d7a45,#4fd08a)}
 
 /* ===== clean map theme ===== */
 :root{--you:light-dark(#1a73e8,#4f8fff);--gr:light-dark(#eef0ec,#1a1e23);--asp:light-dark(#ffffff,#3a4149);--sw:light-dark(#f7f8f6,#2b3037);
@@ -294,6 +294,8 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
 .hz .hzrear3{fill:light-dark(#4c5983,#1c2335)}.hz .hzstitch{stroke:rgba(255,255,255,.14);stroke-width:3;stroke-linecap:round}.hz .hzfloor{fill:light-dark(#2a3352,#111624)}.hz .hzbeard{fill:#2b1d16;opacity:.9}.hz .hzknk1{fill:#b4764d}.hz .hzknk2{fill:#e4a882}
 .hz .hzwheel{stroke-width:17}
 .hz .hzedge{stroke:rgba(255,255,255,.85);stroke-width:1.4}.hz .hzcl{fill:#ffd23f}.hz .hzneck{fill:#000;opacity:.12}.hz .hzleaf{fill:light-dark(#2fae55,#2a8a4e)}.hz .hztrunk{fill:light-dark(#8a5a3c,#6b4a34)}
+#loopAll{margin-right:14px}
+#loopAll{margin-right:14px}
 </style>
 </head>
 <body>
@@ -406,7 +408,7 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
   <div class="prog"><i id="progbar"></i></div>
   <p class="lead">Open a step, watch the animations, then tick it off. Your ticks are saved on this device.</p>
   <ul class="todo" id="todo"></ul>
-  <div class="ctrl"><button class="b" type="button" id="autoAll" aria-pressed="false">Autoplay animations</button><button class="b" type="button" id="openAll">Expand all steps</button><button class="b" type="button" id="closeAll">Collapse all steps</button><button class="b" type="button" id="resetAll">Clear my ticks</button></div>
+  <div class="ctrl"><button class="b" type="button" id="autoAll" aria-pressed="false">Autoplay animations</button><button class="b" type="button" id="loopAll" aria-pressed="false">Replay</button><button class="b" type="button" id="openAll">Expand all steps</button><button class="b" type="button" id="closeAll">Collapse all steps</button><button class="b" type="button" id="resetAll">Clear my ticks</button></div>
  </div>
 </section>
 
@@ -2673,7 +2675,7 @@ document.getElementById('signs').innerHTML=[
  function go(t){T=t;dR.value=t;if(!raf){lt=performance.now();raf=requestAnimationFrame(loop)}}
  dR.oninput=()=>{pl=false;pb.textContent='Play all three';go(+dR.value)};
  pb.onclick=()=>{if(pl){pl=false;pb.textContent='Play all three';return}T=D=9;pl=true;pb.textContent='Pause';go(9)};
- (window.__AW=window.__AW||[]).push({el:mir.closest('.card')||mir,play(){if(!pl)pb.onclick()},pause(){if(pl)pb.onclick()},playing:()=>pl});
+ (window.__AW=window.__AW||[]).push({el:mir.closest('.card')||mir,play(){if(!pl)pb.onclick()},pause(){if(pl)pb.onclick()},playing:()=>pl,done:()=>pb.textContent==='Replay'});
  draw()}}
 
 /* ---------- rear-view check (clear, staged) ---------- */
@@ -2704,7 +2706,7 @@ document.getElementById('signs').innerHTML=[
  function go(t){T=t;dR.value=t;if(!raf){lt=performance.now();raf=requestAnimationFrame(loop)}}
  dR.oninput=()=>{pl=false;pb.textContent='Play: finish the pass';go(+dR.value)};
  pb.onclick=()=>{if(pl){pl=false;pb.textContent='Play: finish the pass';return}T=D=0.2;pl=true;pb.textContent='Pause';go(0.2)};
- (window.__AW=window.__AW||[]).push({el:mir.closest('.card')||mir,play(){if(!pl)pb.onclick()},pause(){if(pl)pb.onclick()},playing:()=>pl});
+ (window.__AW=window.__AW||[]).push({el:mir.closest('.card')||mir,play(){if(!pl)pb.onclick()},pause(){if(pl)pb.onclick()},playing:()=>pl,done:()=>pb.textContent==='Replay'});
  draw()}}
 
 /* ---------- center line: one animation per case ---------- */
@@ -2759,7 +2761,7 @@ document.getElementById('signs').innerHTML=[
   raf=requestAnimationFrame(tick)}
  function start(){if(raf)cancelAnimationFrame(raf);const sgn=dir==='e'?1:-1,sx=dir==='e'?30:570;P={x0:sx,x:sx,s:sx+sgn*46,L:0,ph:'wait',passed:0,trail:[],cross:null};pl=true;pb.textContent='Pause';lt=performance.now();draw();raf=requestAnimationFrame(tick)}
  pb.onclick=()=>{if(pl){pl=false;if(raf)cancelAnimationFrame(raf);raf=0;pb.textContent='Resume';return}if(!P||pb.textContent==='Replay'){start();return}pl=true;pb.textContent='Pause';lt=performance.now();raf=requestAnimationFrame(tick)};
- (window.__AW=window.__AW||[]).push({el:sv.closest('.card')||sv,play(){if(!pl)pb.onclick()},pause(){if(pl)pb.onclick()},playing:()=>pl,
+ (window.__AW=window.__AW||[]).push({el:sv.closest('.card')||sv,play(){if(!pl)pb.onclick()},pause(){if(pl)pb.onclick()},playing:()=>pl,done:()=>pb.textContent==='Replay',
   next(){if(pb.textContent!=='Replay')return;const ks=['dd','ds','sd','ss','pz'],bs=[...document.querySelectorAll('#clCase button')],i=(ks.indexOf(mode)+1)%ks.length;if(bs[i])bs[i].click()}});
  P={x0:30,x:30,s:76,L:0,ph:'wait',passed:0,trail:[],cross:null};draw()}}
 
@@ -2771,7 +2773,7 @@ PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySele
  const w=document.createElement('div');w.className='dvw';w.hidden=true;w.innerHTML='<svg viewBox="0 0 400 220" role="img" aria-label="Driver\'s view through the windshield, with the mirrors"></svg>';st.after(w);
  p.vt=vt;p.dvw=w;p.dvs=w.querySelector('svg');vt.onclick=e=>{const b=e.target.closest('button');if(b)setView(p,b.dataset.v)};setView(p,'map')});
 /* ---------- autoplay toggle ---------- */
-{const ab=document.getElementById('autoAll');let auto=store.get('auto',false);const AW=window.__AW||[];
+{const ab=document.getElementById('autoAll');let auto=store.get('auto',true);const AW=window.__AW||[];
  const startP=p=>{if(!p.play){if(p.t>=p.S.dur-0.01)p.t=0;p.toggle()}};
  const show=()=>{ab.innerHTML='Autoplay animations <span class="tgl" aria-hidden="true"><i></i></span><b class="tst">'+(auto?'On':'Off')+'</b>';ab.setAttribute('aria-pressed',String(auto));ab.classList.toggle('on',auto)};
  PLAYERS.forEach(p=>{const ld=p.load.bind(p);p.load=i=>{ld(i);if(auto&&p.vis)startP(p)}});
@@ -2782,11 +2784,14 @@ PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySele
   const iw=new IntersectionObserver(es=>es.forEach(e=>{const w=AW.find(q=>q.el===e.target);if(!w)return;w.vis=e.isIntersecting;
    if(!auto)return;if(e.isIntersecting)w.play();else w.pause()}),{threshold:0.3});
   AW.forEach(w=>iw.observe(w.el))}
- /* keep going while autoplay is on: when an animation ends, wait a moment, then play the next tab or case */
- setInterval(()=>{if(!auto)return;const now=Date.now();
-  PLAYERS.forEach(p=>{if(!p.vis||p.play){p._fin=0;return}if(p.t<p.S.dur-0.01)return;if(!p._fin){p._fin=now;return}if(now-p._fin<1400)return;p._fin=0;
-   if(p.ids.length>1)p.load(((p.cur||0)+1)%p.ids.length);else startP(p)});
-  AW.forEach(w=>{if(!w.vis||w.playing()){w._fin=0;return}if(!w._fin){w._fin=now;return}if(now-w._fin<1400)return;w._fin=0;if(w.next)w.next();if(!w.playing())w.play()})},500);
+ /* Replay switch: when on, an animation that finishes waits a moment, then plays again (the next tab or case, wrapping round) */
+ const lb=document.getElementById('loopAll');let loop=store.get('loop',true);
+ const showL=()=>{lb.innerHTML='Replay <span class="tgl" aria-hidden="true"><i></i></span><b class="tst">'+(loop?'On':'Off')+'</b>';lb.setAttribute('aria-pressed',String(loop));lb.classList.toggle('on',loop)};
+ lb.onclick=()=>{loop=!loop;store.set('loop',loop);showL()};showL();
+ setInterval(()=>{if(!loop)return;const now=Date.now();
+  PLAYERS.forEach(p=>{if(!p.vis||p.play||p.t<p.S.dur-0.01){p._fin=0;return}if(!p._fin){p._fin=now;return}if(now-p._fin<1400)return;p._fin=0;
+   if(p.ids.length>1){p.load(((p.cur||0)+1)%p.ids.length);startP(p)}else startP(p)});
+  AW.forEach(w=>{if(!w.vis||w.playing()||!w.done()){w._fin=0;return}if(!w._fin){w._fin=now;return}if(now-w._fin<1400)return;w._fin=0;if(w.next)w.next();if(!w.playing())w.play()})},500);
  ab.onclick=()=>{auto=!auto;store.set('auto',auto);show();PLAYERS.forEach(p=>{if(auto&&p.vis)startP(p);else if(!auto&&p.play&&p.vis)p.toggle()});AW.forEach(w=>{if(auto&&w.vis)w.play();else if(!auto&&w.vis)w.pause()})};
  show()}
 
