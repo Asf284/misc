@@ -522,7 +522,7 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
   <summary><span class="ck" aria-hidden="true"></span><span class="step">Step 6</span><span class="sh">Left and right turns, from one lane or many</span><span class="chev" aria-hidden="true"></span></summary>
   <div class="body">
   <p class="lead">The core rule: signal at least 100 feet before a turn in town, slow down before the corner, and finish the turn in the matching lane. Right turns end in the right lane. Left turns end in the nearest lane going your way.</p>
-  <div class="player" data-s="tr,rightred,tl,fya,tmr,tml,tdl,arrows,twl,oneway,leftred,bike,truckturn,ut4,ut2,ut,ut3,k3,around"></div>
+  <div class="player" data-s="tr,rightred,tl,tlga,fya,tmr,tml,tdl,arrows,twl,oneway,leftred,bike,truckturn,ut4,ut2,ut,ut3,k3,around"></div>
   <div class="grid2">
    <div class="card"><h3>Right turns</h3><p>Approach in the right lane, as close to the curb as is reasonable. Turn into the right-hand lane of the new street. Watch for bikes coming up between you and the curb.</p></div>
    <div class="card"><h3>Left turns</h3><p><b>Protected</b> left turn: a green arrow, oncoming traffic is stopped. <b>Permissive</b> left turn: a plain green light or flashing yellow arrow, so you must yield. Approach in the lane closest to the center that goes your way. Yield to oncoming traffic. Turn into the nearest lane going your way and don't cut the corner. If you're in a "left lane must turn left" lane, you must turn.</p></div>
@@ -915,7 +915,8 @@ const zebraY=(y,h,x1,x2)=>{let s='';for(let x=x1+3;x<x2-2;x+=8)s+=R(x,y,4,h,'zb'
 const oct=(x,y,r)=>{let p=[];for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}return p.join(' ')};
 const stopS=(x,y)=>`<polygon points="${oct(x,y,8)}" fill="#c8261c" stroke="#fff" stroke-width="1.2"/><text x="${x}" y="${y+1.8}" text-anchor="middle" font-size="5" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">STOP</text>`;
 const yieldS=(x,y)=>`<polygon points="${x-8},${y-6} ${x+8},${y-6} ${x},${y+8}" fill="#fff" stroke="#c8261c" stroke-width="2.4"/>`;
-const sigH=(x,y,c)=>`<rect x="${x-4.5}" y="${y-11}" width="9" height="22" rx="2" fill="#1d1f22"/>`+['r','y','g'].map((k,i)=>`<circle cx="${x}" cy="${y-6.5+i*6.5}" r="2.5" fill="${c===k?({r:'#ff3b30',y:'#ffc20e',g:'#2fd36b'})[k]:'#3a3d41'}"/>`).join('')+(c==='ga'?`<path d="M${x+2},${y+6.5} h-4 m0 0 l2,-2 m-2,2 l2,2" stroke="#2fd36b" stroke-width="1.3" fill="none"/>`:'');
+const SGC={r:'#ff3b30',y:'#ffc20e',g:'#2fd36b'};
+const sigH=(x,y,c)=>`<g transform="translate(${x} ${y}) scale(1.75)"><rect x="-4.8" y="-11.3" width="9.6" height="22.6" rx="2.6" fill="#1d1f22" stroke="#fff" stroke-width=".8"/>`+['r','y','g'].map((k,i)=>(c===k||(c==='ga'&&k==='g')?`<circle cy="${-6.5+i*6.5}" r="4.6" fill="${SGC[k]}" opacity=".35"/>`:'')+`<circle cy="${-6.5+i*6.5}" r="2.6" fill="${c===k?SGC[k]:'#3a3d41'}"/>`).join('')+(c==='ga'?`<circle cy="6.5" r="2.6" fill="#2a2d31"/><polygon points="-3.2,6.5 0,3.4 0,5.2 3.1,5.2 3.1,7.8 0,7.8 0,9.6" fill="#2fd36b"/>`:'')+`</g>`;
 const arrowL=(x,y,r)=>`<g transform="rotate(${r} ${x} ${y})"><path d="M${x-11},${y} H${x} Q${x+6},${y} ${x+6},${y-6} V${y-8}" style="stroke:var(--mk)" stroke-width="2.2" fill="none"/><polygon points="${x+6},${y-14} ${x+2},${y-8} ${x+10},${y-8}" fill="#f4f4f4"/></g>`;
 const note=(x,y,t,red)=>{const w=t.length*5.6+14;return `<g class="chip"><rect x="${x-w/2}" y="${y-9.5}" width="${w}" height="17" rx="8.5" class="${red?'rbg':'nbg'}"/><text x="${x}" y="${y+2.8}" text-anchor="middle" class="${red?'lblw':'lbl'}">${esc(t)}</text></g>`};
 const house=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" class="hs"/><rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" rx="1" class="rf" opacity=".55"/>`;
@@ -977,7 +978,8 @@ function actorSVG(a,id){
   `<rect class="brk" x="-32.6" y="-7" width="1.8" height="3" fill="#ff2a1a" opacity=".35"/><rect class="brk" x="-32.6" y="4" width="1.8" height="3" fill="#ff2a1a" opacity=".35"/>`;
  }else if(T==='bike'){g=`<rect x="-7" y="-1.2" width="14" height="2.4" rx="1" fill="#1d1f22"/><ellipse cx="-.5" cy="0" rx="2.6" ry="4" fill="#2f8f4e"/><circle cx="0.6" cy="0" r="2" fill="#5a3a24"/>`;
  }else if(T==='flag'){g=`<ellipse rx="3.6" ry="5.4" fill="#ff7a00"/><circle cx="0.6" r="2.5" fill="#5a3a24"/><line x1="0" y1="-5" x2="0" y2="-14" stroke="#444" stroke-width="1"/><g class="fStop"><polygon points="${oct(0,-18,5.5)}" fill="#c8261c" stroke="#fff" stroke-width=".8"/><text x="0" y="-16.4" text-anchor="middle" font-size="3.6" font-weight="800" fill="#fff" font-family="system-ui">STOP</text></g><g class="fSlow" opacity="0"><rect x="-4" y="-22" width="8" height="8" transform="rotate(45 0 -18)" fill="#ff7a00" stroke="#1d1f22" stroke-width=".6"/><text x="0" y="-16.6" text-anchor="middle" font-size="3.2" font-weight="800" fill="#1d1f22" font-family="system-ui">SLOW</text></g>`;
- }else if(T==='sig'){g=`<rect x="-5.5" y="-14" width="11" height="28" rx="2" fill="#1d1f22" stroke="#555" stroke-width=".6"/>`+[['sR',-8,'#ff3b30'],['sY',0,'#ffc20e'],['sG',8,'#2fd36b']].map(([c,y,f])=>`<circle class="${c}" cx="0" cy="${y}" r="3.1" fill="${f}" opacity=".18"/>`).join('')+(a.arrow?[-8,0,8].map(y=>`<path d="M2,${y} h-4 m0,0 l1.7,-1.7 m-1.7,1.7 l1.7,1.7" stroke="#1d1f22" stroke-width="1" fill="none"/>`).join(''):'');
+ }else if(T==='mark'){g=a.svg;
+ }else if(T==='sig'){g=`<g transform="scale(1.6)"><rect x="-5.5" y="-14" width="11" height="28" rx="2.6" fill="#1d1f22" stroke="#fff" stroke-width=".8"/>`+[['sR',-8,'#ff3b30'],['sY',0,'#ffc20e'],['sG',8,'#2fd36b']].map(([c,y,f])=>`<circle class="${c}g" cx="0" cy="${y}" r="5.2" fill="${f}" opacity="0"/>`+(a.arrow?`<circle cx="0" cy="${y}" r="3.1" fill="#2a2d31"/><polygon class="${c}" points="-3.4,${y} 0,${y-3.2} 0,${y-1.3} 3.3,${y-1.3} 3.3,${y+1.3} 0,${y+1.3} 0,${y+3.2}" fill="${f}" opacity=".18"/>`:`<circle class="${c}" cx="0" cy="${y}" r="3.1" fill="${f}" opacity=".18"/>`)).join('')+`</g>`;
  }else if(T==='hawk'){g=`<rect x="-11" y="-10" width="22" height="20" rx="2" fill="#1d1f22" stroke="#555" stroke-width=".6"/><circle class="hR1" cx="-5" cy="-4" r="3.1" fill="#ff3b30" opacity=".18"/><circle class="hR2" cx="5" cy="-4" r="3.1" fill="#ff3b30" opacity=".18"/><circle class="hY" cx="0" cy="5" r="3.1" fill="#ffc20e" opacity=".18"/>`;
  }else if(T==='side'){g=`<g transform="translate(0,-6)"><path d="M-14,3 L-13,-2 Q-11,-4 -7,-4.5 L-3,-9 L6,-9 L10,-4.5 L14,-3 L14,3 Z" style="fill:${a.c||'#8b9299'}" stroke="rgba(0,0,0,.4)" stroke-width=".6"/><path d="M-2,-8 L5,-8 L8,-4.6 L-5,-4.6Z" fill="rgba(15,25,35,.5)"/><circle cx="-7.5" cy="3.5" r="3" fill="#1d1f22"/><circle cx="8" cy="3.5" r="3" fill="#1d1f22"/><polygon class="hlo" points="14,-2 60,-12 60,8" fill="rgba(255,236,170,.38)" opacity="0"/></g>`;
  }else if(T==='rx'){g=`<rect x="-1" y="0" width="2" height="16" fill="#777"/><rect x="-9" y="-4" width="18" height="7" rx="3" fill="#1d1f22"/><circle class="bX" cx="-5" cy="-.5" r="2.4" fill="#ff2a1a" opacity="0"/><circle class="bX2" cx="5" cy="-.5" r="2.4" fill="#ff2a1a" opacity="0"/>`;
@@ -1036,7 +1038,7 @@ class Player{
    return o});
   this.nts=this.svg.querySelector('.nts');this.noteOn='';
   if(this.ol){this.ttl.textContent=S.title;
-   this.ol.innerHTML=S.steps.map(s=>`<li><button type="button" data-t="${s[0]}">${esc(s[1])}${s[4]?` <span class="tag ${s[4]==='id'?'tid':'twt'}">${s[4]==='id'?'Idaho manual':'Widely taught'}</span>`:''}${s[2]||s[3]?`<small>${s[2]?'Speed: '+esc(s[2]):''}${s[2]&&s[3]?' · ':''}${s[3]?'Wheel: '+esc(s[3]):''}</small>`:''}</button></li>`).join('');
+   this.ol.innerHTML=S.steps.map(s=>`<li><button type="button" data-t="${s[0]}">${esc(s[1])}${s[2]||s[3]?`<small>${s[2]?'Speed: '+esc(s[2]):''}${s[2]&&s[3]?' · ':''}${s[3]?'Wheel: '+esc(s[3]):''}</small>`:''}</button></li>`).join('');
    this.lis=[...this.ol.children]}
   this.render();
  }
@@ -1057,7 +1059,7 @@ class Player{
     const p=o.P.getPointAtLength(d);let q,dx,dy;
     if(seg.mov&&d<o.len-0.7){q=o.P.getPointAtLength(d+0.7);dx=q.x-p.x;dy=q.y-p.y}else if(d>0.7){q=o.P.getPointAtLength(d-0.7);dx=p.x-q.x;dy=p.y-q.y}else{q=o.P.getPointAtLength(d+0.7);dx=q.x-p.x;dy=q.y-p.y}
     ang=Math.atan2(dy,dx);if(seg.rev)ang+=Math.PI;if(a.yaw){const Y=a.yaw;let yv=0;if(t<=Y[0][0])yv=Y[0][1];else if(t>=Y[Y.length-1][0])yv=Y[Y.length-1][1];else for(let n=1;n<Y.length;n++)if(t<=Y[n][0]){yv=Y[n-1][1]+(Y[n][1]-Y[n-1][1])*(t-Y[n-1][0])/(Y[n][0]-Y[n-1][0]);break}ang+=yv*Math.PI/180}x=p.x;y=p.y;brake=seg.brake;rev=seg.rev}
-   o.el.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(ang*180/Math.PI).toFixed(2)})`);if(a.from!=null)o.el.setAttribute('visibility',t<a.from?'hidden':'visible');o.wx=x;o.wy=y;o.wa=ang;o.hid=a.from!=null&&t<a.from;
+   o.el.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(ang*180/Math.PI).toFixed(2)})`);if(a.from!=null||a.to!=null)o.el.setAttribute('visibility',(a.from!=null&&t<a.from)||(a.to!=null&&t>=a.to)?'hidden':'visible');o.wx=x;o.wy=y;o.wa=ang;o.hid=a.from!=null&&t<a.from;
    let sl=0,sr=0,sx=0,emer=0;
    (a.s||[]).forEach(([t0,t1,k])=>{if(t>=t0&&t<=t1){const on=Math.floor((t-t0)*3)%2===0;if(k==='L')sl=on;if(k==='R')sr=on;if(k==='H'){sl=sr=on}if(k==='X')sx=1+(Math.floor((t-t0)*3)%2);if(k==='E')emer=1+(Math.floor(t*6)%2)}});
    o.bl.forEach(e=>e.setAttribute('opacity',sl?1:0));o.br.forEach(e=>e.setAttribute('opacity',sr?1:0));
@@ -1067,7 +1069,7 @@ class Player{
    o.brk.forEach(e=>e.setAttribute('opacity',brake?1:.35));o.wb=brake;o.wsl=sl;o.wsr=sr;
    let hl='';(a.hl||[]).forEach(([t0,t1,k])=>{if(t>=t0&&t<=t1)hl=k});o.hlo.forEach(e=>e.setAttribute('opacity',hl==='lo'?1:0));o.hhi.forEach(e=>e.setAttribute('opacity',hl==='hi'?1:0));
    if(a.ph){let st=a.ph[0][1];for(const [pt,ps] of a.ph)if(t>=pt)st=ps;const bk=Math.floor(t*2.5)%2===0,set=(c,v)=>{const e=o.q(c);if(e)e.setAttribute('opacity',v)};
-    if(a.type==='sig'){set('.sR',st==='r'?1:.18);set('.sY',st==='y'||(st==='fy'&&bk)?1:.18);set('.sG',st==='g'?1:.18)}
+    if(a.type==='sig'){const r=st==='r',y=st==='y'||(st==='fy'&&bk),gg=st==='g';set('.sR',r||(st==='fr'&&bk)?1:.18);set('.sY',y?1:.18);set('.sG',gg?1:.18);set('.sRg',r||(st==='fr'&&bk)?.38:0);set('.sYg',y?.38:0);set('.sGg',gg?.38:0)}
     else if(a.type==='hawk'){set('.hR1',st==='r'||(st==='fr'&&bk)?1:.18);set('.hR2',st==='r'||(st==='fr'&&!bk)?1:.18);set('.hY',st==='y'||(st==='fy'&&bk)?1:.18)}
     else if(a.type==='flag'){set('.fStop',st==='stop'?1:0);set('.fSlow',st==='slow'?1:0)}}o.rv.forEach(e=>e.setAttribute('opacity',rev?1:0));
   }
@@ -1165,8 +1167,10 @@ SC.tr={tab:'Right turn',title:'Right turn at a green light',dur:5.8,bg:X1({sig:'
   [3.8,'Look through the turn, down the new street.','Hold speed','Hold'],
   [4.6,'As the car straightens, let the wheel slide back and speed up gently.','Speed up gently','Let it return','wt']]};
 
-SC.tl={tab:'Left turn',title:'Left turn on a green light, with oncoming cars',dur:7,bg:X1({sig:'g'}),
- actors:[
+const RED_='<path d="M118,170 H160 Q220,170 220,110 V30" fill="none" stroke="#e8513f" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round" opacity=".9"/><g transform="translate(232 128)"><circle r="9" fill="#e8513f"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>',GRN_='<path d="M118,170 H160 Q220,170 220,110 V30" fill="none" stroke="#22b45e" stroke-width="7" stroke-linecap="round" opacity=".55"/><g transform="translate(232 128)"><circle r="9" fill="#22b45e"/><path d="M-4,0 L-1,3 L4,-3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+const TLM=(a,b,ok)=>({type:'mark',at:[0,0,0],from:a,to:b,svg:ok?GRN_:RED_});
+SC.tl={tab:'Left turn',title:'Left turn on a solid green light: yield to oncoming cars',dur:7,bg:X1({sig:'g'}),
+ actors:[TLM(1.2,3.9,0),TLM(3.9,5.6,1),
   {type:'car',c:G1,p:'M420,130 H-20',k:[[0.4,0],[3.8,440]]},
   {type:'car',c:RED,p:'M420,130 H-20',k:[[1.4,0],[4.6,440]]},
   {you:1,c:YOU,g:1,p:'M-20,170 H160 Q220,170 220,110 V-20',k:[[0,0],[1.8,140,'o'],[3.9,140],[4.9,190,'i'],[5.9,270],[7,405]],s:[[0.3,5.6,'L']]}],
@@ -1174,7 +1178,17 @@ SC.tl={tab:'Left turn',title:'Left turn on a green light, with oncoming cars',du
   [1.8,'The light is green, but you must yield to oncoming traffic before turning left. Keep your wheels straight while you wait, so a bump from behind can\'t push you into oncoming cars.','0 mph','Straight','id'],
   [3.9,'The gap is clear and the crosswalk is empty. Go.','Speed up gently','Straight'],
   [4.9,'Turn into the nearest lane going your way. Don\'t cut the corner.','10–15 mph','Turn left (about one turn)','id'],
-  [5.9,'Straighten up and build speed.','Speed up gently','Let it return']]};
+  [5.9,'Straighten up and build speed.','Speed up gently','Let it return']],
+ notes:[[1.2,3.9,262,232,'Solid green: wait, oncoming cars go first',true],[3.9,5.6,262,232,'Gap: now you can turn']]};
+SC.tlga={tab:'Left turn: green arrow',title:'Left turn on a green arrow: protected, oncoming traffic is stopped',dur:5.6,bg:X1({sig:'ga'}),
+ actors:[TLM(0.3,3.6,1),
+  {type:'car',c:G1,p:'M420,130 H-20',k:[[0,128],[5.6,128]]},
+  {type:'car',c:RED,p:'M420,130 H-20',k:[[0,92],[5.6,92]]},
+  {you:1,c:YOU,g:1,p:'M-20,170 H160 Q220,170 220,110 V-20',k:[[0,0],[1.6,125],[2.8,195],[3.8,275],[5.6,405]],s:[[0.2,3.6,'L']]}],
+ notes:[[0.3,3.6,262,232,'Green arrow: oncoming traffic has red. Turn.']],
+ steps:[[0,'A green arrow pointing left means a protected turn. Oncoming traffic has a red light and is stopped.','Ease off','Straight','id'],
+  [1.6,'You don\'t need to wait for a gap. Still glance for anyone running the red and for people in the crosswalk, then turn.','10–15 mph','Turn left (about one turn)','wt'],
+  [3.8,'Turn into the nearest lane going your way and straighten up.','Speed up gently','Let it return','id']]};
 
 SC.tmr={tab:'Right, many lanes',title:'Right turn on a multi-lane road',dur:5.6,
  bg:X2({sig:'g'})+`<path d="M125,195 Q185,195 185,240 V300" class="ghost"/>`+note(212,272,'Not into the far lane',true),
@@ -1536,11 +1550,12 @@ SC.yel={tab:'Yellow light',title:'A light turns yellow as you approach',dur:9.2,
 
 SC.fya={tab:'Flashing yellow arrow',title:'Left turn on a flashing yellow arrow',dur:7,bg:X1({}),
  actors:[
+  TLM(1.2,4,0),TLM(4,5.8,1),
   {type:'sig',arrow:1,at:[130,203,0],ph:[[0,'fy']]},
   {type:'car',c:G1,p:'M420,130 H-20',k:[[0.4,0],[3.8,440]]},
   {type:'ped',p:'M150,100 H250',k:[[1,0],[3.6,100]]},
   {you:1,c:YOU,g:1,p:'M-20,170 H160 Q220,170 220,110 V-20',k:[[0,0],[1.8,140,'o'],[4,140],[5,190,'i'],[6,270],[7,405]],s:[[0.2,5.6,'L']]}],
- notes:[[0,4,262,232,'Flashing yellow arrow: yield, then turn']],
+ notes:[[0,1.2,262,232,'Flashing yellow arrow: you may turn after yielding'],[1.2,4,262,232,'Wait: oncoming car and person crossing',true],[4,5.8,262,232,'Clear: now you can turn']],
  steps:[[0,'A flashing yellow arrow means you may turn left, but only after yielding.','Slow down','Straight','id'],
   [1.8,'Stop at the line. Yield to oncoming cars and to people in the crosswalk you will cross.','0 mph','Straight','id'],
   [4,'Oncoming lane and crosswalk are clear. Go.','Speed up gently','Straight','id'],
@@ -2282,8 +2297,9 @@ function drawGear(p,t){if(!p.root||!p.S)return;const key=p.ids[p.cur||0],cfg=GEA
 {const _r2=Player.prototype.render;Player.prototype.render=function(tt){_r2.call(this,tt);drawGear(this,tt??this.t)}}
 /* ---------- standard names (terminology pass) ---------- */
 const NM={
- tl:['Left turn on green (yield)','Permissive left turn: green light, yield to oncoming traffic'],
- fya:['Left turn on flashing yellow arrow','Permissive left turn on a flashing yellow arrow'],
+ tl:['Left turn: solid green (yield)','Left turn on a solid green light: wait and yield to oncoming traffic'],
+ tlga:['Left turn: green arrow','Protected left turn: green arrow, oncoming traffic is stopped'],
+ fya:['Left turn: flashing yellow arrow','Left turn on a flashing yellow arrow: yield to oncoming traffic and people crossing'],
  tml:['Protected left turn (green arrow)','Protected left turn onto a multi-lane road, then a lane change'],
  tmr:['Right turn, multi-lane road','Right turn on a multi-lane road'],
  tdl:['Dual left-turn lanes','Dual left-turn lanes (two left-turn lanes side by side)'],
