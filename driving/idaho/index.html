@@ -358,6 +358,16 @@ details.wrap[open]::details-content{block-size:auto}
  #mrTop text[font-size="11"],#rvTop text[font-size="11"]{font-size:12.5px}
 }
 details.notr::details-content{transition:none!important}
+
+/* ---------- Top view and Driver's view stacked, sized to fit one screen ---------- */
+.player.both{--vw2:min(100%,calc((100vh - 230px) / 1.3));--vw2:min(100%,calc((100svh - 230px) / 1.3))}
+.player.both .stage,.player.both .dvw{width:var(--vw2);margin-inline:auto}
+.player.both .dvw{margin-top:8px}
+.player.both .tl{width:var(--vw2);margin-inline:auto}
+@media(max-width:700px){
+ .player.both{--vw2:min(100%,calc((100vh - 190px) / 1.3));--vw2:min(100%,calc((100svh - 190px) / 1.3))}
+ .player.both .pmain{position:static}
+}
 </style>
 </head>
 <body>
@@ -2371,7 +2381,7 @@ function dvGeo(k){if(DVG[k])return DVG[k];const B=3000,R=(x0,x1,y0,y1)=>[[x0,y0]
  else g={surf:[R(-B,B,0,300)],lines:[]};
  return DVG[k]=g}
 const Y0=o=>o.wy;
-function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
+function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||(p.view!=='dv'&&p.view!=='both'))return;
  const me=p.A.find(o=>o.a.you);if(!me||me.wx==null)return;
  const key=p.ids[p.cur||0];
  /* one fixed camera: looks straight down the road (+x), vanishing point fixed at (200,HY).
@@ -2446,8 +2456,9 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
  svg.innerHTML=h}
 {const _r=Player.prototype.render;Player.prototype.render=function(tt){_r.call(this,tt);if(this.dvs)drawDV(this,tt??this.t)}}
 {const _l=Player.prototype.load;Player.prototype.load=function(i){this.cur=i;_l.call(this,i);if(this.vt)setView(this,this.view||'map')}}
-function setView(p,v){p.view=v;const has=!!p.S.dv;p.vt.hidden=!has;const dv=has&&v==='dv';p.root.querySelector('.stage').hidden=dv;p.dvw.hidden=!dv;
- p.vt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(dv?'dv':'map'))));if(dv)drawDV(p,p.t)}
+function setView(p,v){/* scenes with a Driver's view show both views stacked: Top view above, Driver's view below, in sync */
+ const has=!!p.S.dv;p.view=has?'both':'map';p.vt.hidden=true;p.root.classList.toggle('both',has);p.root.querySelector('.stage').hidden=false;p.dvw.hidden=!has;
+ const sb=p.root.querySelector('.stage svg g.stepbox');if(has&&sb)sb.remove();if(has)drawDV(p,p.t)}
 
 /* right lane change: mirror of lc */
 SC.lcr={tab:'Lane change (right)',title:'Lane change to the right: Signal, Mirrors, Over the shoulder, Go',dur:6.6,
@@ -2511,7 +2522,7 @@ function drawGear(p,t){if(!p.root||!p.S)return;const key=p.ids[p.cur||0],cfg=GEA
  g.innerHTML=h}
 {const _r2=Player.prototype.render;Player.prototype.render=function(tt){_r2.call(this,tt);drawGear(this,tt??this.t)}}
 
-function drawStepTop(p,t){const svg=p.root&&p.root.querySelector('.stage svg');if(!svg||!p.S)return;const key=p.ids[p.cur||0],QS=typeof DVQ!=='undefined'&&p.S.dv?DVQ[key]:null;
+function drawStepTop(p,t){const svg=p.root&&p.root.querySelector('.stage svg');if(!svg||!p.S)return;const key=p.ids[p.cur||0],QS=typeof DVQ!=='undefined'&&p.S.dv&&p.view!=='both'?DVQ[key]:null;
  let g=svg.querySelector('g.stepbox');if(!QS){if(g)g.remove();return}
  if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','stepbox');g.setAttribute('aria-hidden','true')}svg.appendChild(g);
  const html=dvStepper(QS,t,8,8);if(g._h!==html){g._h=html;g.innerHTML=html}}
