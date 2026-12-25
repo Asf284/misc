@@ -354,7 +354,7 @@ details.wrap[open]::details-content{block-size:auto}
  .zx::-webkit-scrollbar{display:none}
  .zx>svg{width:170%!important;max-width:none;border-radius:0!important}
  .zx svg .ztx{display:none}
- .zcap{display:block;margin:8px 2px 0;font-size:14px;font-weight:700;color:var(--ink)}
+ .zcap{display:block;margin:8px 2px 0;font-size:14px;font-weight:700;color:var(--ink);white-space:pre-line}
  #mrTop text[font-size="11"],#rvTop text[font-size="11"]{font-size:12.5px}
 }
 </style>
@@ -2900,7 +2900,7 @@ PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySele
   const cap=document.createElement('p');cap.className='zcap';wr.after(cap);
   let touched=0;['touchstart','pointerdown','wheel'].forEach(ev=>wr.addEventListener(ev,()=>{touched=performance.now()},{passive:true}));
   const tx=el=>{const m=/translate\(\s*(-?[\d.]+)/.exec(el.getAttribute('transform')||'');return m?+m[1]:null};
-  const loop=()=>{if(PH.matches){const t=[...cl.querySelectorAll('text.ztx')].map(e=>e.textContent).join(' ');if(cap._t!==t){cap._t=t;cap.textContent=t}
+  const loop=()=>{if(PH.matches){const t=[...cl.querySelectorAll('text.ztx')].map(e=>e.textContent).join('\n');if(cap._t!==t){cap._t=t;cap.textContent=t}
     if(performance.now()-touched>2500){const u=cl.querySelector('#clu');let x=null;if(u){x=tx(u);if(x==null&&u.parentNode)x=tx(u.parentNode)}
      if(x!=null){const k=cl.clientWidth/600,tgt=Math.max(0,x*k-wr.clientWidth/2);wr.scrollLeft+=(tgt-wr.scrollLeft)*0.18}}}
    requestAnimationFrame(loop)};requestAnimationFrame(loop)}
