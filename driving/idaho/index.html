@@ -565,14 +565,13 @@ details.wrap[open]::details-content{block-size:auto}
    </div>
    <p style="color:var(--mut);font-size:14px">Numbers are typical, not exact: most cars go from center to full lock in about 1½ turns of the wheel, and the front tires turn up to roughly 35°. Every car is a little different.</p>
   </div>
-  <h3>Two ways to turn the wheel</h3>
-  <p>Press play to compare. Solid hands are gripping, outlined hands are sliding along the rim.</p>
+  <h3>How to turn the wheel: push-pull</h3>
+  <p>Press play to watch. One hand pulls down while the other slides, then they swap. Your hands never cross. Solid hands are gripping, outlined hands are sliding along the rim.</p>
   <div class="card">
    <div class="wheelbox">
     <svg id="handSvg" viewBox="0 0 220 220" role="img" aria-label="Animated hands turning a steering wheel"></svg>
     <div>
-     <div class="tabs" id="handTabs" role="tablist"></div>
-     <p id="handText" style="margin-top:10px"></p>
+     <p id="handText" style="margin-top:0"></p>
      <div class="ctrl"><button class="b pri" id="handPlay" type="button">Play</button></div>
     </div>
    </div>
@@ -2619,18 +2618,14 @@ wR.oninput=wheelUpd;wheelUpd();
 // frames: [t, wheelDeg, Langle, Lgrip, Rangle, Rgrip]  (angles: 0 = 3 o'clock, -90 = 12)
 const HT={
  pp:{name:'Push-pull',text:'For a left turn, your left hand slides up and pulls down while your right hand slides along. Then your right hand pushes up while your left hand slides back up. Your hands never cross, so they stay ready to steer and clear of the airbag. To straighten, reverse it or let the wheel slide back through loose hands.',
-  f:[[0,0,180,1,0,1],[0.8,0,255,0,0,1],[2.0,-135,120,1,-30,0],[2.6,-135,120,1,30,0],[3.8,-240,255,0,-75,1],[4.4,-240,255,0,-75,1]]},
- hh:{name:'Hand-over-hand',text:'For a left turn, both hands turn the wheel, then your right hand crosses over your left arm to grab the rim near the top and keeps pulling. Fast and strong for tight turns like parking, but your arms cross in front of the airbag. Many instructors teach push-pull for normal driving and hand-over-hand for tight, slow turns.',
-  f:[[0,0,180,1,0,1],[1.2,-90,90,1,-90,1],[1.9,-90,90,0,200,0],[2.0,-90,90,1,200,1],[3.2,-180,0,1,110,1],[3.8,-180,0,1,110,1]]}};
+  f:[[0,0,180,1,0,1],[0.8,0,255,0,0,1],[2.0,-135,120,1,-30,0],[2.6,-135,120,1,30,0],[3.8,-240,255,0,-75,1],[4.4,-240,255,0,-75,1]]}};
 let hk='pp',ht=0,hp=false,hl=0;const hS=document.getElementById('handSvg'),hB=document.getElementById('handPlay');
-document.getElementById('handTabs').innerHTML=Object.entries(HT).map(([k,v])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===hk}">${v.name}</button>`).join('');
 const lerp=(a,b,u)=>a+(b-a)*u;
 function handDraw(){const F=HT[hk].f;let i=1;while(i<F.length-1&&F[i][0]<ht)i++;const a=F[i-1],b=F[i];const u=Math.max(0,Math.min(1,(ht-a[0])/((b[0]-a[0])||1)));
  const w=lerp(a[1],b[1],u),la=lerp(a[2],b[2],u),ra=lerp(a[4],b[4],u);hS.innerHTML=wheelArt(w,[[la,b[3],'L'],[ra,b[5],'R']]);
  document.getElementById('handText').textContent=HT[hk].text}
 function handTick(n){if(!hp)return;ht+=Math.min(.1,(n-hl)/1000);hl=n;const end=HT[hk].f.at(-1)[0];if(ht>=end){ht=end;hp=false;hB.textContent='Replay'}handDraw();if(hp)requestAnimationFrame(handTick)}
 hB.onclick=()=>{if(hp){hp=false;hB.textContent='Play';return}if(ht>=HT[hk].f.at(-1)[0])ht=0;hp=true;hB.textContent='Pause';hl=performance.now();requestAnimationFrame(handTick)};
-document.getElementById('handTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;hk=b.dataset.k;ht=0;hp=false;hB.textContent='Play';document.querySelectorAll('#handTabs button').forEach(x=>x.setAttribute('aria-selected',x===b));handDraw()};
 handDraw();
 
 /* ---------- bars ---------- */
