@@ -243,6 +243,7 @@ input[type=range]{accent-color:var(--you)}
 .gtl{font:700 7.5px system-ui,sans-serif;letter-spacing:.06em;fill:light-dark(#6b7480,#9aa4ae)}
 .goff{font:700 13px system-ui,sans-serif;fill:light-dark(#9aa3ad,#69727c)}
 .gon{font:800 13px system-ui,sans-serif;fill:#fff}
+.whr{fill:none;stroke:light-dark(#2b3138,#d9dee3);stroke-width:3.6}.whs{fill:none;stroke:light-dark(#2b3138,#d9dee3);stroke-width:2.8;stroke-linecap:round}.whh{fill:light-dark(#2b3138,#d9dee3)}.whd{fill:#e3a77c;stroke:light-dark(#7a4a2c,#2a1d16);stroke-width:1.1}.wlb{font:800 12px system-ui,sans-serif;fill:light-dark(#1d2329,#eef1f4)}.wl2{font:700 9.5px system-ui,sans-serif;fill:light-dark(#4a535d,#b9c1c9)}
 header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 0 10px}
 .hill .hsky{fill:light-dark(#bfe6ff,#1d2a4a)}.hill .hsun{fill:light-dark(#ffd23f,#f3efe0)}.hill .hcloud{fill:light-dark(#ffffff,#33426a)}
 .hill .hhill1{fill:light-dark(#9ad6a0,#2a4a44)}.hill .hhill2{fill:light-dark(#5fbf72,#21403a)}.hill .htree rect{fill:light-dark(#8a5a3c,#5a3e2e)}.hill .htree circle{fill:light-dark(#2f9a52,#1f6a45)}
@@ -1288,7 +1289,7 @@ class Player{
     const p=o.P.getPointAtLength(d);let q,dx,dy;
     if(seg.mov&&d<o.len-0.7){q=o.P.getPointAtLength(d+0.7);dx=q.x-p.x;dy=q.y-p.y}else if(d>0.7){q=o.P.getPointAtLength(d-0.7);dx=p.x-q.x;dy=p.y-q.y}else{q=o.P.getPointAtLength(d+0.7);dx=q.x-p.x;dy=q.y-p.y}
     ang=Math.atan2(dy,dx);if(seg.rev)ang+=Math.PI;if(a.yaw){const Y=a.yaw;let yv=0;if(t<=Y[0][0])yv=Y[0][1];else if(t>=Y[Y.length-1][0])yv=Y[Y.length-1][1];else for(let n=1;n<Y.length;n++)if(t<=Y[n][0]){yv=Y[n-1][1]+(Y[n][1]-Y[n-1][1])*(t-Y[n-1][0])/(Y[n][0]-Y[n-1][0]);break}ang+=yv*Math.PI/180}x=p.x;y=p.y;brake=seg.brake;rev=seg.rev;o.d=d}
-   o.el.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(ang*180/Math.PI).toFixed(2)})`);if(a.from!=null||a.to!=null)o.el.setAttribute('visibility',(a.from!=null&&t<a.from)||(a.to!=null&&t>=a.to)?'hidden':'visible');o.wx=x;o.wy=y;o.wa=ang;o.hid=a.from!=null&&t<a.from;
+   o.el.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(ang*180/Math.PI).toFixed(2)})`);if(a.from!=null||a.to!=null)o.el.setAttribute('visibility',(a.from!=null&&t<a.from)||(a.to!=null&&t>=a.to)?'hidden':'visible');o.wx=x;o.wy=y;o.wa=ang;o.wrev=rev;o.hid=a.from!=null&&t<a.from;
    let sl=0,sr=0,sx=0,emer=0;
    (a.s||[]).forEach(([t0,t1,k])=>{if(t>=t0&&t<=t1){const on=Math.floor((t-t0)*3)%2===0;if(k==='L')sl=on;if(k==='R')sr=on;if(k==='H'){sl=sr=on}if(k==='X')sx=1+(Math.floor((t-t0)*3)%2);if(k==='E')emer=1+(Math.floor(t*6)%2)}});
    o.bl.forEach(e=>e.setAttribute('opacity',sl?1:0));o.br.forEach(e=>e.setAttribute('opacity',sr?1:0));
@@ -2615,6 +2616,45 @@ function drawStepTop(p,t){const svg=p.root&&p.root.querySelector('.stage svg');i
  if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','stepbox');g.setAttribute('aria-hidden','true')}svg.appendChild(g);
  const html=dvStepper(QS,t,8,8);if(g._h!==html){g._h=html;g.innerHTML=html}}
 {const _r3=Player.prototype.render;Player.prototype.render=function(tt){_r3.call(this,tt);drawStepTop(this,tt??this.t)}}
+
+/* ---------- steering wheel with hands (push-pull), turned from the car's own path ---------- */
+/* per-scene spot for the wheel panel in free space: [x,y,'h'] wide, or [x,y,'v'] tall under the gear box */
+const WDEF=[238,6,'h'];const WPOS={lot:[334,140,'v'],leave:[238,20,'h'],curb:[238,20,'h'],para:[238,20,'h'],para2:[238,20,'h'],parachk:[8,8,'h'],paraout:[238,20,'h'],k3:[238,20,'h']};
+function wheelMag(s){s=String(s||'').toLowerCase();if(/full/.test(s))return 1;if(/half/.test(s))return .5;if(/small|tiny|gentle|ease|slight/.test(s))return .22;return 0}
+function wheelLine(p){const S=p.S;if(S._wl)return S._wl;const o=p.A&&p.A.find(q=>q.a.you&&q.K);if(!o)return null;
+ const K=o.K,dt=0.02,N=Math.ceil(S.dur/dt)+1,raw=new Float32Array(N),mv=new Uint8Array(N);
+ const st=(t)=>{let d,seg;if(t<=K[0][0]){d=K[0][1];seg={rev:o.segs[1]?o.segs[1].rev:false,mov:false}}else if(t>=K[K.length-1][0]){d=K[K.length-1][1];seg={rev:false,mov:false}}
+  else{for(let n=1;n<K.length;n++){if(t<=K[n][0]){const [t0,d0]=K[n-1],[t1,d1,f]=K[n];d=d0+(d1-d0)*ease((t-t0)/(t1-t0),f);seg=o.segs[n];break}}}
+  d=Math.max(0,Math.min(o.len-0.8,d));const a=o.P.getPointAtLength(d),b=o.P.getPointAtLength(d+0.7);return {d,rev:seg.rev,mov:seg.mov,th:Math.atan2(b.y-a.y,b.x-a.x)}};
+ const steps=S.steps||[];let prev=st(0);
+ for(let i=1;i<N;i++){const t=i*dt,c=st(t),dd=c.d-prev.d;
+  if(c.mov&&prev.mov&&c.rev===prev.rev&&Math.abs(dd)>0.04){let a=c.th-prev.th;while(a>Math.PI/2)a-=Math.PI;while(a<-Math.PI/2)a+=Math.PI;
+   let r=Math.max(-1,Math.min(1,a/dd*31*(c.rev?-1:1)));if(Math.abs(r)<0.06)r=0;
+   let si=0;steps.forEach((s,j)=>{if(s[0]<=t+1e-3)si=j});const m=steps[si]?wheelMag(steps[si][3]):0;if(m&&r)r=Math.sign(r)*m;raw[i]=r;mv[i]=1}
+  else{raw[i]=NaN}prev=c}
+ for(let i=0;i<N;i++)if(isNaN(raw[i]))raw[i]=i?raw[i-1]:0;/* hold while stopped */
+ const lead=Math.round(0.35/dt),out=new Float32Array(N),rate=dt/0.55;let w=0;
+ for(let i=0;i<N;i++){const tg=raw[Math.min(N-1,i+lead)];w+=Math.max(-rate,Math.min(rate,tg-w));out[i]=w}
+ S._wl={out,dt};return S._wl}
+function tri60(x){const m=((x%120)+120)%120;return m<60?m:120-m}
+function wheelWords(deg){const a=Math.abs(deg),dir=deg>0?'right':'left';if(a<20)return ['Straight',''];if(a>=500)return ['Full',dir];
+ const q=Math.round(a/90);return [['','¼ turn','½ turn','¾ turn','1 turn','1¼ turns'][Math.min(5,Math.max(1,q))],dir]}
+function drawWheel(p,t){if(!p.root||!p.S)return;const key=p.ids[p.cur||0],cfg=GEAR[key],svg=p.root.querySelector('.stage svg');if(!svg)return;
+ let g=svg.querySelector('g.wheelbox');const WL=cfg?wheelLine(p):null;if(!WL){if(g)g.remove();return}
+ const pos=WPOS[key]||WDEF,X=pos[0],Y=pos[1],H=pos[2]==='h',cx=H?X+27:X+30,cy=H?Y+26:Y+41,R=17,tx=H?X+54:cx,ta=H?'start':'middle';
+ if(!g||g.dataset.k!==key){if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','wheelbox');g.setAttribute('aria-hidden','true')}g.dataset.k=key;
+  g.innerHTML=(H?`<rect x="${X}" y="${Y}" width="114" height="52" rx="10" class="gbx"/><text x="${tx}" y="${Y+15}" class="gtl">STEERING</text>`:`<rect x="${X}" y="${Y}" width="60" height="88" rx="10" class="gbx"/><text x="${cx}" y="${Y+12}" text-anchor="middle" class="gtl">STEERING</text>`)+
+  `<g class="whl"><circle cx="${cx}" cy="${cy}" r="${R}" class="whr"/><path d="M${cx-R},${cy} H${cx+R} M${cx},${cy} V${cy+R}" class="whs"/><circle cx="${cx}" cy="${cy}" r="4.2" class="whh"/><circle cx="${cx}" cy="${cy-R}" r="2.6" fill="#e8513f"/></g>`+
+  `<ellipse class="whd hL" rx="3.6" ry="5.8"/><ellipse class="whd hR" rx="3.6" ry="5.8"/>`+
+  `<text x="${tx}" y="${H?Y+31:Y+72}" text-anchor="${ta}" class="wlb w1"></text><text x="${tx}" y="${H?Y+43:Y+83}" text-anchor="${ta}" class="wl2 w2"></text>`}
+ svg.appendChild(g);
+ const i=Math.max(0,Math.min(WL.out.length-1,Math.round(t/WL.dt))),deg=WL.out[i]*540,a=Math.abs(deg);
+ g.querySelector('.whl').setAttribute('transform',`rotate(${deg.toFixed(1)} ${cx} ${cy})`);
+ let oL,oR;if(deg>=0){oL=tri60(a);oR=tri60(a+60)-60}else{oR=-tri60(a);oL=60-tri60(a+60)}
+ const hand=(el,th)=>{const r=th*Math.PI/180;el.setAttribute('transform',`translate(${(cx+R*Math.cos(r)).toFixed(2)} ${(cy+R*Math.sin(r)).toFixed(2)}) rotate(${th.toFixed(1)})`)};
+ hand(g.querySelector('.hL'),180+oL);hand(g.querySelector('.hR'),oR);
+ const [w1,w2]=wheelWords(deg),e1=g.querySelector('.w1'),e2=g.querySelector('.w2');if(e1.textContent!==w1)e1.textContent=w1;if(e2.textContent!==w2)e2.textContent=w2}
+{const _r4=Player.prototype.render;Player.prototype.render=function(tt){_r4.call(this,tt);drawWheel(this,tt??this.t)}}
 /* ---------- standard names (terminology pass) ---------- */
 const NM={
  tl:['Left turn: solid green (yield)','Left turn on a solid green light: wait and yield to oncoming traffic'],
