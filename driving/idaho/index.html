@@ -240,6 +240,11 @@ input[type=range]{accent-color:var(--you)}
 .vt button[aria-pressed=true]{background:var(--you);color:#fff;box-shadow:0 2px 6px light-dark(rgba(26,115,232,.35),rgba(0,0,0,.5))}
 .stage[hidden]{display:none}
 @keyframes dvp{0%,100%{opacity:1}50%{opacity:.35}}.dvring{animation:dvp 1s infinite}
+.dvyel{stroke:#f5b800;stroke-width:2.4;stroke-linecap:round}
+.gbx{fill:light-dark(#ffffff,#22272e);stroke:light-dark(#d5dadf,#3a4149);stroke-width:1.2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))}
+.gtl{font:700 7.5px system-ui,sans-serif;letter-spacing:.06em;fill:light-dark(#6b7480,#9aa4ae)}
+.goff{font:700 13px system-ui,sans-serif;fill:light-dark(#9aa3ad,#69727c)}
+.gon{font:800 13px system-ui,sans-serif;fill:#fff}
 </style>
 </head>
 <body>
@@ -282,19 +287,19 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">Start here if you've never driven. Learn the controls, set up the car, and take your first slow laps in an empty parking lot.</p>
   <div class="player" data-s="lot,gas"></div>
   <div class="grid2">
-   <div class="card"><h3>Pedals and gears <span class="tag twt">Widely taught</span></h3><ul><li><b>Right foot only</b> for both pedals: gas on the right, brake on the left. Left foot rests on the floor.</li><li><b>P</b> park, <b>R</b> reverse, <b>N</b> neutral, <b>D</b> drive. Always hold the brake while you shift.</li><li><b>Parking brake:</b> a lever, pedal or button. Set it every time you park.</li><li><b>Turn signal stalk:</b> push up for right, down for left.</li></ul></div>
-   <div class="card"><h3>Other controls to find before you move <span class="tag twt">Widely taught</span></h3><ul><li>Headlights and high beams</li><li>Wipers and washer fluid</li><li>Defroster (front and rear window)</li><li>Hazard lights (red triangle button)</li><li>Horn</li><li>Mirror adjusters and seat controls</li></ul></div>
-   <div class="card"><h3>Set up before every drive <span class="tag twt">Widely taught</span></h3><ul><li><b>Seat:</b> close enough that your wrists rest on top of the wheel with arms straight, and you can press the brake fully with a bent knee.</li><li><b>Head rest:</b> the middle of it level with the back of your head, to protect your neck in a crash.</li><li><b>Mirrors:</b> rear-view frames the whole back window. Side mirrors: lean your head against the window and set the mirror so your car's side just disappears. Do the same leaning right for the right mirror. This shrinks the blind spots.</li><li><b>Seat belt</b> on, phone away.</li></ul></div>
+   <div class="card"><h3>Pedals and gears</h3><ul><li><b>Right foot only</b> for both pedals: gas on the right, brake on the left. Left foot rests on the floor.</li><li><b>P</b> park, <b>R</b> reverse, <b>N</b> neutral, <b>D</b> drive. Always hold the brake while you shift.</li><li><b>Parking brake:</b> a lever, pedal or button. Set it every time you park.</li><li><b>Turn signal stalk:</b> push up for right, down for left.</li></ul></div>
+   <div class="card"><h3>Other controls to find before you move</h3><ul><li>Headlights and high beams</li><li>Wipers and washer fluid</li><li>Defroster (front and rear window)</li><li>Hazard lights (red triangle button)</li><li>Horn</li><li>Mirror adjusters and seat controls</li></ul></div>
+   <div class="card"><h3>Set up before every drive</h3><ul><li><b>Seat:</b> close enough that your wrists rest on top of the wheel with arms straight, and you can press the brake fully with a bent knee.</li><li><b>Head rest:</b> the middle of it level with the back of your head, to protect your neck in a crash.</li><li><b>Mirrors:</b> rear-view frames the whole back window. Side mirrors: lean your head against the window and set the mirror so your car's side just disappears. Do the same leaning right for the right mirror. This shrinks the blind spots.</li><li><b>Seat belt</b> on, phone away.</li></ul></div>
   </div>
   <h3>Dashboard warning lights</h3>
-  <p>Colors work like traffic lights. Red means stop safely as soon as you can. Yellow or orange means get it checked soon. Green or blue just tells you something is on. <span class="tag twt">Widely taught</span></p>
+  <p>Colors work like traffic lights. Red means stop safely as soon as you can. Yellow or orange means get it checked soon. Green or blue just tells you something is on.</p>
   <div class="dash" id="dash"></div>
   <h3>Where the car's edges are</h3>
-  <p>From the driver's seat, the car feels bigger on the right than it is. Find your own reference points once: park next to a line in an empty lot, get out and look, then note where that line appears from your seat (for example, against the hood or a wiper). Do it for the right side, the front and the back. Every car is a little different. <span class="tag twt">Widely taught</span></p>
+  <p>From the driver's seat, the car feels bigger on the right than it is. Find your own reference points once: park next to a line in an empty lot, get out and look, then note where that line appears from your seat (for example, against the hood or a wiper). Do it for the right side, the front and the back. Every car is a little different.</p>
   <h3>A practice plan, step by step</h3>
   <div class="bars" id="practice"></div>
   <div class="grid2">
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>The small arrow next to the fuel gauge points to the side your fuel door is on, so you know which side of the pump to use in any car.</li><li>The tab under the rear-view mirror flips it to night mode, so headlights behind you don't dazzle you.</li><li>Your correct tire pressure is on a sticker inside the driver's door frame, not on the tire itself.</li><li>The spare tire and jack are usually under the floor of the trunk. Find them before you need them.</li><li>Holding the brake while you start the car is required in most automatics. If the key or button does nothing, check you're in P.</li></ul></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>The small arrow next to the fuel gauge points to the side your fuel door is on, so you know which side of the pump to use in any car.</li><li>The tab under the rear-view mirror flips it to night mode, so headlights behind you don't dazzle you.</li><li>Your correct tire pressure is on a sticker inside the driver's door frame, not on the tire itself.</li><li>The spare tire and jack are usually under the floor of the trunk. Find them before you need them.</li><li>Holding the brake while you start the car is required in most automatics. If the key or button does nothing, check you're in P.</li></ul></div>
   </div>
 
   <div class="donebar"><button class="b pri dn" type="button" data-id="car">Mark done, open next step</button><span class="dnote"></span></div>
@@ -309,12 +314,12 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">A certified examiner rides with you on a set route for about 30 minutes. Before you drive, you show that the car works and you give the three arm signals.</p>
   <div class="grid2">
    <div class="card">
-    <h3>What the route includes <span class="tag tid">Idaho manual</span></h3>
+    <h3>What the route includes</h3>
     <ul><li>Commercial and residential streets</li><li>A curve</li><li>Intersections</li><li>Turns: right, left and U-turn</li><li>Parking: stall and curb</li></ul>
     <p>You are scored in three areas: driving, parking and stopping.</p>
    </div>
    <div class="card">
-    <h3>How scoring works <span class="tag tid">ITD</span></h3>
+    <h3>How scoring works</h3>
     <p><span class="big">12</span> errors or fewer passes, with no critical errors.</p>
     <p>Making the same mistake <b>5 times</b> (for example, five late signals) counts as a critical error and ends the test.</p>
     <p>Fail? Wait 3 days, then book again with any examiner.</p>
@@ -324,21 +329,21 @@ input[type=range]{accent-color:var(--you)}
     <ul class="chips"><li>Acceleration</li><li>Attentiveness</li><li>Complete stop</li><li>Curb</li><li>Deceleration</li><li>Gap or stop line</li><li>Lane position</li><li>Right-of-way</li><li>Signal</li><li>Spacing</li><li>Speed</li><li>Steering control</li><li>Traffic check</li><li>Unnecessary stop</li></ul>
    </div>
   </div>
-  <h3>Car check before you drive <span class="tag tid">ITD</span></h3>
+  <h3>Car check before you drive</h3>
   <p>You must find and show each item. If a starred item doesn't work, the test can't go on, so check them at home first. Tick them off here as you practise.</p>
   <div class="chk" id="inspect"></div>
-  <h3>The three arm signals <span class="tag tid">Idaho manual</span></h3>
+  <h3>The three arm signals</h3>
   <p>Left arm out the driver's window. You'll show all three before the drive.</p>
   <div class="arms" id="arms"></div>
   <div class="grid2">
-   <div class="card"><h3>Before you pull away <span class="tag twt">Widely taught</span></h3>
+   <div class="card"><h3>Before you pull away</h3>
     <ul><li>Seat close enough that your wrists rest on top of the wheel with arms out.</li><li>Adjust mirrors: rear-view shows the whole back window, side mirrors barely show your own car.</li><li>Seat belt on. Idaho requires belts for everyone in the car.</li><li>Phone off. It must be off during the test, and Idaho law bans holding a phone while driving, even at a red light.</li></ul></div>
    <div class="card"><h3>Who can ride along</h3><p>Only the examiner, plus (if needed) a translator, parent or legal guardian, missionary companion or law officer, who signs a waiver. You can't drive yourself to the test without a valid license.</p></div>
   </div>
   <div class="grid2">
-   <div class="card"><h3>Paperwork and car rules for the test <span class="tag tid">Idaho manual</span></h3><ul><li>Proof of insurance (paper or digital) in the car.</li><li>The original registration, signed, not a photocopy.</li><li>Permission to use the car if it isn't yours.</li><li>Tires with at least 2/32 inch of tread. No studded tires May 1 to Sept 30.</li><li>No cracks or blockages on the windshield, and no critical warning lights on.</li></ul></div>
-   <div class="card"><h3>Warning signs to know <span class="tag tid">Idaho manual</span></h3><div class="signs" id="signs"></div></div>
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>Check that your brake lights work by backing up toward a wall or window at night, or by asking a friend.</li><li>Bring a second pair of glasses if your license needs them.</li><li>Arrive early and drive a few minutes first so you're warmed up and calm.</li></ul></div>
+   <div class="card"><h3>Paperwork and car rules for the test</h3><ul><li>Proof of insurance (paper or digital) in the car.</li><li>The original registration, signed, not a photocopy.</li><li>Permission to use the car if it isn't yours.</li><li>Tires with at least 2/32 inch of tread. No studded tires May 1 to Sept 30.</li><li>No cracks or blockages on the windshield, and no critical warning lights on.</li></ul></div>
+   <div class="card"><h3>Warning signs to know</h3><div class="signs" id="signs"></div></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>Check that your brake lights work by backing up toward a wall or window at night, or by asking a friend.</li><li>Bring a second pair of glasses if your license needs them.</li><li>Arrive early and drive a few minutes first so you're warmed up and calm.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="basics">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -362,9 +367,9 @@ input[type=range]{accent-color:var(--you)}
      <div class="presets" id="wheelPresets"></div>
     </div>
    </div>
-   <p style="color:var(--mut);font-size:14px">Numbers are typical, not exact: most cars go from center to full lock in about 1½ turns of the wheel, and the front tires turn up to roughly 35°. Every car is a little different. <span class="tag twt">Widely taught</span></p>
+   <p style="color:var(--mut);font-size:14px">Numbers are typical, not exact: most cars go from center to full lock in about 1½ turns of the wheel, and the front tires turn up to roughly 35°. Every car is a little different.</p>
   </div>
-  <h3>Two ways to turn the wheel <span class="tag twt">Widely taught</span></h3>
+  <h3>Two ways to turn the wheel</h3>
   <p>Press play to compare. Solid hands are gripping, outlined hands are sliding along the rim.</p>
   <div class="card">
    <div class="wheelbox">
@@ -377,12 +382,12 @@ input[type=range]{accent-color:var(--you)}
    </div>
   </div>
   <div class="grid2">
-   <div class="card"><h3>Hand position</h3><p>Hold the wheel at about <b>9 and 3</b> (or a little lower, 8 and 4), thumbs resting on the rim. Not at 10 and 2, because an airbag can throw your arms into your face. <span class="tag twt">Widely taught</span></p></div>
-   <div class="card"><h3>Eyes lead the wheel</h3><p>The car goes where you look. In a turn, look through the turn to where you want to end up, not at the curb right in front of you. <span class="tag twt">Widely taught</span></p></div>
-   <div class="card"><h3>Backing up <span class="tag tid">Idaho manual</span></h3><p>Put your right arm on the back of the passenger seat and look over your shoulder through the rear window. Don't rely on mirrors. Back slowly. When backing, turn the wheel the way you want the <b>back</b> of the car to go.</p></div>
+   <div class="card"><h3>Hand position</h3><p>Hold the wheel at about <b>9 and 3</b> (or a little lower, 8 and 4), thumbs resting on the rim. Not at 10 and 2, because an airbag can throw your arms into your face.</p></div>
+   <div class="card"><h3>Eyes lead the wheel</h3><p>The car goes where you look. In a turn, look through the turn to where you want to end up, not at the curb right in front of you.</p></div>
+   <div class="card"><h3>Backing up</h3><p>Put your right arm on the back of the passenger seat and look over your shoulder through the rear window. Don't rely on mirrors. Back slowly. When backing, turn the wheel the way you want the <b>back</b> of the car to go.</p></div>
   </div>
   <div class="grid2">
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>Look far down the road, not just past the hood. Looking far ahead keeps the car straight with tiny corrections.</li><li>In a turn, start straightening as the car points down the new road, and let the wheel slide back through loose hands.</li><li>Dry steering (turning the wheel while stopped) wears tires. Roll a little as you turn when parking.</li><li>Lots of small wobbles usually mean you're looking too close in front of the car.</li></ul></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>Look far down the road, not just past the hood. Looking far ahead keeps the car straight with tiny corrections.</li><li>In a turn, start straightening as the car points down the new road, and let the wheel slide back through loose hands.</li><li>Dry steering (turning the wheel while stopped) wears tires. Roll a little as you turn when parking.</li><li>Lots of small wobbles usually mean you're looking too close in front of the car.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="steering">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -397,19 +402,19 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">Idaho's basic rule: always drive at a speed that is "reasonable and prudent." The signs give the maximum. On the test, going more than 10 mph over, or at an unsafe speed, is a critical error. Going so slowly you hold up traffic is also against the law.</p>
   <div class="grid2">
    <div class="card">
-    <h3>Idaho speed limits <span class="tag tid">Idaho manual</span></h3>
+    <h3>Idaho speed limits</h3>
     <p style="font-size:15px;color:var(--mut)">The most you may drive on each kind of road when no sign says otherwise.</p>
     <div class="bars" id="limits"></div>
     <p style="font-size:14px;color:var(--mut)">School zones: obey the posted school speed.</p>
    </div>
    <div class="card">
-    <h3>Typical speeds for each move <span class="tag twt">Widely taught</span></h3>
+    <h3>Typical speeds for each move</h3>
     <p style="font-size:15px;color:var(--mut)">Rough target speeds while doing each move. These are not legal limits.</p>
     <div class="bars" id="moveSpeeds"></div>
    </div>
   </div>
   <div class="player" data-s="curve,hill,night"></div>
-  <h3>Following distance: the 3-second rule <span class="tag tid">Idaho manual</span></h3>
+  <h3>Following distance: the 3-second rule</h3>
   <p>Pick a fixed object like a sign. When the car ahead passes it, count "one-thousand-one, one-thousand-two, one-thousand-three." If you reach it before you finish, you're too close. Three seconds is the minimum. In rain, snow or ice, leave several times more.</p>
   <div class="card">
    <svg id="gapSvg" viewBox="0 0 600 130" style="width:100%;height:auto;display:block;border-radius:10px" role="img" aria-label="Two cars on a road passing a sign, showing following time"></svg>
@@ -417,12 +422,12 @@ input[type=range]{accent-color:var(--you)}
    <input type="range" id="gapR" min="1" max="5" step="0.5" value="2">
   </div>
   <div class="grid2">
-   <div class="card"><h3>Speeding up smoothly</h3><p>Press the gas gently and progressively. Jerky starts are scored as "acceleration" errors. Build to the limit within a reasonable distance, don't crawl. <span class="tag twt">Widely taught</span></p></div>
-   <div class="card"><h3>Slowing down smoothly</h3><p>Ease off the gas early, then brake with steady pressure. Ease off the brake just before the car stops so it doesn't jerk. <span class="tag twt">Widely taught</span></p></div>
+   <div class="card"><h3>Speeding up smoothly</h3><p>Press the gas gently and progressively. Jerky starts are scored as "acceleration" errors. Build to the limit within a reasonable distance, don't crawl.</p></div>
+   <div class="card"><h3>Slowing down smoothly</h3><p>Ease off the gas early, then brake with steady pressure. Ease off the brake just before the car stops so it doesn't jerk.</p></div>
    <div class="card"><h3>Don't stop for no reason</h3><p>"Unnecessary stop" is a scored error. Stopping when you have the right-of-way, or waving others through, confuses everyone. Go when it's your turn and it's safe.</p></div>
   </div>
   <div class="grid2">
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>Use the 3-second count on a landmark like a sign or a shadow on the road, not a guess.</li><li>Speed creeps up downhill and on empty roads. Glance at the speedometer every few seconds.</li><li>Smooth drivers brake early and lightly. If your passenger's head nods forward, you braked too late or too hard.</li><li>In town, drive at the speed where you could stop for a child running out between parked cars.</li></ul></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>Use the 3-second count on a landmark like a sign or a shadow on the road, not a guess.</li><li>Speed creeps up downhill and on empty roads. Glance at the speedometer every few seconds.</li><li>Smooth drivers brake early and lightly. If your passenger's head nods forward, you braked too late or too hard.</li><li>In town, drive at the speed where you could stop for a child running out between parked cars.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="speed">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -437,15 +442,15 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">Rolling through a stop, stopping past the line and failing to yield are among the most common test errors. Pick a situation and play it.</p>
   <div class="player" data-s="stop1,stop4,dark,yld,ped,ped2,hawk,yel,block,alley,ror,bus,rr,rr2,tracks,emv,emv2,moveover,pulled"></div>
   <div class="grid2">
-   <div class="card"><h3>Where to stop <span class="tag tid">Idaho manual</span></h3><ul><li>At the stop line if there is one.</li><li>No line: before the crosswalk.</li><li>Neither: before you enter the intersection, where you can see cross traffic. <span class="tag twt">Widely taught</span></li><li>Can't see after stopping? Creep forward slowly and stop again if needed.</li></ul></div>
-   <div class="card"><h3>Who goes first <span class="tag tid">Idaho manual</span></h3><ul><li>All-way stop: first to stop goes first.</li><li>Two arrive together, or no signs at all: the car on the <b>left yields to the car on the right</b>.</li><li>Turning left: yield to oncoming traffic.</li><li>Yield sign: slow down, and stop if needed, for cars and people already there.</li><li>Pedestrians in any crosswalk, marked or not, go first.</li></ul></div>
-   <div class="card"><h3>Traffic lights <span class="tag tid">Idaho manual</span></h3><ul><li><b>Flashing red:</b> treat it like a stop sign.</li><li><b>Flashing yellow:</b> slow down, go with caution.</li><li><b>Flashing yellow arrow:</b> you may turn after yielding to oncoming cars and people.</li><li><b>Green arrow:</b> go only that way. <b>Red arrow:</b> no turn that way.</li><li><b>Steady red:</b> right turn allowed after a full stop and yielding, unless a sign says no.</li></ul></div>
-   <div class="card"><h3>Must-stop situations <span class="tag tid">Idaho manual</span></h3><ul><li><b>School bus</b> with red lights flashing: both directions stop. Only exception: you're going the other way on a road with two or more lanes each way.</li><li><b>Railroad</b> with a train coming: stop 15–50 ft from the nearest rail. Stuck on the tracks? Get out and walk well away.</li><li><b>Emergency vehicle</b> with lights or siren: pull right, clear of intersections, and stop until it passes.</li><li><b>Stopped tow truck or emergency vehicle</b> on the roadside: slow down below the limit and move over a lane if you can.</li></ul></div>
+   <div class="card"><h3>Where to stop</h3><ul><li>At the stop line if there is one.</li><li>No line: before the crosswalk.</li><li>Neither: before you enter the intersection, where you can see cross traffic.</li><li>Can't see after stopping? Creep forward slowly and stop again if needed.</li></ul></div>
+   <div class="card"><h3>Who goes first</h3><ul><li>All-way stop: first to stop goes first.</li><li>Two arrive together, or no signs at all: the car on the <b>left yields to the car on the right</b>.</li><li>Turning left: yield to oncoming traffic.</li><li>Yield sign: slow down, and stop if needed, for cars and people already there.</li><li>Pedestrians in any crosswalk, marked or not, go first.</li></ul></div>
+   <div class="card"><h3>Traffic lights</h3><ul><li><b>Flashing red:</b> treat it like a stop sign.</li><li><b>Flashing yellow:</b> slow down, go with caution.</li><li><b>Flashing yellow arrow:</b> you may turn after yielding to oncoming cars and people.</li><li><b>Green arrow:</b> go only that way. <b>Red arrow:</b> no turn that way.</li><li><b>Steady red:</b> right turn allowed after a full stop and yielding, unless a sign says no.</li></ul></div>
+   <div class="card"><h3>Must-stop situations</h3><ul><li><b>School bus</b> with red lights flashing: both directions stop. Only exception: you're going the other way on a road with two or more lanes each way.</li><li><b>Railroad</b> with a train coming: stop 15–50 ft from the nearest rail. Stuck on the tracks? Get out and walk well away.</li><li><b>Emergency vehicle</b> with lights or siren: pull right, clear of intersections, and stop until it passes.</li><li><b>Stopped tow truck or emergency vehicle</b> on the roadside: slow down below the limit and move over a lane if you can.</li></ul></div>
   </div>
   <div class="grid2">
-   <div class="card"><h3>Scan so the examiner sees it</h3><p>"Attentive" and "Traffic check" are both skills the Idaho examiner scores. <span class="tag tid">ITD</span> So turn your head, not just your eyes, at every intersection: left, right, left again, plus mirrors before you slow down or turn. Make your head checks big enough to see. <span class="tag twt">Widely taught</span></p></div>
-   <div class="card"><h3>Stopping behind another car <span class="tag tid">Idaho manual</span></h3><p>Stop where you can see the rear tires of the car ahead touching the road. That leaves room to steer around it if it stalls, and room to move if someone behind you is coming too fast.</p></div>
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>A stale green light (green for a long time) is likely to change. Be ready to stop.</li><li>Watch the pedestrian countdown signal: it tells you how long the green has left.</li><li>Creep forward slowly after a full stop if bushes or parked cars block your view, then stop again if needed.</li><li>When in doubt about who goes first, let the other driver go. Being polite beats being right.</li></ul></div>
+   <div class="card"><h3>Scan so the examiner sees it</h3><p>"Attentive" and "Traffic check" are both skills the Idaho examiner scores. So turn your head, not just your eyes, at every intersection: left, right, left again, plus mirrors before you slow down or turn. Make your head checks big enough to see.</p></div>
+   <div class="card"><h3>Stopping behind another car</h3><p>Stop where you can see the rear tires of the car ahead touching the road. That leaves room to steer around it if it stalls, and room to move if someone behind you is coming too fast.</p></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>A stale green light (green for a long time) is likely to change. Be ready to stop.</li><li>Watch the pedestrian countdown signal: it tells you how long the green has left.</li><li>Creep forward slowly after a full stop if bushes or parked cars block your view, then stop again if needed.</li><li>When in doubt about who goes first, let the other driver go. Being polite beats being right.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="stops">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -460,13 +465,13 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">The core rule: signal at least 100 feet before a turn in town, slow down before the corner, and finish the turn in the matching lane. Right turns end in the right lane. Left turns end in the nearest lane going your way.</p>
   <div class="player" data-s="tr,rightred,tl,fya,tmr,tml,tdl,arrows,twl,oneway,leftred,bike,truckturn,ut4,ut2,ut,ut3,k3,around"></div>
   <div class="grid2">
-   <div class="card"><h3>Right turns <span class="tag tid">Idaho manual</span></h3><p>Approach in the right lane, as close to the curb as is reasonable. Turn into the right-hand lane of the new street. Watch for bikes coming up between you and the curb.</p></div>
-   <div class="card"><h3>Left turns <span class="tag tid">Idaho manual</span></h3><p><b>Protected</b> left turn: a green arrow, oncoming traffic is stopped. <b>Permissive</b> left turn: a plain green light or flashing yellow arrow, so you must yield. <span class="tag twt">Widely taught terms</span> Approach in the lane closest to the center that goes your way. Yield to oncoming traffic. Turn into the nearest lane going your way and don't cut the corner. If you're in a "left lane must turn left" lane, you must turn.</p></div>
-   <div class="card"><h3>Dual left-turn lanes</h3><p>Stay in your lane through the whole turn: inside lane to inside lane, outside lane to outside lane. Change lanes only after the turn, with a signal. <span class="tag twt">Widely taught</span> The Idaho manual doesn't cover double turn lanes, so follow the pavement arrows and lane lines.</p></div>
-   <div class="card"><h3>U-turns <span class="tag tid">Idaho manual</span></h3><p>Not legal where a No U-Turn sign is posted, on a curve, near the top of a hill, where you can't be seen from 500 ft, in a no-passing zone, or across solid center markings. Signal, then turn sharply left while moving slowly. If you need to turn around on a neighborhood street, one safe way is to use an intersection: see the first U-turn animation above.</p></div>
+   <div class="card"><h3>Right turns</h3><p>Approach in the right lane, as close to the curb as is reasonable. Turn into the right-hand lane of the new street. Watch for bikes coming up between you and the curb.</p></div>
+   <div class="card"><h3>Left turns</h3><p><b>Protected</b> left turn: a green arrow, oncoming traffic is stopped. <b>Permissive</b> left turn: a plain green light or flashing yellow arrow, so you must yield. Approach in the lane closest to the center that goes your way. Yield to oncoming traffic. Turn into the nearest lane going your way and don't cut the corner. If you're in a "left lane must turn left" lane, you must turn.</p></div>
+   <div class="card"><h3>Dual left-turn lanes</h3><p>Stay in your lane through the whole turn: inside lane to inside lane, outside lane to outside lane. Change lanes only after the turn, with a signal. The Idaho manual doesn't cover double turn lanes, so follow the pavement arrows and lane lines.</p></div>
+   <div class="card"><h3>U-turns</h3><p>Not legal where a No U-Turn sign is posted, on a curve, near the top of a hill, where you can't be seen from 500 ft, in a no-passing zone, or across solid center markings. Signal, then turn sharply left while moving slowly. If you need to turn around on a neighborhood street, one safe way is to use an intersection: see the first U-turn animation above.</p></div>
   </div>
   <div class="grid2">
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>At a busy intersection, pick your gap before the light changes, so you're not rushed when it does.</li><li>Right turns go wide if you turn too early. Wait until your front wheels reach the corner's curve.</li><li>Your signal doesn't give you the right to go. It only tells others what you plan to do.</li><li>Before turning right, look over your right shoulder for bikes and people on the sidewalk about to cross.</li></ul></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>At a busy intersection, pick your gap before the light changes, so you're not rushed when it does.</li><li>Right turns go wide if you turn too early. Wait until your front wheels reach the corner's curve.</li><li>Your signal doesn't give you the right to go. It only tells others what you plan to do.</li><li>Before turning right, look over your right shoulder for bikes and people on the sidewalk about to cross.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="turns">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -480,10 +485,10 @@ input[type=range]{accent-color:var(--you)}
   <div class="body">
   <p class="lead">Every lane change follows the same four beats, often taught as S-M-O-G: Signal, Mirrors, Over the shoulder, Go. Idaho asks for at least 5 seconds of signal before a lane change on a highway, and a blind-spot check every time.</p>
   <div class="player" data-s="lc,lcr,lend"></div>
-  <h3>Blind spots: where drivers can't see <span class="tag twt">Widely taught</span></h3>
+  <h3>Blind spots: where drivers can't see</h3>
   <p>The <b class="bsk">pink zones</b> are blind spots: places a driver can't see in any mirror. Never stay in someone else's pink zone, and check yours with a shoulder look before you move over. A big truck's blind spots (its "No-Zones") are much larger: if you can't see the truck driver's face in their side mirror, they can't see you.</p>
   <div class="card"><svg id="bsSvg" viewBox="0 0 600 190" style="width:100%;height:auto;display:block;border-radius:10px" role="img" aria-label="Blind spots around a car and a truck, shaded pink"></svg></div>
-  <h3>Reading your side mirror: the two-halves trick <span class="tag twt">Widely taught</span></h3>
+  <h3>Reading your side mirror: the two-halves trick</h3>
   <p>Picture a line down the middle of your left side mirror. A car in the <b>inner half</b> (next to your own car's side) is still well back. As it gets closer it grows and slides into the <b>outer half</b>. Once it's there, it's too close to move in front of. When it disappears from the mirror, it's in your blind spot. Tap the three moments, or press play to watch a car catch up.</p>
   <div class="card">
    <div class="wheelbox">
@@ -504,7 +509,7 @@ input[type=range]{accent-color:var(--you)}
     <li>Mirrors set wide (lean your head to the window, then set the mirror so your car just disappears) make the halves trick work best. Every car is a little different, so test it with a friend's car parked behind you.</li>
    </ul>
   </div>
-  <h3>The rear-view check: does the whole car fit? <span class="tag twt">Widely taught</span></h3>
+  <h3>The rear-view check: does the whole car fit?</h3>
   <p>Mostly used when you move back in front of a car you just passed. Look in your <b>rear-view</b> (inside) mirror: once the whole front of that car, both headlights, fits in the mirror, you're far enough ahead to move back. The Idaho manual says to signal and wait until you can see the car in your rear-view mirror. For an ordinary lane change, still use your side mirror and a shoulder check.</p>
   <div class="card">
    <div class="wheelbox">
@@ -531,10 +536,10 @@ input[type=range]{accent-color:var(--you)}
    </div>
   </div>
   <div class="grid2">
-   <div class="card"><h3>Good signs it's safe <span class="tag twt">Widely taught</span></h3><ul><li>The blind-spot check shows an empty lane.</li><li>You can see the whole front of the car behind in your rear-view mirror.</li><li>There's a gap of about 3 seconds ahead and behind you in the new lane.</li><li>Dashed white line between the lanes.</li></ul></div>
-   <div class="card"><h3>Don't change lanes when <span class="tag tid">Idaho manual</span></h3><ul><li>A double solid white line separates the lanes (not allowed).</li><li>A single solid white line separates them (avoid it).</li><li>You're in or right next to an intersection. <span class="tag twt">Widely taught</span></li><li>Someone two lanes over is moving into the same lane.</li></ul></div>
+   <div class="card"><h3>Good signs it's safe</h3><ul><li>The blind-spot check shows an empty lane.</li><li>You can see the whole front of the car behind in your rear-view mirror.</li><li>There's a gap of about 3 seconds ahead and behind you in the new lane.</li><li>Dashed white line between the lanes.</li></ul></div>
+   <div class="card"><h3>Don't change lanes when</h3><ul><li>A double solid white line separates the lanes (not allowed).</li><li>A single solid white line separates them (avoid it).</li><li>You're in or right next to an intersection.</li><li>Someone two lanes over is moving into the same lane.</li></ul></div>
   </div>
-  <h3>Passing on a two-lane road: reading the yellow center line <span class="tag tid">Idaho manual</span></h3>
+  <h3>Passing on a two-lane road: reading the yellow center line</h3>
   <p>Yellow lines separate traffic going opposite ways. <b>The line on your side decides for you:</b> dashed on your side means you may pass when it's safe, solid on your side means you may not. Pick a line pattern to watch its own animation. Where passing is allowed, the car passes on a green path. Where it isn't, a red path shows the pass you must not make, and the car stays behind. Try both directions to see how "your side" changes.</p>
   <div class="card">
    <svg id="clSvg" viewBox="0 0 600 175" style="width:100%;height:auto;display:block;border-radius:10px" role="img" aria-label="A two-lane road whose yellow center line changes along its length"></svg>
@@ -544,25 +549,25 @@ input[type=range]{accent-color:var(--you)}
    <p class="read" id="clRead" role="status"></p>
   </div>
   <div class="grid2">
-   <div class="card"><h3>What each pattern means <span class="tag tid">Idaho manual</span></h3><ul>
+   <div class="card"><h3>What each pattern means</h3><ul>
     <li><b>Single dashed yellow:</b> either lane may cross to pass when it's safe.</li>
     <li><b>Solid and dashed side by side:</b> only the lane with the dashed line next to it may pass.</li>
     <li><b>Double solid yellow:</b> no passing either way. You may cross only to turn left into or out of a driveway or business.</li>
     <li><b>Yellow pennant sign</b> (on the left side of the road): a no-passing zone starts for your lane.</li>
    </ul></div>
    <div class="card"><h3>How to pass, step by step</h3><ol>
-    <li>Check that the line on your side is dashed and you can see far ahead, with no hill, curve or junction coming. <span class="tag tid">Idaho manual</span></li>
-    <li>Make sure the oncoming lane is clear long enough: you must finish before you're within 200 ft of an oncoming car. <span class="tag tid">Idaho manual</span></li>
-    <li>Mirror, left signal, shoulder check, then move out and speed up firmly. <span class="tag twt">Widely taught</span></li>
-    <li>Pass without lingering beside the car. In a car, motorcycle or pickup not towing anything, where the limit is 55 mph or more, Idaho lets you go up to 15 mph over while passing a car going below the limit. Never in a work zone. <span class="tag tid">Idaho manual</span></li>
-    <li>Signal right and move back only when you can see that car in your rear-view mirror. Then signal off. <span class="tag tid">Idaho manual</span></li>
-    <li>Changed your mind halfway? Ease off, drop back behind the car and wait for the next chance. <span class="tag tid">Idaho manual</span></li>
+    <li>Check that the line on your side is dashed and you can see far ahead, with no hill, curve or junction coming.</li>
+    <li>Make sure the oncoming lane is clear long enough: you must finish before you're within 200 ft of an oncoming car.</li>
+    <li>Mirror, left signal, shoulder check, then move out and speed up firmly.</li>
+    <li>Pass without lingering beside the car. In a car, motorcycle or pickup not towing anything, where the limit is 55 mph or more, Idaho lets you go up to 15 mph over while passing a car going below the limit. Never in a work zone.</li>
+    <li>Signal right and move back only when you can see that car in your rear-view mirror. Then signal off.</li>
+    <li>Changed your mind halfway? Ease off, drop back behind the car and wait for the next chance.</li>
    </ol></div>
   </div>
   <div class="player" data-s="pass"></div>
   <div class="grid2">
-   <div class="card"><h3>Never pass here <span class="tag tid">Idaho manual</span></h3><ul><li>On hills, curves or anywhere you can't see oncoming traffic.</li><li>Within 100 ft of an intersection or a railroad crossing.</li><li>Within 100 ft of a bridge or tunnel when the view is blocked.</li><li>Past a car stopped at a crosswalk.</li></ul><p style="margin-top:6px">When someone passes you: move to the right side of your lane and don't speed up. Keep steady or slow down.</p></div>
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>Zipper merge: when a lane ends, use the whole lane and take turns at the merge point. It's smoother than merging early.</li><li>Move over gradually: about 3 seconds from start to finish, keeping your speed.</li><li>If someone is riding close behind you, slow down a little and let them pass rather than speeding up.</li><li>Check your blind spot even with blind-spot warning lights. Sensors can miss motorcycles and bikes.</li></ul></div>
+   <div class="card"><h3>Never pass here</h3><ul><li>On hills, curves or anywhere you can't see oncoming traffic.</li><li>Within 100 ft of an intersection or a railroad crossing.</li><li>Within 100 ft of a bridge or tunnel when the view is blocked.</li><li>Past a car stopped at a crosswalk.</li></ul><p style="margin-top:6px">When someone passes you: move to the right side of your lane and don't speed up. Keep steady or slow down.</p></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>Zipper merge: when a lane ends, use the whole lane and take turns at the merge point. It's smoother than merging early.</li><li>Move over gradually: about 3 seconds from start to finish, keeping your speed.</li><li>If someone is riding close behind you, slow down a little and let them pass rather than speeding up.</li><li>Check your blind spot even with blind-spot warning lights. Sensors can miss motorcycles and bikes.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="lanes">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -577,20 +582,20 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">The test includes residential streets. Examiners watch for speed, scanning for kids and parked-car hazards, and how you handle intersections with no signs.</p>
   <div class="player" data-s="nb,school,schoolfl,schooloff"></div>
   <div class="card"><h3>School zones and flashing lights</h3><ul>
-   <li><b>Flashing yellow lights on the sign:</b> the school speed on the sign applies while they flash. In Boise and Ada County that's usually <b>20 mph</b>, and the lights run at the start and end of the school day. <span class="tag tid">ACHD / ITD</span></li>
-   <li><b>Lights dark:</b> the normal posted limit applies, unless the sign says the school limit is always on during school days. <span class="tag tid">ITD</span></li>
-   <li><b>"When children are present":</b> no lights, so slow to the school speed whenever you see children near the road. <span class="tag tid">ITD</span></li>
-   <li><b>Fines are higher</b> in school zones: Idaho sets a minimum fine of $75, plus court costs. <span class="tag tid">ITD</span></li>
-   <li>The school limit lasts until the END SCHOOL ZONE sign, or the next speed-limit sign. <span class="tag twt">Widely taught</span></li>
+   <li><b>Flashing yellow lights on the sign:</b> the school speed on the sign applies while they flash. In Boise and Ada County that's usually <b>20 mph</b>, and the lights run at the start and end of the school day.</li>
+   <li><b>Lights dark:</b> the normal posted limit applies, unless the sign says the school limit is always on during school days.</li>
+   <li><b>"When children are present":</b> no lights, so slow to the school speed whenever you see children near the road.</li>
+   <li><b>Fines are higher</b> in school zones: Idaho sets a minimum fine of $75, plus court costs.</li>
+   <li>The school limit lasts until the END SCHOOL ZONE sign, or the next speed-limit sign.</li>
   </ul></div>
   <div class="grid2">
-   <div class="card"><h3>Speed <span class="tag tid">Idaho manual</span></h3><p>35 mph is the maximum in any residential, business or urban district unless posted. Many streets are posted lower. In school zones, obey the school speed and the crossing guard.</p></div>
-   <div class="card"><h3>Lane position <span class="tag tid">Idaho manual</span></h3><p>Stay in the middle of your lane. With no center line, keep right, but leave space from parked cars for opening doors and people stepping out. <span class="tag twt">Widely taught</span></p></div>
-   <div class="card"><h3>Uncontrolled intersections <span class="tag tid">Idaho manual</span></h3><p>No signs or lights: slow down, look both ways, and if you arrive at about the same time as another car, the car on the left yields to the car on the right.</p></div>
+   <div class="card"><h3>Speed</h3><p>35 mph is the maximum in any residential, business or urban district unless posted. Many streets are posted lower. In school zones, obey the school speed and the crossing guard.</p></div>
+   <div class="card"><h3>Lane position</h3><p>Stay in the middle of your lane. With no center line, keep right, but leave space from parked cars for opening doors and people stepping out.</p></div>
+   <div class="card"><h3>Uncontrolled intersections</h3><p>No signs or lights: slow down, look both ways, and if you arrive at about the same time as another car, the car on the left yields to the car on the right.</p></div>
   </div>
   <div class="grid2">
-   <div class="card"><h3>Funeral processions and slow vehicles <span class="tag tid">Idaho manual</span></h3><p>Always give a funeral procession the right-of-way, and don't cut into it. The orange triangle sign marks slow-moving vehicles like farm and construction equipment: slow down and approach with caution.</p></div>
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>Look under parked cars: you may see a child's feet or a ball before anything else.</li><li>A parked car with someone inside, brake lights on or exhaust smoke may pull out or open a door.</li><li>Garbage trucks, mail trucks and delivery vans stop often. Give them room and expect people around them.</li></ul></div>
+   <div class="card"><h3>Funeral processions and slow vehicles</h3><p>Always give a funeral procession the right-of-way, and don't cut into it. The orange triangle sign marks slow-moving vehicles like farm and construction equipment: slow down and approach with caution.</p></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>Look under parked cars: you may see a child's feet or a ball before anything else.</li><li>A parked car with someone inside, brake lights on or exhaust smoke may pull out or open a door.</li><li>Garbage trucks, mail trucks and delivery vans stop often. Give them room and expect people around them.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="hood">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -605,12 +610,12 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">In a roundabout you always go counter-clockwise and you always turn right to enter and to exit. Yield to traffic already in the circle, coming from your left. Signal right as you approach your exit.</p>
   <div class="player" data-s="rb1,rb2,rb3,rb4,rc1,rc2,rc3"></div>
   <div class="grid2">
-   <div class="card"><h3>Single-lane roundabout <span class="tag tid">Idaho manual</span></h3><ol><li>Slow down as you approach, watch for people in the crosswalk.</li><li>Yield to cars already in the circle, on your left.</li><li>Enter when there's a gap and go counter-clockwise.</li><li>Signal right as you near your exit, then exit right.</li></ol></div>
-   <div class="card"><h3>Two-lane roundabouts <span class="tag twt">Widely taught</span></h3><p>Pick your lane before you enter, using signs and pavement arrows. Usually: right lane for a right turn or straight, left lane for a left turn, a U-turn, or straight. Never change lanes inside the circle, and don't drive next to large trucks.</p></div>
-   <div class="card"><h3>Speeds <span class="tag twt">Widely taught</span></h3><p>About 15–20 mph in the circle. Never stop inside the circle unless you must to avoid a crash. Emergency vehicle coming? Exit the circle first, then pull over.</p></div>
+   <div class="card"><h3>Single-lane roundabout</h3><ol><li>Slow down as you approach, watch for people in the crosswalk.</li><li>Yield to cars already in the circle, on your left.</li><li>Enter when there's a gap and go counter-clockwise.</li><li>Signal right as you near your exit, then exit right.</li></ol></div>
+   <div class="card"><h3>Two-lane roundabouts</h3><p>Pick your lane before you enter, using signs and pavement arrows. Usually: right lane for a right turn or straight, left lane for a left turn, a U-turn, or straight. Never change lanes inside the circle, and don't drive next to large trucks.</p></div>
+   <div class="card"><h3>Speeds</h3><p>About 15–20 mph in the circle. Never stop inside the circle unless you must to avoid a crash. Emergency vehicle coming? Exit the circle first, then pull over.</p></div>
   </div>
   <div class="grid2">
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>Watch the front wheels of cars in the circle, not their signals. Wheels tell you where they're really going.</li><li>If you miss your exit, go around again. It's always allowed.</li><li>Big trucks may use both lanes in a two-lane roundabout. Don't drive beside them.</li></ul></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>Watch the front wheels of cars in the circle, not their signals. Wheels tell you where they're really going.</li><li>If you miss your exit, go around again. It's always allowed.</li><li>Big trucks may use both lanes in a two-lane roundabout. Don't drive beside them.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="round">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -625,25 +630,25 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">Idaho interstates allow 75 mph (80 where posted). The key skill is matching the speed of traffic on the ramp so you can slide into a gap.</p>
   <div class="player" data-s="merge,exit,hazbrake,truck"></div>
   <div class="card"><h3>Hazard lights: when to use them</h3><ul>
-   <li><b>Stopped on the shoulder</b> or broken down: always. <span class="tag twt">Widely taught</span></li>
-   <li><b>Sudden slowdown or stopped traffic ahead on a highway:</b> tap your brakes and flash your hazards briefly to warn the car behind, then turn them off once you're moving with traffic. Idaho law allows hazard lights to warn other drivers of a traffic hazard. <span class="tag tid">Idaho Code 49-920</span></li>
-   <li>Don't drive along normally with hazards on, for example in rain: drivers can't see your turn signals. <span class="tag twt">Widely taught</span></li>
+   <li><b>Stopped on the shoulder</b> or broken down: always.</li>
+   <li><b>Sudden slowdown or stopped traffic ahead on a highway:</b> tap your brakes and flash your hazards briefly to warn the car behind, then turn them off once you're moving with traffic. Idaho law allows hazard lights to warn other drivers of a traffic hazard.</li>
+   <li>Don't drive along normally with hazards on, for example in rain: drivers can't see your turn signals.</li>
   </ul></div>
-  <h3>Work zones <span class="tag tid">Idaho manual</span></h3>
+  <h3>Work zones</h3>
   <p class="lead" style="font-size:15px">Orange signs, cones, drums, barricades and flashing arrow boards mark work zones. Slow down, be ready to stop, and stay in your lane as it shifts. <b>Cones, signs, flaggers and temporary signals override the painted lines</b>, even a double yellow.</p>
   <div class="player" data-s="workcones,work,workpilot,worksig"></div>
   <div class="grid2">
-   <div class="card"><h3>Flagger paddles <span class="tag twt">Widely taught</span></h3><ul><li><b>STOP:</b> stop before the flagger and stay stopped until the paddle turns.</li><li><b>SLOW:</b> go ahead, slowly and carefully, watching for workers.</li><li>Ignoring a flagger can count as disobeying safety personnel, a critical error on the Idaho test. <span class="tag tid">ITD</span></li><li><b>Pilot car</b> ("FOLLOW ME"): wait for it, follow it through and never pass it.</li></ul></div>
-   <div class="card"><h3>Rules in a work zone</h3><ul><li>Obey the work-zone speed limit. Fines are higher where signs say so. <span class="tag tid">Idaho manual</span></li><li>Merge when signs tell you, and don't race to the front. <span class="tag twt">Widely taught</span></li><li>Don't change lanes or pass inside the zone, and leave extra room ahead. <span class="tag twt">Widely taught</span></li><li>The 15 mph passing allowance doesn't apply in work zones. <span class="tag tid">Idaho manual</span></li><li>Phone down: workers may be a few feet from your car. <span class="tag twt">Widely taught</span></li></ul></div>
+   <div class="card"><h3>Flagger paddles</h3><ul><li><b>STOP:</b> stop before the flagger and stay stopped until the paddle turns.</li><li><b>SLOW:</b> go ahead, slowly and carefully, watching for workers.</li><li>Ignoring a flagger can count as disobeying safety personnel, a critical error on the Idaho test.</li><li><b>Pilot car</b> ("FOLLOW ME"): wait for it, follow it through and never pass it.</li></ul></div>
+   <div class="card"><h3>Rules in a work zone</h3><ul><li>Obey the work-zone speed limit. Fines are higher where signs say so.</li><li>Merge when signs tell you, and don't race to the front.</li><li>Don't change lanes or pass inside the zone, and leave extra room ahead.</li><li>The 15 mph passing allowance doesn't apply in work zones.</li><li>Phone down: workers may be a few feet from your car.</li></ul></div>
   </div>
   <div class="grid2">
-   <div class="card"><h3>On the freeway <span class="tag tid">Idaho manual</span></h3><ul><li>Drive in the far right or center lane most of the time. Use the left lane to pass.</li><li>Keep at least a 3-second gap.</li><li>Missed your exit? Go on to the next one. Backing up is never allowed on a freeway, including the shoulder.</li></ul></div>
-   <div class="card"><h3>Signals <span class="tag tid">Idaho manual</span></h3><p>Signal at least 5 seconds before changing lanes or exiting on a freeway or highway. In town, signal at least 100 ft before a turn.</p></div>
-   <div class="card"><h3>Headlights <span class="tag tid">Idaho manual</span></h3><p>On from sunset to sunrise and whenever it's hard to see. Dim your high beams 500 ft before meeting a car and 200 ft before catching up to one.</p></div>
+   <div class="card"><h3>On the freeway</h3><ul><li>Drive in the far right or center lane most of the time. Use the left lane to pass.</li><li>Keep at least a 3-second gap.</li><li>Missed your exit? Go on to the next one. Backing up is never allowed on a freeway, including the shoulder.</li></ul></div>
+   <div class="card"><h3>Signals</h3><p>Signal at least 5 seconds before changing lanes or exiting on a freeway or highway. In town, signal at least 100 ft before a turn.</p></div>
+   <div class="card"><h3>Headlights</h3><p>On from sunset to sunrise and whenever it's hard to see. Dim your high beams 500 ft before meeting a car and 200 ft before catching up to one.</p></div>
   </div>
   <div class="grid2">
-   <div class="card"><h3>Unusual interchanges <span class="tag tid">Idaho manual</span></h3><ul><li><b>Single-point interchange:</b> one big signal in the middle. Stop exactly at the stop lines so you're not out in the intersection.</li><li><b>Diverging diamond:</b> traffic briefly crosses to the left side of the road. Follow the signs, signals, islands and pavement markings.</li><li><b>Thru-turn:</b> no direct left turn. Go straight through, then make a U-turn at the next signal.</li></ul></div>
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>Before a long drive, check tire pressure and fuel. Most freeway breakdowns are tires or running out of gas.</li><li>Look several cars ahead, not just at the car in front, so you see brake lights early.</li><li>On the ramp, match your speed first, then look for a gap. Slowing on the ramp makes merging much harder.</li></ul></div>
+   <div class="card"><h3>Unusual interchanges</h3><ul><li><b>Single-point interchange:</b> one big signal in the middle. Stop exactly at the stop lines so you're not out in the intersection.</li><li><b>Diverging diamond:</b> traffic briefly crosses to the left side of the road. Follow the signs, signals, islands and pavement markings.</li><li><b>Thru-turn:</b> no direct left turn. Go straight through, then make a U-turn at the next signal.</li></ul></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>Before a long drive, check tire pressure and fuel. Most freeway breakdowns are tires or running out of gas.</li><li>Look several cars ahead, not just at the car in front, so you see brake lights early.</li><li>On the ramp, match your speed first, then look for a gap. Slowing on the ramp makes merging much harder.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="freeway">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -657,7 +662,7 @@ input[type=range]{accent-color:var(--you)}
   <div class="body">
   <p class="lead">The Idaho manual lists stall parking and curb parking as test items. Parallel parking isn't named in the test list, but practise it anyway: there are five ways to choose from below. Curb parking more than 18 inches from the curb is a critical error.</p>
   <div class="player" data-s="stall,backout,angle,curb,leave,parachk,para,para2,para3,para4,paraout"></div>
-  <h3>Parking on a hill <span class="tag tid">Idaho manual</span></h3>
+  <h3>Parking on a hill</h3>
   <p>Choose the slope and whether there's a curb. The tires point so that if the brakes fail, the car rolls into the curb or off the road, not into traffic.</p>
   <div class="card">
    <div class="tabs" id="hillDir" role="tablist" aria-label="Slope"></div>
@@ -669,12 +674,12 @@ input[type=range]{accent-color:var(--you)}
    </div>
   </div>
   <div class="grid2">
-   <div class="card"><h3>No parking within… <span class="tag tid">Idaho manual</span></h3><div class="bars" id="noPark"></div><p style="font-size:14px;color:var(--mut)">Also never in front of a driveway.</p></div>
-   <div class="card"><h3>After you park <span class="tag tid">Idaho manual</span></h3><ul><li>Within 18 inches of the curb, parallel to it.</li><li>Set the parking brake.</li><li>Leaving: signal, look over your shoulder, and pull out only when clear.</li></ul></div>
+   <div class="card"><h3>No parking within…</h3><div class="bars" id="noPark"></div><p style="font-size:14px;color:var(--mut)">Also never in front of a driveway.</p></div>
+   <div class="card"><h3>After you park</h3><ul><li>Within 18 inches of the curb, parallel to it.</li><li>Set the parking brake.</li><li>Leaving: signal, look over your shoulder, and pull out only when clear.</li></ul></div>
   </div>
   <div class="grid2">
-   <div class="card"><h3>Parking lot rules <span class="tag tid">Idaho manual</span></h3><ul><li>Only park in a disabled space with a valid placard or plate. Others can be fined.</li><li>No parking in bike lanes, on bridges or overpasses, or in front of a driveway.</li><li>Parking lots are part of the test. Drive slowly and watch for people walking between cars.</li></ul></div>
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>Pull through to a space facing out when you can. Driving out forward is safer than backing out.</li><li>Park farther away from busy entrances at first. Empty rows are easier and you'll get more practice.</li><li>Turn your wheels toward the curb when parked on any slope, even a small one, unless facing uphill with a curb.</li><li>Use your side mirrors tilted down a little when parallel parking to see the curb. Many cars do this automatically in reverse.</li></ul></div>
+   <div class="card"><h3>Parking lot rules</h3><ul><li>Only park in a disabled space with a valid placard or plate. Others can be fined.</li><li>No parking in bike lanes, on bridges or overpasses, or in front of a driveway.</li><li>Parking lots are part of the test. Drive slowly and watch for people walking between cars.</li></ul></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>Pull through to a space facing out when you can. Driving out forward is safer than backing out.</li><li>Park farther away from busy entrances at first. Empty rows are easier and you'll get more practice.</li><li>Turn your wheels toward the curb when parked on any slope, even a small one, unless facing uphill with a curb.</li><li>Use your side mirrors tilted down a little when parallel parking to see the curb. Many cars do this automatically in reverse.</li></ul></div>
   </div>
   <div class="donebar"><button class="b pri dn" type="button" data-id="parking">Mark done, open next step</button><span class="dnote"></span></div>
   </div>
@@ -690,73 +695,73 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">Most of this isn't scored on the test, but it's what keeps you safe for years after it: staying sober, awake and off your phone, buckling everyone in, sharing the road, and handling bad weather and bad roads.</p>
   <h3>You, the driver</h3>
   <div class="grid2">
-   <div class="card"><h3>Alcohol and drugs <span class="tag tid">Idaho Code</span></h3><ul>
+   <div class="card"><h3>Alcohol and drugs</h3><ul>
     <li><b>Legal limits:</b> 0.08 blood alcohol at 21 and older, 0.02 under 21, and 0.04 when driving a commercial vehicle.</li>
     <li><b>Drugs count too:</b> driving impaired by any drug is illegal, and having a prescription for it is not a defense.</li>
     <li><b>Implied consent:</b> by driving in Idaho you agree to a breath, blood or urine test if an officer has reason to suspect impaired driving. Refusing brings a $250 civil penalty and a 1-year license suspension for a first refusal.</li>
-    <li>Only time sobers you up, not coffee or a shower. Plan a sober ride before you go out. <span class="tag twt">Widely taught</span></li></ul></div>
-   <div class="card"><h3>Tired driving <span class="tag twt">Widely taught</span></h3><ul>
+    <li>Only time sobers you up, not coffee or a shower. Plan a sober ride before you go out.</li></ul></div>
+   <div class="card"><h3>Tired driving</h3><ul>
     <li><b>Warning signs:</b> yawning, heavy eyelids, drifting out of your lane, missing a turn or not remembering the last few miles.</li>
     <li><b>What works:</b> pull off somewhere safe and nap for about 20 minutes, or swap drivers. Opening the window or turning up the music doesn't fix it.</li>
-    <li>The Idaho manual warns that long, straight freeway drives encourage boredom and fatigue. <span class="tag tid">Idaho manual</span></li></ul></div>
-   <div class="card"><h3>Phones and distractions <span class="tag tid">Idaho Code</span></h3><ul>
+    <li>The Idaho manual warns that long, straight freeway drives encourage boredom and fatigue.</li></ul></div>
+   <div class="card"><h3>Phones and distractions</h3><ul>
     <li><b>Hands-free law:</b> you can't use a phone in your hand while driving, including while stopped at a light or in traffic.</li>
     <li><b>Allowed:</b> voice commands, one touch to start or end a call, hands-free navigation you set before driving, and emergency calls.</li>
     <li><b>Fines:</b> $75 the first time, $150 the second and $300 the third within three years.</li>
-    <li>Set the map and music before you move. Pull over and park to text. <span class="tag twt">Widely taught</span></li></ul></div>
-   <div class="card"><h3>Seat belts and child seats <span class="tag tid">Idaho manual</span></h3><ul>
+    <li>Set the map and music before you move. Pull over and park to text.</li></ul></div>
+   <div class="card"><h3>Seat belts and child seats</h3><ul>
     <li>Idaho law requires everyone in the car to wear a seat belt.</li>
     <li>Children 6 and younger must ride in a child safety seat that fits their size.</li>
     <li>Children under 13 should ride in the back seat.</li>
-    <li>Never put a rear-facing child seat in front of an airbag. <span class="tag twt">Widely taught</span></li></ul></div>
+    <li>Never put a rear-facing child seat in front of an airbag.</li></ul></div>
   </div>
   <h3>Sharing the road</h3>
   <div class="player" data-s="moto"></div>
   <div class="grid2">
-   <div class="card"><h3>Motorcycles <span class="tag twt">Widely taught</span></h3><ul>
+   <div class="card"><h3>Motorcycles</h3><ul>
     <li><b>Look twice</b> before turning or pulling out: motorcycles look farther away and slower than they are.</li>
     <li><b>Give them a whole lane.</b> Never share a lane with a motorcycle.</li>
     <li><b>Keep at least 4 seconds</b> behind one. Riders often slow down without brake lights by rolling off the throttle.</li>
     <li>Check your blind spot carefully: a motorcycle fits easily inside it.</li></ul></div>
    <div class="card"><h3>Farm equipment, horses and slow vehicles</h3><ul>
-    <li><b>Orange triangle sign</b> on the back: a slow-moving vehicle such as farm or construction equipment. Slow down early. <span class="tag tid">Idaho manual</span></li>
-    <li>Pass farm equipment only where passing is legal and you can see far ahead. Wide equipment may swing out or turn left into a field. <span class="tag twt">Widely taught</span></li>
-    <li><b>Horses and riders:</b> slow down, pass wide and quietly, and never honk or rev near them. <span class="tag twt">Widely taught</span></li>
-    <li><b>If you're the slow one:</b> pull off where it's safe to let the line behind you pass. Driving so slowly that you block traffic is illegal. <span class="tag tid">Idaho manual</span></li>
+    <li><b>Orange triangle sign</b> on the back: a slow-moving vehicle such as farm or construction equipment. Slow down early.</li>
+    <li>Pass farm equipment only where passing is legal and you can see far ahead. Wide equipment may swing out or turn left into a field.</li>
+    <li><b>Horses and riders:</b> slow down, pass wide and quietly, and never honk or rev near them.</li>
+    <li><b>If you're the slow one:</b> pull off where it's safe to let the line behind you pass. Driving so slowly that you block traffic is illegal.</li>
     <li>Cattle and horses on open range: see the animal emergency in Step 13.</li></ul></div>
   </div>
   <h3>Weather and road surfaces</h3>
   <div class="grid2">
-   <div class="card"><h3>Winter <span class="tag twt">Widely taught</span></h3><ul>
+   <div class="card"><h3>Winter</h3><ul>
     <li><b>Clear all the snow and ice</b> off every window, mirror, light and the roof before you go.</li>
-    <li><b>Leave a much bigger gap:</b> the Idaho manual says to increase the 3-second gap several times in bad weather. <span class="tag tid">Idaho manual</span></li>
+    <li><b>Leave a much bigger gap:</b> the Idaho manual says to increase the 3-second gap several times in bad weather.</li>
     <li><b>Bridges and overpasses freeze first,</b> and shady spots stay icy longer.</li>
     <li><b>Everything gentle:</b> slow starts, early braking, smooth steering.</li>
     <li><b>Chains:</b> carry them on mountain passes and put them on where signs require. Practise fitting them at home first.</li>
-    <li>Studded snow tires are allowed only from October 1 to April 30. <span class="tag tid">Idaho manual</span></li>
+    <li>Studded snow tires are allowed only from October 1 to April 30.</li>
     <li>Keep the tank at least half full, and carry a blanket, water, a scraper and a phone charger.</li></ul></div>
-   <div class="card"><h3>Gravel and mountain roads <span class="tag twt">Widely taught</span></h3><ul>
+   <div class="card"><h3>Gravel and mountain roads</h3><ul>
     <li>Gravel needs a lower speed and much more room to stop. Steer and brake gently.</li>
     <li>Keep away from soft edges. If your wheels drop off the edge, follow the off-road recovery in Step 13.</li>
     <li>Going down a long, steep hill, shift to a lower gear (L, 2 or the paddle shifters) so the engine helps slow the car and your brakes don't overheat.</li>
     <li>Dust from an oncoming car can hide the road: slow down until it clears.</li></ul></div>
-   <div class="card"><h3>Flooded roads <span class="tag twt">National Weather Service</span></h3><ul>
+   <div class="card"><h3>Flooded roads</h3><ul>
     <li><b>Turn around, don't drown.</b> Never drive into water across the road or around a barricade.</li>
     <li>About 6 inches of water reaches the bottom of most cars and can cause loss of control or a stall. About a foot of moving water can float many cars.</li>
     <li>You can't tell how deep the water is or whether the road under it has washed away.</li></ul></div>
-   <div class="card"><h3>Carbon monoxide and idling <span class="tag twt">Widely taught</span></h3><ul>
+   <div class="card"><h3>Carbon monoxide and idling</h3><ul>
     <li>Stuck in snow with the engine running for heat? Clear snow away from the tailpipe first, and open a window slightly.</li>
     <li>Run the engine for short periods, about 10 minutes an hour, to save fuel and limit exhaust.</li>
     <li>Never run the engine in a closed garage, even with the door partly open.</li></ul></div>
-   <div class="card"><h3>Cruise control <span class="tag twt">Widely taught</span></h3><ul>
+   <div class="card"><h3>Cruise control</h3><ul>
     <li>Great on dry, open highways to keep a steady speed.</li>
     <li><b>Don't use it</b> on wet, snowy or icy roads, on winding roads or in heavy traffic. If the car hydroplanes, cruise control can keep the wheels pushing.</li>
     <li>Tapping the brake turns it off.</li></ul></div>
    <div class="card"><h3>Aggressive drivers</h3><ul>
-    <li>Reckless driving, with willful disregard for the safety of people or property, is illegal. <span class="tag tid">Idaho manual</span></li>
-    <li>If someone tailgates, speeds or weaves, let them pass. Don't speed up, brake-check, make eye contact or gesture. <span class="tag twt">Widely taught</span></li>
-    <li>If someone follows you, don't drive home. Go to a police station or a busy, lit place and call 911. <span class="tag twt">Widely taught</span></li></ul></div>
-   <div class="card"><h3>Jump-starting a dead battery <span class="tag twt">Widely taught</span></h3><ol>
+    <li>Reckless driving, with willful disregard for the safety of people or property, is illegal.</li>
+    <li>If someone tailgates, speeds or weaves, let them pass. Don't speed up, brake-check, make eye contact or gesture.</li>
+    <li>If someone follows you, don't drive home. Go to a police station or a busy, lit place and call 911.</li></ul></div>
+   <div class="card"><h3>Jump-starting a dead battery</h3><ol>
     <li>Check both owners' manuals first: some cars, especially hybrids and EVs, have special jump points.</li>
     <li>Both cars off. Red clamp to the dead battery's + terminal, then the other red clamp to the good battery's +.</li>
     <li>Black clamp to the good battery's −, then the last black clamp to bare metal on the dead car, away from the battery.</li>
@@ -775,14 +780,14 @@ input[type=range]{accent-color:var(--you)}
   <p class="lead">Things you hope never happen, and what to do in the first few seconds. Most of this isn't on the test, but it's what keeps you safe. Practise the calm habits: space around your car, eyes far ahead, and smooth hands and feet.</p>
   <div class="player" data-s="hit,skid,rearend,offroad,blowout,headon,deer,breakdown"></div>
   <div class="grid2">
-   <div class="card"><h3>Brakes stop working <span class="tag twt">Widely taught</span></h3><ul><li>Pump the brake pedal hard and fast (in older cars without ABS this can build pressure).</li><li>Pull the parking brake on slowly and steadily, not all at once.</li><li>Shift to a lower gear to slow down, hazards on, and steer somewhere safe.</li></ul></div>
-   <div class="card"><h3>Gas pedal stuck <span class="tag twt">Widely taught</span></h3><ul><li>Shift to N (neutral). The engine will roar, but the car will slow.</li><li>Brake firmly and steer to a safe stop off the road.</li><li>Turn the engine off only once you've stopped. Turning the key all the way while moving can lock the steering.</li></ul></div>
-   <div class="card"><h3>Battery or alternator dying <span class="tag twt">Widely taught</span></h3><ul><li>Signs: a red battery light, dimming headlights or dash, flickering screens, power windows going slow.</li><li>Turn off everything you don't need: radio, heated seats, fan. Keep headlights on at night.</li><li>Get off the road to a safe place as soon as you can and don't turn the engine off in traffic: it may not restart.</li><li>If the dash goes fully dark, power steering and brakes can get heavy. Steer and brake firmly and pull over.</li></ul></div>
-   <div class="card"><h3>Stop-now warning lights <span class="tag twt">Widely taught</span></h3><ul><li><b>Oil pressure</b> (oil can) or <b>engine temperature</b> (thermometer): pull over and turn the engine off.</li><li><b>Brake system</b> light that stays on with the parking brake off.</li><li><b>Check engine flashing:</b> slow down and get it checked right away.</li><li>Smoke or burning smell, or fire: pull over, engine off, everyone out and well away. Call 911. Don't open the hood.</li></ul></div>
-   <div class="card"><h3>Bad visibility <span class="tag twt">Widely taught</span></h3><ul><li><b>Sun glare:</b> visor down, sunglasses, slow down and increase your gap. Keep your windshield clean inside and out.</li><li><b>Whiteout or thick fog:</b> slow down, low beams (high beams make it worse), follow the right edge line. If you can't see, pull well off the road and put hazards on.</li><li><b>Black ice:</b> shiny dark patches, often on bridges and in shade. Don't brake or steer suddenly on it.</li><li><b>Headlights fail at night:</b> try the high beams and switch, then hazards on and pull off the road.</li></ul></div>
-   <div class="card"><h3>Wrong-way driver <span class="tag twt">Widely taught</span></h3><p>Headlights coming at you in your lane on a freeway or divided road: slow down, move right, and use your horn and lights. Once safe, call 911 with the location.</p></div>
-   <div class="card"><h3>After a crash</h3><ul><li>Stop. Check for injuries and call 911 if anyone is hurt. <span class="tag twt">Widely taught</span></li><li>If no one is hurt and the cars can move, move them out of traffic and put hazards on. <span class="tag twt">Widely taught</span></li><li>Idaho law: report a crash right away to police if anyone is hurt or killed, or property damage to one person is over $1,500. In a city call the police department; elsewhere the sheriff or state police. <span class="tag tid">Idaho Code 49-1305</span></li><li>Swap names, phone, insurance and license plate numbers, and take photos. <span class="tag twt">Widely taught</span></li></ul></div>
-  <div class="card tip"><h3>Did you know? <span class="tag twt">Widely taught</span></h3><ul><li>Look where you want to go, not at what you're afraid of hitting. Your hands follow your eyes.</li><li>Always leave yourself an escape route: space ahead, and a lane or shoulder beside you when you can.</li><li>Keep about half a tank in winter, plus a blanket, water, phone charger and scraper in the car.</li><li>Know your car's emergency flashers button by feel, so you can find it without looking.</li></ul></div>
+   <div class="card"><h3>Brakes stop working</h3><ul><li>Pump the brake pedal hard and fast (in older cars without ABS this can build pressure).</li><li>Pull the parking brake on slowly and steadily, not all at once.</li><li>Shift to a lower gear to slow down, hazards on, and steer somewhere safe.</li></ul></div>
+   <div class="card"><h3>Gas pedal stuck</h3><ul><li>Shift to N (neutral). The engine will roar, but the car will slow.</li><li>Brake firmly and steer to a safe stop off the road.</li><li>Turn the engine off only once you've stopped. Turning the key all the way while moving can lock the steering.</li></ul></div>
+   <div class="card"><h3>Battery or alternator dying</h3><ul><li>Signs: a red battery light, dimming headlights or dash, flickering screens, power windows going slow.</li><li>Turn off everything you don't need: radio, heated seats, fan. Keep headlights on at night.</li><li>Get off the road to a safe place as soon as you can and don't turn the engine off in traffic: it may not restart.</li><li>If the dash goes fully dark, power steering and brakes can get heavy. Steer and brake firmly and pull over.</li></ul></div>
+   <div class="card"><h3>Stop-now warning lights</h3><ul><li><b>Oil pressure</b> (oil can) or <b>engine temperature</b> (thermometer): pull over and turn the engine off.</li><li><b>Brake system</b> light that stays on with the parking brake off.</li><li><b>Check engine flashing:</b> slow down and get it checked right away.</li><li>Smoke or burning smell, or fire: pull over, engine off, everyone out and well away. Call 911. Don't open the hood.</li></ul></div>
+   <div class="card"><h3>Bad visibility</h3><ul><li><b>Sun glare:</b> visor down, sunglasses, slow down and increase your gap. Keep your windshield clean inside and out.</li><li><b>Whiteout or thick fog:</b> slow down, low beams (high beams make it worse), follow the right edge line. If you can't see, pull well off the road and put hazards on.</li><li><b>Black ice:</b> shiny dark patches, often on bridges and in shade. Don't brake or steer suddenly on it.</li><li><b>Headlights fail at night:</b> try the high beams and switch, then hazards on and pull off the road.</li></ul></div>
+   <div class="card"><h3>Wrong-way driver</h3><p>Headlights coming at you in your lane on a freeway or divided road: slow down, move right, and use your horn and lights. Once safe, call 911 with the location.</p></div>
+   <div class="card"><h3>After a crash</h3><ul><li>Stop. Check for injuries and call 911 if anyone is hurt.</li><li>If no one is hurt and the cars can move, move them out of traffic and put hazards on.</li><li>Idaho law: report a crash right away to police if anyone is hurt or killed, or property damage to one person is over $1,500. In a city call the police department; elsewhere the sheriff or state police.</li><li>Swap names, phone, insurance and license plate numbers, and take photos.</li></ul></div>
+  <div class="card tip"><h3>Did you know?</h3><ul><li>Look where you want to go, not at what you're afraid of hitting. Your hands follow your eyes.</li><li>Always leave yourself an escape route: space ahead, and a lane or shoulder beside you when you can.</li><li>Keep about half a tank in winter, plus a blanket, water, phone charger and scraper in the car.</li><li>Know your car's emergency flashers button by feel, so you can find it without looking.</li></ul></div>
   </div>
 
   <div class="donebar"><button class="b pri dn" type="button" data-id="emerg">Mark done, open next step</button><span class="dnote"></span></div>
@@ -796,8 +801,8 @@ input[type=range]{accent-color:var(--you)}
    <div>
   <p class="lead">Any one of these critical driving errors is an automatic fail and the test ends right away.</p>
   <div class="grid2">
-   <div class="card"><h3 class="crit">Critical errors <span class="tag tid">ITD</span></h3><ul id="crits"></ul></div>
-   <div class="card"><h3>Small errors that add up <span class="tag twt">Widely taught</span></h3><ul><li>Rolling stops, or stopping past the line</li><li>Signalling late, or forgetting to cancel</li><li>Swinging wide on right turns, cutting left turns</li><li>Skipping the blind-spot check</li><li>Drifting in the lane, riding the line</li><li>Creeping over the speed limit, or driving too slowly</li><li>Jerky gas or brake</li><li>Hitting or touching the curb when parking</li><li>Stopping when you had the right-of-way</li></ul></div>
+   <div class="card"><h3 class="crit">Critical errors</h3><ul id="crits"></ul></div>
+   <div class="card"><h3>Small errors that add up</h3><ul><li>Rolling stops, or stopping past the line</li><li>Signalling late, or forgetting to cancel</li><li>Swinging wide on right turns, cutting left turns</li><li>Skipping the blind-spot check</li><li>Drifting in the lane, riding the line</li><li>Creeping over the speed limit, or driving too slowly</li><li>Jerky gas or brake</li><li>Hitting or touching the curb when parking</li><li>Stopping when you had the right-of-way</li></ul></div>
    <div class="card"><h3>On the day</h3><ul><li>Bring a car that passes the check in Step 2.</li><li>Phone off. Only allowed passengers.</li><li>Listen to each instruction. If you're unsure, ask the examiner to repeat it.</li><li>Pass? Take the sealed envelope, unopened, to the county DMV, pay, and get your license.</li></ul></div>
   </div>
    </div>
@@ -807,7 +812,7 @@ input[type=range]{accent-color:var(--you)}
 <section class="band" id="sources">
  <div class="wrap">
   <h2>Sources</h2>
-  <p>Rules marked <span class="tag tid">Idaho manual</span> or <span class="tag tid">ITD</span> come from the Idaho Transportation Department. Tips marked <span class="tag twt">Widely taught</span> are common driver-training advice that the Idaho manual doesn't spell out, such as exact wheel angles, hand positions and parallel parking steps.</p>
+  <p>Idaho rules, limits and test details come from the Idaho Transportation Department (the skills test page and the Idaho Driver's Manual) and Idaho Code, listed below. The rest, such as exact wheel angles, hand positions, parallel parking steps and most emergency advice, is common driver-training practice that the manual doesn't spell out.</p>
   <ul class="src">
    <li><a href="https://itd.idaho.gov/guide/taking-the-drivers-test/">ITD: Taking the driver's test (skills test, scoring, critical errors, vehicle check)</a></li>
    <li><a href="https://itd.idaho.gov/wp-content/uploads/2026/04/driver_manual.pdf">Idaho Driver's Manual (ITD PDF)</a></li>
@@ -1164,7 +1169,7 @@ SC.k3={tab:'Three-point turn',title:'Three-point turn on a narrow street',dur:9.
  steps:[[0,'Not one of Idaho\'s listed test items, but useful. Pull to the right curb, stop, and signal left.','0 mph','Straight','wt'],
   [0.8,'Check both ways and over your left shoulder. Turn the wheel all the way left and creep forward.','3–5 mph','Full left','wt'],
   [2.6,'Near the far curb, turn the wheel right while still rolling slowly, then stop before the curb.','Stop','Start turning right','wt'],
-  [3.8,'Reverse: look back over your right shoulder, wheel all the way right, back up slowly.','About 3 mph','Full right','wt'],
+  [3.8,'Shift to R. Look back over your right shoulder, wheel all the way right, back up slowly.','About 3 mph','Full right','wt'],
   [6,'Stop before the curb. Shift to drive.','0 mph','—','wt'],
   [6.8,'Turn the wheel left, check traffic, and pull forward into your lane.','Speed up gently','Left, then straighten','wt']]};
 
@@ -1254,7 +1259,7 @@ SC.stall={tab:'Stall',title:'Stall parking (pulling in forward)',dur:3.8,bg:LOT(
   [0.3,'Signal toward the space you want.','About 5 mph','Straight','wt'],
   [1.6,'When your front bumper reaches the first line of the space, turn the wheel sharply.','3–5 mph','Full left','wt'],
   [2.6,'As the car lines up with the space, straighten the wheel.','About 3 mph','Straighten','wt'],
-  [3.4,'Creep in and stop just short of the end line, centered between the lines.','0 mph','Straight','wt']]};
+  [3.4,'Creep in and stop just short of the end line, centered between the lines. Shift to P (park).','0 mph','Straight','wt']]};
 SC.backout={tab:'Backing out',title:'Backing out of a stall',dur:6.6,bg:LOT(0),
  actors:[...parkedTop([1,3,4,5,7,8,10,12]),...parkedBot([0,2,5,6,9,11,13]),
   {you:1,c:YOU,g:1,p:'M190,88 V120 Q190,148 222,148 L-20,148',k:[[0,0],[1,0],[2.6,40,'ir'],[3.6,76,'or'],[4.2,76],[5.2,110,'i'],[6.6,318]]}],
@@ -1269,7 +1274,7 @@ SC.angle={tab:'Angle',title:'Angle parking',dur:3.8,bg:LOT(1),
  steps:[[0,'Angled spaces are made for cars coming from one direction. Use them only if they lean toward you.','About 5 mph','Straight','wt'],
   [0.3,'Signal toward the space.','About 5 mph','Straight','wt'],
   [1.6,'When you can see down the middle of the space, turn the wheel about half to most of the way.','3–5 mph','Turn left (about half)','wt'],
-  [2.8,'Straighten as you line up, creep in, and stop before the end line.','0 mph','Straighten','wt']]};
+  [2.8,'Straighten as you line up, creep in, and stop before the end line. Shift to P.','0 mph','Straighten','wt']]};
 SC.curb={tab:'Curb',title:'Curb parking: within 18 inches',dur:4.8,
  bg:road(90,210)+R(0,210,400,40,'sw')+L(0,210,400,210,'ce')+dblH(130,0,400)+`<line x1="250" y1="208.5" x2="275" y2="232" stroke="#15181b" stroke-width=".8"/>`,
  actors:[{type:'car',c:G2,at:[60,202,0]},{type:'car',c:RED,at:[330,202,0]},
@@ -1278,7 +1283,7 @@ SC.curb={tab:'Curb',title:'Curb parking: within 18 inches',dur:4.8,
  steps:[[0,'Curb parking is on the Idaho test. Signal right and check your mirror and right blind spot.','Slow to about 10 mph','Straight','id'],
   [1.6,'Ease toward the curb at a slow, steady pace.','About 5 mph','Small turn right','wt'],
   [3.4,'Straighten so the car sits parallel to the curb.','About 3 mph','Small turn left, then straight','wt'],
-  [4.6,'Stop within 18 inches of the curb without touching it. More than 18 inches is a critical error on the test. Then shift to park and set the parking brake.','0 mph','Straight','id']]};
+  [4.6,'Stop within 18 inches of the curb without touching it. More than 18 inches is a critical error on the test. Then shift to P (park) and set the parking brake.','0 mph','Straight','id']]};
 SC.para={tab:'Parallel',title:'Parallel parking, step by step',dur:8.4,
  bg:road(90,210)+R(0,210,400,40,'sw')+L(0,210,400,210,'ce')+dblH(130,0,400),
  actors:[{type:'car',c:G2,at:[80,201.5,0]},{type:'car',c:RED,at:[170,201.5,0]},
@@ -1289,7 +1294,7 @@ SC.para={tab:'Parallel',title:'Parallel parking, step by step',dur:8.4,
   [4.4,'Once your back wheels pass its back bumper, turn the wheel all the way right.','2–3 mph','Full right','wt'],
   [5.5,'At about a 45° angle, straighten the wheel and keep backing.','2–3 mph','Straighten','wt'],
   [6.2,'When your front bumper clears the car in front, turn the wheel all the way left to swing in.','1–2 mph','Full left','wt'],
-  [7.6,'Stop before the car behind. Straighten and pull forward to center, within 18 inches of the curb.','Creep','Straighten','id']]};
+  [7.6,'Stop before the car behind. Shift to D, straighten and pull forward to center, within 18 inches of the curb. Then shift to P.','Creep','Straighten','id']]};
 
 /* roundabouts */
 const RC=[200,150];
@@ -1336,9 +1341,9 @@ SC.backout.actors[SC.backout.actors.length-1].s=[[0.2,3.6,'R']];
 SC.backout.notes=[[1,2.5,300,124,'Back straight out first'],[2.5,3.6,300,124,'Bumper clear: turn now'],[3.6,4.2,300,124,'Stop, shift to drive']];
 SC.backout.steps=[
  [0,'You want to leave to the left. Signal right first: the back of the car will swing right, into the aisle. Then look all around, put your right arm on the passenger seat and look back through the rear window. Don\'t rely on mirrors.','0 mph','Straight','id'],
- [1,'Back straight out, slowly. Keep the wheel straight until your front bumper is past the back bumpers of the cars beside you.','2–3 mph','Straight','wt'],
+ [1,'Foot on the brake, shift from P to R (reverse). Back straight out, slowly. Keep the wheel straight until your front bumper is past the back bumpers of the cars beside you.','2–3 mph','Straight','wt'],
  [2.5,'Now turn the wheel right. The back of the car swings right and the front points left, toward the way you want to go.','2–3 mph','Turn right (rear swings right)','wt'],
- [3.6,'Stop once the car lines up with the aisle. Signal off, shift to drive.','0 mph','Back to center','wt'],
+ [3.6,'Stop once the car lines up with the aisle. Signal off, shift to D (drive).','0 mph','Back to center','wt'],
  [4.2,'Wheel straight, check ahead, and drive off slowly.','About 5 mph','Straight','wt']];
 SC.stall.notes=[[1.6,2.6,300,124,'Bumper at the line: turn'],[2.6,3.6,300,124,'Lined up: straighten']];
 SC.angle.notes=[[1.6,2.8,300,124,'See down the middle: turn']];
@@ -1352,7 +1357,7 @@ SC.leave={tab:'Leaving the curb',title:'Pulling out from the curb',dur:6.6,
  notes:[[0.8,3.6,200,236,'Car coming: wait'],[3.8,5,200,236,'Clear: pull out']],
  steps:[[0,'Release the parking brake and signal left before you pull out.','0 mph','Straight','id'],
   [0.6,'Check your mirror, then look over your left shoulder. A car is coming, so wait.','0 mph','Straight','id'],
-  [3.8,'Clear. Turn the wheel left and ease out, speeding up smoothly.','Speed up gently','Turn left','wt'],
+  [3.8,'Clear. Shift from P to D, turn the wheel left and ease out, speeding up smoothly.','Speed up gently','Turn left','wt'],
   [5,'Straighten in the lane and make sure the signal is off.','Up to the limit','Straighten','wt']]};
 
 /* yield sign */
@@ -1836,7 +1841,7 @@ SC.para2={tab:'Parallel: mirror method',title:'Parallel parking: the two-move mi
   [2.4,'Stop when your side mirror lines up with its back bumper. Shift to reverse.','0 mph','Straight','wt'],
   [3.2,'Look back over your right shoulder, turn the wheel all the way right, and back slowly.','2–3 mph','Full right','wt'],
   [4.6,'When the headlights of the car behind appear in the middle of your left mirror, turn the wheel all the way left and keep backing.','1–2 mph','Full left','wt'],
-  [6.4,'Stop before the car behind, straighten the wheel, and pull forward to center, within 18 inches of the curb.','Creep','Straighten','id']]};
+  [6.4,'Stop before the car behind, shift to D, straighten the wheel, and pull forward to center, within 18 inches of the curb. Then shift to P.','Creep','Straighten','id']]};
 
 SC.para3={tab:'Parallel: forward in',title:'Driving forward into a long parallel space',dur:5,bg:STREET,
  actors:[{type:'car',c:G2,at:[60,201.5,0]},{type:'car',c:RED,at:[230,201.5,0]},
@@ -1845,7 +1850,7 @@ SC.para3={tab:'Parallel: forward in',title:'Driving forward into a long parallel
  steps:[[0,'A space that is at least about two car lengths long lets you drive in forward. Signal right.','Slow to 5 mph','Straight','wt'],
   [1.6,'Once your front bumper passes the front of the car behind the space, turn right to angle in.','3–5 mph','Turn right','wt'],
   [2.6,'As the front nears the curb, turn left to straighten so the back swings in.','3 mph','Turn left','wt'],
-  [3.4,'Straighten out parallel to the curb and stop with room in front and behind, within 18 inches of the curb.','0 mph','Straight','id']]};
+  [3.4,'Straighten out parallel to the curb and stop with room in front and behind, within 18 inches of the curb. Shift to P.','0 mph','Straight','id']]};
 
 SC.para4={tab:'Parallel: with a camera',title:'Parallel parking with a backup camera or sensors',dur:8.4,bg:STREET,
  actors:[...parked2(),{you:1,c:YOU,g:1,p:'M-20,183 H170 C148,183 142,201.5 118,201.5 L125,201.5',k:[[0,0],[2.6,190,'o'],[3.6,190],[7,246,'ior'],[7.6,246],[8.4,253,'io']],s:[[0.4,8.4,'R']]}],
@@ -1855,15 +1860,15 @@ SC.para4={tab:'Parallel: with a camera',title:'Parallel parking with a backup ca
   [3.6,'Look over your right shoulder first, then glance at the screen. The colored guide lines show where your car will go as you turn the wheel.','2–3 mph','Full right','wt'],
   [5.5,'Use the camera to check the gap to the car behind. Side mirrors tilted down show the curb.','2–3 mph','Straighten, then full left','wt'],
   [6.4,'Sensors beep faster as you get close. A solid tone means stop now.','Creep','Full left','wt'],
-  [7.6,'Pull forward to center. Practise both ways, with the camera and with mirrors and head checks only, in case the camera is dirty or not there.','Creep','Straighten','wt']]};
+  [7.6,'Shift to D and pull forward to center, then shift to P. Practise both ways, with the camera and with mirrors and head checks only, in case the camera is dirty or not there.','Creep','Straighten','wt']]};
 
 SC.paraout={tab:'Leaving a parallel spot',title:'Pulling out of a parallel space',dur:5.8,bg:STREET,
  actors:[...parked2(),{type:'car',c:G1,p:'M-40,183 H460',k:[[0.6,0],[2.6,500]]},
   {you:1,c:YOU,g:1,p:'M125,201.5 H113 C136,201.5 142,183 178,183 H440',k:[[0,0],[0.4,0],[1.4,12,'ior'],[2.8,12],[4.2,80,'io'],[5.8,300,'i']],s:[[1.6,4.6,'L']]}],
  notes:[[0.4,1.4,240,236,'Back up close to the car behind first'],[1.6,2.8,240,236,'Car coming: wait'],[2.8,4.2,240,236,'Full left, ease out']],
- steps:[[0,'Release the parking brake. Back up slowly until you\'re close to, but not touching, the car behind. That gives you room to get out.','Creep','Straight','wt'],
+ steps:[[0,'Release the parking brake and shift to R. Back up slowly until you\'re close to, but not touching, the car behind. That gives you room to get out.','Creep','Straight','wt'],
   [1.6,'Signal left. Check your mirror and look over your left shoulder. A car is coming, so wait.','0 mph','Straight','id'],
-  [2.8,'Clear. Turn the wheel left and creep forward. Watch that your front clears the car ahead.','3 mph','Full left','wt'],
+  [2.8,'Clear. Shift to D, turn the wheel left and creep forward. Watch that your front clears the car ahead.','3 mph','Full left','wt'],
   [4.2,'Straighten in the lane and speed up smoothly.','Speed up gently','Straighten','wt']]};
 
 /* ---------- more U-turn situations ---------- */
@@ -2104,32 +2109,45 @@ SC.hero={tab:'Preview',title:'A short drive: stop sign, right turn, lane change'
  notes:[[1.7,3.1,320,250,'Full stop, then look',true],[3.2,4.4,320,250,'Right turn, into the right lane'],[4.4,6.2,320,250,'Signal, shoulder check, move over']],
  steps:[[0,'Drive up to the stop sign.','Slowing','Straight','id'],[1.7,'Full stop at the line, then look both ways.','0 mph','Straight','id'],[3.1,'Right turn into the nearest lane.','10–15 mph','Turn right','id'],[4.4,'Signal, check, and change lanes.','Speed up','Small move left','id']]};
 /* ---------- driver's view add-on ---------- */
-['lc','lend','merge','exit','pass','truck','tl','fya','moto','hazbrake'].forEach(k=>{if(SC[k])SC[k].dv=1});
+['tl','fya','moto','pass'].forEach(k=>{if(SC[k])delete SC[k].dv});
+['lc','lend','merge','exit','truck','hazbrake'].forEach(k=>{if(SC[k])SC[k].dv=1});
+const DVR={lc:[[90,'s'],[130,'d'],[170,'d'],[210,'s']],lcr:[[90,'s'],[130,'d'],[170,'d'],[210,'s']],lend:[[110,'s'],[150,'d'],[190,'s']],
+ merge:[[62,'y'],[100,'d'],[140,'d'],[168,'s']],exit:[[62,'y'],[100,'d'],[140,'d'],[168,'s']],pass:[[110,'s'],[150,'yd'],[190,'s']],
+ truck:[[62,'y'],[100,'d'],[138,'s']],hazbrake:[[120,'s'],[165,'d'],[210,'s']],tl:[[110,'s'],[150,'y'],[190,'s']],fya:[[110,'s'],[150,'y'],[190,'s']],moto:[[110,'s'],[150,'y'],[190,'s']]};
+const Y0=o=>o.wy;
 function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
  const me=p.A.find(o=>o.a.you);if(!me||me.wx==null)return;
- const X=me.wx,Y=me.wy,A=me.wa,ca=Math.cos(A),sa=Math.sin(A),HY=92,F=300,H=6;
- const rel=o=>{const dx=o.wx-X,dy=o.wy-Y;return {f:dx*ca+dy*sa,l:-dx*sa+dy*ca,rh:Math.cos(o.wa-A)}};
+ const key=p.ids[p.cur||0],LN=DVR[key]||[[Y0(me)-60,'s'],[Y0(me)-20,'d'],[Y0(me)+20,'d'],[Y0(me)+60,'s']];
+ /* one fixed camera: looks straight down the road (+x), vanishing point fixed at (200,HY).
+    Every position comes from the same world coordinates the Top view uses. */
+ const HY=92,F=230,H=14,FMIN=48,FMAX=1400;
+ const lo0=Math.min(...LN.map(x=>x[0])),hi0=Math.max(...LN.map(x=>x[0]));
+ const X=me.wx,Y=Math.max(lo0+20,Math.min(hi0-20,me.wy));
+ const rel=o=>({f:o.wx-X,l:o.wy-Y,rh:Math.cos(o.wa)});
  const others=p.A.filter(o=>o!==me&&o.wx!=null&&!o.hid&&['car','truck','bike','bus','amb'].includes(o.a.type||'car')).map(o=>({o,...rel(o)}));
- const pr=(f,l)=>[200+l/f*F,HY+H/f*F];
+ const pr=(f,l)=>{f=Math.max(f,1);return [200+l/f*F,HY+H/f*F]};
  let h=`<defs><clipPath id="${p.id}rv"><rect x="150" y="6" width="100" height="34" rx="9"/></clipPath><clipPath id="${p.id}ml"><rect x="12" y="116" width="84" height="50" rx="12"/></clipPath><clipPath id="${p.id}mr"><rect x="304" y="116" width="84" height="50" rx="12"/></clipPath></defs>`;
  h+=`<rect width="400" height="${HY}" class="dvsky"/><rect y="${HY}" width="400" height="${220-HY}" class="gr"/>`;
- const e1=pr(16,-62),e2=pr(900,-62),e3=pr(900,62),e4=pr(16,62);
+ const Ls=LN.map(([y,t])=>[y-Y,t]),lo=Math.min(...Ls.map(x=>x[0])),hi=Math.max(...Ls.map(x=>x[0]));
+ const e1=pr(FMIN*0.6,lo),e2=pr(FMAX,lo),e3=pr(FMAX,hi),e4=pr(FMIN*0.6,hi);
  h+=`<polygon points="${e1} ${e2} ${e3} ${e4}" class="dvroad"/>`;
- for(const L of [-60,60]){const a=pr(16,L),b=pr(900,L);h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="dvedge"/>`}
- for(const L of [-20,20]){for(let f=16;f<900;f*=1.32){const a=pr(f,L),b=pr(f*1.14,L);h+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="dvdash"/>`}}
+ for(const [L,tp] of Ls){const yl=tp[0]==='y',cls=yl?'dvyel':'dvedge';
+  if(tp==='s'||tp==='y'){const a=pr(FMIN*0.6,L),b=pr(FMAX,L);h+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${cls}"/>`}
+  else{for(let k=Math.ceil((X+FMIN*0.6)/36);k*36-X<FMAX*0.5;k++){const f=k*36-X;const a=pr(f,L),b=pr(f+16,L);h+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${yl?'dvyel':'dvdash'}"/>`}}}
  const col=o=>o.a.type==='truck'?'#d9dde1':o.a.type==='bike'?'#2f8f4e':(o.a.c||'#8b9299');
  const carV=(x,y,w,o,front,brk,sl,sr)=>{const hh=w*(o.a.type==='truck'?1.05:.72),c=col(o);
   return `<g><rect x="${x-w/2}" y="${y-hh}" width="${w}" height="${hh}" rx="${w*.14}" style="fill:${c}" class="dvcar"/><rect x="${x-w*.36}" y="${y-hh*.92}" width="${w*.72}" height="${hh*.34}" rx="${w*.06}" fill="${front?'rgba(20,30,40,.55)':'rgba(20,30,40,.45)'}"/>`+
   `<rect x="${x-w*.44}" y="${y-hh*.45}" width="${w*.18}" height="${hh*.14}" rx="${w*.04}" fill="${front?'#fff6c8':(brk||sl?'#ff2a1a':'#a3241b')}"/><rect x="${x+w*.26}" y="${y-hh*.45}" width="${w*.18}" height="${hh*.14}" rx="${w*.04}" fill="${front?'#fff6c8':(brk||sr?'#ff2a1a':'#a3241b')}"/>`+
   (sl&&!front?`<circle cx="${x-w*.44}" cy="${y-hh*.38}" r="${w*.08}" fill="#ffb300"/>`:'')+(sr&&!front?`<circle cx="${x+w*.44}" cy="${y-hh*.38}" r="${w*.08}" fill="#ffb300"/>`:'')+`</g>`};
- others.filter(q=>q.f>16).sort((a,b)=>b.f-a.f).forEach(q=>{const [sx,sy]=pr(q.f,q.l);const w=(q.o.a.type==='truck'?18:q.o.a.type==='bike'?5:13)/q.f*F;if(sx<-60||sx>460)return;h+=carV(sx,sy,w,q.o,q.rh<0,q.o.wb,q.o.wsl,q.o.wsr)});
+ p._dvpos=[];
+ others.filter(q=>q.f>FMIN&&q.f<FMAX).sort((a,b)=>b.f-a.f).forEach(q=>{const [sx,sy]=pr(q.f,q.l);const w=(q.o.a.type==='truck'?24:q.o.a.type==='bike'?6:18)/q.f*F;p._dvpos.push({o:q.o,f:q.f,l:q.l,sx,sy,w});if(sx+w/2<-10||sx-w/2>410)return;h+=carV(sx,sy,w,q.o,q.rh<0,q.o.wb,q.o.wsl,q.o.wsr)});
  h+=`<path d="M0,220 L0,190 Q200,170 400,190 L400,220 Z" class="dvdash2"/><path d="M70,220 A62,40 0 0 1 194,220" fill="none" stroke="#3a3f45" stroke-width="9"/>`;
  // mirrors
  let bsL=false,bsR=false;
  const rvc=[],mlc=[],mrc=[];
  others.forEach(q=>{const back=-q.f;
-  if(q.l<-10&&q.l>-75&&q.f>-48&&q.f<10)bsL=bsL||!(back>0&&Math.atan2(-q.l,back)<0.42);
-  if(q.l>10&&q.l<75&&q.f>-48&&q.f<10)bsR=bsR||!(back>0&&Math.atan2(q.l,back)<0.42);
+  if(q.l<-10&&q.l>-75&&q.f>-48&&q.f<22)bsL=bsL||!(back>0&&Math.atan2(-q.l,back)<0.42);
+  if(q.l>10&&q.l<75&&q.f>-48&&q.f<22)bsR=bsR||!(back>0&&Math.atan2(q.l,back)<0.42);
   if(back>16){const an=q.l/back;if(Math.abs(an)<0.55){const w=13/back*95;rvc.push([back,`<g transform="translate(${200+an*110} 38)">${carV(0,0,w,q.o,true,false,false,false)}</g>`])}
    const aL=Math.atan2(-q.l,back);if(aL>0.04&&aL<0.42){const d=Math.hypot(back,q.l),w=13/d*150;mlc.push([d,`<g transform="translate(${92-(aL-0.04)/0.38*78} 160)">${carV(0,0,w,q.o,true,false,false,false)}</g>`])}
    const aR=Math.atan2(q.l,back);if(aR>0.04&&aR<0.42){const d=Math.hypot(back,q.l),w=13/d*150;mrc.push([d,`<g transform="translate(${308+(aR-0.04)/0.38*78} 160)">${carV(0,0,w,q.o,true,false,false,false)}</g>`])}}});
@@ -2149,8 +2167,8 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
   if(c==='mirR')h+=ring(297,109,98,64,17);
   if(c==='shL'||c==='shR'){const L=c==='shL',bs=L?bsL:bsR;h+=`<rect x="${L?0:300}" y="0" width="100" height="220" fill="${bs?'rgba(255,59,48,.22)':'rgba(47,211,107,.2)'}"/><path d="${L?'M190,150 Q120,150 60,110':'M210,150 Q280,150 340,110'}" fill="none" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><polygon points="${L?'52,104 70,104 60,122':'348,104 330,104 340,122'}" fill="#ffb300"/>`+
    `<g class="chip"><rect x="${L?6:306}" y="70" width="88" height="18" rx="9" class="${bs?'rbg':'nbg'}"/><text x="${L?50:350}" y="82.5" text-anchor="middle" class="${bs?'lblw':'lbl'}">${bs?'Car there: wait':'Clear'}</text></g>`}
-  if(c==='goL'||c==='goR'||c==='go'){const tl=c==='goL'?-40:c==='goR'?40:0;const pts=[];for(let f=18;f<=200;f*=1.25){const k=Math.min(1,(f-18)/120),L=tl*k*k*(3-2*k);pts.push(pr(f,L).map(v=>v.toFixed(1)).join(','))}h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#2fd36b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`}
-  if(c==='gap'){const a=pr(18,-60),b=pr(600,-60),c2=pr(600,-20),d=pr(18,-20);h+=`<polygon points="${a} ${b} ${c2} ${d}" fill="rgba(255,179,0,.25)"/>`}
+  if(c==='goL'||c==='goR'||c==='go'){const tl=c==='goL'?-40:c==='goR'?40:0;const pts=[];for(let f=FMIN;f<=320;f*=1.18){const k=Math.min(1,(f-FMIN)/200),L=tl*k*k*(3-2*k);pts.push(pr(f,L).map(v=>v.toFixed(1)).join(','))}h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#2fd36b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`}
+  if(c==='gap'){const a=pr(FMIN,-60),b=pr(900,-60),c2=pr(900,-20),d=pr(FMIN,-20);h+=`<polygon points="${a} ${b} ${c2} ${d}" fill="rgba(255,179,0,.25)"/>`}
   const w=Q[3].length*7.2+26;h+=`<g class="chip"><rect x="${200-w/2}" y="52" width="${w}" height="22" rx="11" fill="#1a73e8"/><text x="200" y="67" text-anchor="middle" class="lblw" style="font-size:12.5px">${Q[3]}</text></g>`}
  h+=`<g class="chip"><rect x="318" y="196" width="76" height="17" rx="8.5" class="nbg"/><text x="356" y="208" text-anchor="middle" class="lbl">Driver's view</text></g>`;
  svg.innerHTML=h}
@@ -2183,6 +2201,26 @@ const DVQ={lc:[[0.6,1.2,'sig','1. Signal left'],[1.2,2.1,'rv','2. Rear-view mirr
  fya:[[1.8,4,'gap','Yield: wait for a gap'],[4,5,'go','Clear: go']],
  moto:[[1.8,3,'gap','A car, and a motorcycle behind it'],[3,4.4,'gap','Look twice'],[4.4,5.4,'go','Clear: go']],
  hazbrake:[[1.6,3.4,'haz','Brake, hazards on'],[3.4,6.4,'rv','Watch the car behind']]};
+/* ---------- gear selector (P R N D) for scenes with a gear change ---------- */
+var GEAR={stall:{e:1},angle:{e:1},curb:{e:1},para:{e:1},para2:{e:1},para3:{e:1},para4:{e:1},parachk:{e:1},
+ backout:{s:1},paraout:{s:1},leave:{s:1},lot:{s:1,e:1},k3:{}};
+window.gearAt=gearAt;function gearAt(S,cfg,t){const y=S.actors.find(a=>a.you);if(!y||!y.k)return 'D';const K=y.k,mv=[];
+ for(let i=1;i<K.length;i++)if(K[i][1]!==K[i-1][1])mv.push([K[i-1][0],K[i][0],String(K[i][2]||'').includes('r')]);
+ if(!mv.length)return cfg.s||cfg.e?'P':'D';
+ const cur=mv.find(m=>t>=m[0]&&t<m[1]-(cfg.e&&m===mv[mv.length-1]?0.06:0));if(cur)return cur[2]?'R':'D';
+ const prev=[...mv].reverse().find(m=>m[1]<=t),next=mv.find(m=>m[0]>t);
+ if(!prev)return cfg.s&&t<next[0]-0.35?'P':(next[2]?'R':'D');
+ if(!next)return cfg.e&&t>=prev[1]-0.001?'P':(prev[2]?'R':'D');
+ return t<prev[1]+0.35?(prev[2]?'R':'D'):(next[2]?'R':'D')}
+function drawGear(p,t){if(!p.root||!p.S)return;const key=p.ids[p.cur||0],cfg=GEAR[key],svg=p.root.querySelector('.stage svg');if(!svg)return;
+ let g=svg.querySelector('g.gearbox');if(!cfg){if(g)g.remove();return}
+ if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','gearbox');g.setAttribute('aria-hidden','true')}
+ svg.appendChild(g);const cg=gearAt(p.S,cfg,t);if(g.dataset.g===cg)return;g.dataset.g=cg;
+ let h=`<rect x="362" y="8" width="32" height="124" rx="10" class="gbx"/><text x="378" y="22" text-anchor="middle" class="gtl">GEAR</text>`;
+ ['P','R','N','D'].forEach((L,i)=>{const y=40+i*25,on=L===cg;
+  h+=(on?`<circle cx="378" cy="${y}" r="10.5" style="fill:${L==='R'?'#e8513f':'var(--you)'}"/>`:'')+`<text x="378" y="${y+4.6}" text-anchor="middle" class="${on?'gon':'goff'}">${L}</text>`});
+ g.innerHTML=h}
+{const _r2=Player.prototype.render;Player.prototype.render=function(tt){_r2.call(this,tt);drawGear(this,tt??this.t)}}
 /* ---------- standard names (terminology pass) ---------- */
 const NM={
  tl:['Left turn on green (yield)','Permissive left turn: green light, yield to oncoming traffic'],
@@ -2522,13 +2560,14 @@ document.getElementById('signs').innerHTML=[
 
 /* ---------- players ---------- */
 const PLAYERS=[...document.querySelectorAll('.player')].map(el=>{const p=new Player(el,el.dataset.s.split(','));p.el=el;p.vis=false;return p});
+window.__PL=PLAYERS;window.__SC=SC;window.__DVR=typeof DVR!=='undefined'?DVR:{};window.__setView=typeof setView!=='undefined'?setView:null;
 PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySelector('.stage');
  const vt=document.createElement('div');vt.className='vt';vt.setAttribute('role','group');vt.setAttribute('aria-label','Choose a view');vt.innerHTML='<button type="button" data-v="map" aria-pressed="true">Top view</button><button type="button" data-v="dv" aria-pressed="false">Driver\'s view</button>';st.before(vt);
  const w=document.createElement('div');w.className='dvw';w.hidden=true;w.innerHTML='<svg viewBox="0 0 400 220" role="img" aria-label="Driver\'s view through the windshield, with the mirrors"></svg>';st.after(w);
  p.vt=vt;p.dvw=w;p.dvs=w.querySelector('svg');vt.onclick=e=>{const b=e.target.closest('button');if(b)setView(p,b.dataset.v)};setView(p,'map')});
 /* ---------- autoplay toggle ---------- */
 {const ab=document.getElementById('autoAll');let auto=store.get('auto',false);
- const startP=p=>{if(p.vt&&p.S.dv&&p.view!=='dv')setView(p,'dv');if(!p.play){if(p.t>=p.S.dur-0.01)p.t=0;p.toggle()}};
+ const startP=p=>{if(!p.play){if(p.t>=p.S.dur-0.01)p.t=0;p.toggle()}};
  const show=()=>{ab.innerHTML='Autoplay animations <span class="tgl" aria-hidden="true"><i></i></span><b class="tst">'+(auto?'On':'Off')+'</b>';ab.setAttribute('aria-pressed',String(auto));ab.classList.toggle('on',auto)};
  PLAYERS.forEach(p=>{const ld=p.load.bind(p);p.load=i=>{ld(i);if(auto&&p.vis)startP(p)}});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const p=PLAYERS.find(q=>q.el===e.target);if(!p)return;p.vis=e.isIntersecting;
