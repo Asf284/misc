@@ -26,7 +26,7 @@ p{margin:.4em 0 .8em;max-width:70ch}
 a{color:var(--id)}
 .band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.alt{background:var(--card)}
+
 /* hero */
 header{background:var(--hero);color:#f1f2f3}
 header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
@@ -52,7 +52,7 @@ nav a.done::after{content:" ✓";color:var(--ok)}
 .lead{font-size:18px;color:var(--mut);max-width:65ch}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.alt .card{background:var(--bg)}
+
 .card h3{margin-top:0}
 .card ul{margin:.3em 0;padding-left:1.2em}.card li{margin:.25em 0}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;border-radius:5px;vertical-align:1px;margin-left:4px;white-space:nowrap}
@@ -140,8 +140,6 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 
 /* collapsible steps */
 section.mod{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
-section.mod:nth-of-type(even){background:var(--card)}
-section.mod:nth-of-type(even) .card,section.mod:nth-of-type(even) .q{background:var(--bg)}
 summary{display:flex;align-items:center;gap:12px;padding:18px 0;cursor:pointer;list-style:none;min-height:64px}
 summary::-webkit-details-marker{display:none}
 summary .step{margin:0;flex:none}
@@ -169,7 +167,7 @@ ol.steps button::before{counter-increment:st;content:counter(st);position:absolu
 ol.steps li.on button::before{background:var(--you);color:#fff}
 ol.steps li.past button::before{background:var(--ok);color:#fff;content:"✓"}
 .pmain{position:sticky;top:8px;align-self:start}
-@media(max-width:700px){.pmain{top:0;z-index:2;background:var(--bg);padding-bottom:8px;margin-inline:-4px;padding-inline:4px}section.mod:nth-of-type(even) .pmain{background:var(--card)}.pmain .ctrl{gap:6px}.pmain .ctrl .b,.pmain select{padding:6px 10px;font-size:14px}.pmain .hud{display:none}}
+@media(max-width:700px){.pmain{top:0;z-index:2;background:var(--bg);padding-bottom:8px;margin-inline:-4px;padding-inline:4px}.pmain .ctrl{gap:6px}.pmain .ctrl .b,.pmain select{padding:6px 10px;font-size:14px}.pmain .hud{display:none}}
 .caution{background:color-mix(in srgb,var(--rd) 9%,var(--bg));border-block:3px solid var(--rd)}
 .chead{display:flex;align-items:center;gap:12px}.chead h2{margin:0;color:var(--rd)}
 .warn{flex:none;width:30px;height:30px;display:grid;place-items:center;background:#ffc20e;color:#1a1a1a;font-weight:800;font-size:18px;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:6px}
@@ -300,7 +298,7 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
 body{background:var(--page)}
 header.band{background:var(--page)}
 main{padding-top:6px}
-.mod,.mod:nth-of-type(even){background:transparent;border-bottom:0;padding-block:9px}
+.mod{background:transparent;border-bottom:0;padding-block:9px}
 .mod>details.wrap,.mod>.wrap{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow),var(--shadow2);padding:4px clamp(16px,2.6vw,30px);margin:0 auto;max-width:1240px;transition:box-shadow .25s ease,transform .25s ease,border-color .25s ease}
 .mod>details.wrap:hover{border-color:color-mix(in srgb,var(--you) 35%,var(--line))}
 .mod>details.wrap[open]{box-shadow:var(--shadow),0 18px 44px -18px color-mix(in srgb,var(--you) 40%,transparent)}
@@ -316,9 +314,9 @@ main{padding-top:6px}
 .mod summary:hover .chev{background:color-mix(in srgb,var(--you) 10%,var(--panel2))}
 details.wrap::details-content{block-size:0;overflow:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
 details.wrap[open]::details-content{block-size:auto}
-.mod .card,.mod:nth-of-type(even) .card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;transition:border-color .2s ease}
+.mod .card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;transition:border-color .2s ease}
 .mod .card:hover{border-color:color-mix(in srgb,var(--you) 30%,var(--line))}
-.mod .pmain,.mod:nth-of-type(even) .pmain{background:var(--panel2)}
+.mod .pmain{background:var(--panel2)}
 .mod h3{letter-spacing:-.01em}
 .plan{background:transparent;border-bottom:0}
 .plan>.wrap,.band.caution>.wrap,#sources>.wrap{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow),var(--shadow2);padding:clamp(18px,2.6vw,30px)}
@@ -334,6 +332,31 @@ details.wrap[open]::details-content{block-size:auto}
 .ctrl .rtw select{border:0;box-shadow:none;background:transparent;padding:6px 6px;min-height:40px;font-weight:700;cursor:pointer}
 .ctrl .rtw:focus-within{outline:2px solid var(--you);outline-offset:2px}
 @media(max-width:700px){.pmain .ctrl .ib{padding:0}}
+
+/* ---------- phones ---------- */
+.pcap,.zcap{display:none}
+@media(max-width:700px){
+ section.mod,.mod{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+ .mod>details.wrap,.mod>.wrap,.plan>.wrap,.band.caution>.wrap,#sources>.wrap{padding-inline:12px;border-radius:18px}
+ .mod .card,.card{padding:12px}
+ .pmain{margin-inline:-6px;padding-inline:6px}
+ .stage svg .chip,.dvw svg .chip{transform-box:fill-box;transform-origin:center;scale:var(--ls,1)}
+ .stage svg .stp,.dvw svg .stp{transform-origin:left top}
+ .dvw svg .dvl{transform-origin:right bottom}
+ .stage svg .lg{transform-origin:left bottom}
+ .pcap{display:block;margin:8px 2px 0;font-size:15px;line-height:1.4;font-weight:600;color:var(--ink)}
+ .pmain .hud{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:13px}
+ .pmain .hud span{font-size:13px;padding:4px 10px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-inline:-2px;padding-inline:2px}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs button{flex:none;scroll-snap-align:start;white-space:nowrap}
+ .zx{overflow-x:auto;scrollbar-width:none;border-radius:10px}
+ .zx::-webkit-scrollbar{display:none}
+ .zx>svg{width:170%!important;max-width:none;border-radius:0!important}
+ .zx svg .ztx{display:none}
+ .zcap{display:block;margin:8px 2px 0;font-size:14px;font-weight:700;color:var(--ink)}
+ #mrTop text[font-size="11"],#rvTop text[font-size="11"]{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -1104,6 +1127,7 @@ const ease=(u,f)=>f.includes('io')?u*u*(3-2*u):f.includes('i')?u*u:f.includes('o
 
 /* ---------- player ---------- */
 let pid=0;
+function tabIntoView(b){const tb=b.parentNode;if(!tb||tb.scrollWidth<=tb.clientWidth+1)return;const r=b.getBoundingClientRect(),tr=tb.getBoundingClientRect();if(r.left<tr.left||r.right>tr.right)tb.scrollBy({left:r.left-tr.left-(tr.width-r.width)/2,behavior:'smooth'})}
 const ICO={play:'<svg class="bico bi2" viewBox="0 0 16 16" aria-hidden="true"><path class="bf" d="M5,3.2 L12.6,8 L5,12.8 Z"/></svg>',
  pause:'<svg class="bico bi2" viewBox="0 0 16 16" aria-hidden="true"><rect class="bf" x="4" y="3.2" width="2.8" height="9.6" rx="1"/><rect class="bf" x="9.2" y="3.2" width="2.8" height="9.6" rx="1"/></svg>',
  replay:'<svg class="bico bi2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2,8 A4.8,4.8 0 1 0 4.6,4.6 M3,2.6 V5.2 H5.6"/></svg>',
@@ -1118,13 +1142,13 @@ class Player{
   if(opt.svg){this.svg=opt.svg}else{
    const many=ids.length>1;
    root.innerHTML=(many?`<div class="tabs" role="tablist">${ids.map((k,i)=>`<button type="button" role="tab" aria-selected="${i?'false':'true'}" data-i="${i}">${esc(SC[k].tab)}</button>`).join('')}</div>`:'')+
-   `<div class="pmain"><div class="stage"><svg viewBox="0 0 400 300" role="img"></svg></div><div class="tl"><i></i></div><div class="hud"><span class="hs1"><b>Speed</b><em></em></span><span class="hs2"><b>Wheel</b><em></em></span></div>`+
+   `<div class="pmain"><div class="stage"><svg viewBox="0 0 400 300" role="img"></svg></div><div class="tl"><i></i></div><p class="pcap" aria-hidden="true"></p><div class="hud"><span class="hs1"><b>Speed</b><em></em></span><span class="hs2"><b>Wheel</b><em></em></span></div>`+
    `<div class="ctrl"><button class="b pri pp ib" type="button" aria-label="Play" title="Play">${ICO.play}</button><button class="b rs ib" type="button" aria-label="Restart" title="Restart">${ICO.restart}</button><button class="b pv ib" type="button" aria-label="Previous step" title="Previous step">${ICO.prev}</button><button class="b nx ib" type="button" aria-label="Next step" title="Next step">${ICO.next}</button>`+
    `<label class="rtw" title="Playback speed">${ICO.speed}<select class="rt" aria-label="Playback speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option></select></label></div></div>`+
    `<div><p class="ptitle"></p><ol class="steps"></ol></div>`;
    this.svg=root.querySelector('svg');
    const $=c=>root.querySelector(c);
-   this.pp=$('.pp');this.bar=$('.tl i');this.ol=$('.steps');this.ttl=$('.ptitle');this.h1=$('.hs1 em');this.h2=$('.hs2 em');this.hw=$('.hs2');
+   this.pp=$('.pp');this.cap=$('.pcap');this.bar=$('.tl i');this.ol=$('.steps');this.ttl=$('.ptitle');this.h1=$('.hs1 em');this.h2=$('.hs2 em');this.hw=$('.hs2');
    this.pp.onclick=()=>{if(this.t>=this.S.dur-0.01)this.t=0;this.toggle()};
    $('.rs').onclick=()=>{this.t=0;this.render();if(!this.play)this.toggle()};
    $('.pv').onclick=()=>this.jump(-1);$('.nx').onclick=()=>this.jump(1);
@@ -1136,14 +1160,14 @@ class Player{
   if(opt.auto&&!RM)this.toggle();
  }
  load(i){
-  this.cur=i;if(this.root)this.root.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i?'true':'false'));
+  this.cur=i;if(this.root)this.root.querySelectorAll('.tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i?'true':'false');if(j===i)tabIntoView(b)});
   const S=this.S=SC[this.ids[i]];if(S.build&&!S.built){S.build(S);S.built=1}
   this.t=0;if(this.play)this.toggle();
   let h=S.bg,paths='',guides='',acts='';
   S.actors.forEach((a,j)=>{const pidd=this.id+'pa'+j;
    if(a.p){paths+=`<path id="${pidd}" d="${a.p}"/>`;if(a.g)guides+=`<path d="${a.p}" class="guide"/>`}
    acts+=actorSVG(a,this.id+'a'+j)});
-  h+=`<g opacity="0">${paths}</g>`+(S.dark?'<rect width="400" height="300" fill="rgba(4,8,24,.6)"/>':'')+`${guides}<g>${acts}</g>`+(S.snow||'')+(S.actors.some(a=>a.bs||a.nz)?`<g><rect x="4" y="281" width="176" height="16" rx="4" class="nbg"/><polygon points="9,286 25,284 19,295" class="bs"/><text x="30" y="292.5" class="lbl">Blind spot: don't stay here</text></g>`:'')+`<g class="nts"></g>`;
+  h+=`<g opacity="0">${paths}</g>`+(S.dark?'<rect width="400" height="300" fill="rgba(4,8,24,.6)"/>':'')+`${guides}<g>${acts}</g>`+(S.snow||'')+(S.actors.some(a=>a.bs||a.nz)?`<g class="chip lg"><rect x="4" y="281" width="176" height="16" rx="4" class="nbg"/><polygon points="9,286 25,284 19,295" class="bs"/><text x="30" y="292.5" class="lbl">Blind spot: don't stay here</text></g>`:'')+`<g class="nts"></g>`;
   this.svg.innerHTML=h;
   this.svg.setAttribute('aria-label',S.title);
   this.A=S.actors.map((a,j)=>{
@@ -1200,7 +1224,7 @@ class Player{
   if(key!==this.noteOn){this.noteOn=key;this.nts.innerHTML=nn.map(n=>note(n[2],n[3],n[4],n[5])).join('')}
   if(this.ol){let c=0;S.steps.forEach((s,i)=>{if(s[0]<=t+1e-3)c=i});
    this.lis.forEach((li,i)=>{li.className=i===c?'on':i<c?'past':''});
-   const s=S.steps[c];this.h1.textContent=s[2]||'—';this.h2.textContent=s[3]||'Straight';
+   const s=S.steps[c];this.h1.textContent=s[2]||'—';this.h2.textContent=s[3]||'Straight';if(this.cap){const ct=`${c+1}/${S.steps.length} · ${s[1]}`;if(this.cap._t!==ct){this.cap._t=ct;this.cap.textContent=ct}}
    this.bar.style.width=(100*Math.min(1,t/S.dur))+'%';
    if(this.pp&&!this.play)setPP(this.pp,t>=S.dur-0.01?'replay':'play')}
  }
@@ -2418,7 +2442,7 @@ function drawDV(p,t){const S=p.S,svg=p.dvs;if(!S.dv||p.view!=='dv')return;
  h+='</g></g>';
  const sh=Q&&(Q[2]==='shL'||Q[2]==='shR')&&(t-Q[0])>0.3;if(sh){const L=Q[2]==='shL',bs=L?bsL:bsR,far=(L?mlc:mrc).length>0,tx=bs?'Car there: wait':far?'Blind spot clear, car far behind':'Blind spot clear',w=tx.length*5.9+22;h+=`<g class="chip"><rect x="${200-w/2}" y="84" width="${w}" height="20" rx="10" class="${bs?'rbg':'nbg'}"/><text x="200" y="98" text-anchor="middle" class="${bs?'lblw':'lbl'}">${tx}</text></g>`}
  h+=dvStepper(QS,t,8,8);
- h+=`<g class="chip"><rect x="318" y="196" width="76" height="17" rx="8.5" class="nbg"/><text x="356" y="208" text-anchor="middle" class="lbl">Driver's view</text></g>`;
+ h+=`<g class="chip dvl"><rect x="318" y="196" width="76" height="17" rx="8.5" class="nbg"/><text x="356" y="208" text-anchor="middle" class="lbl">Driver's view</text></g>`;
  svg.innerHTML=h}
 {const _r=Player.prototype.render;Player.prototype.render=function(tt){_r.call(this,tt);if(this.dvs)drawDV(this,tt??this.t)}}
 {const _l=Player.prototype.load;Player.prototype.load=function(i){this.cur=i;_l.call(this,i);if(this.vt)setView(this,this.view||'map')}}
@@ -2453,9 +2477,9 @@ function dvGaze(QS,t){const segs=[];let c=0;for(const q of QS){if(q[0]>c)segs.pu
  const sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},mix=(a,b,u)=>({psi:a.psi+(b.psi-a.psi)*u,z:a.z+(b.z-a.z)*u,cx:a.cx+(b.cx-a.cx)*u,cy:a.cy+(b.cy-a.cy)*u});
  let v=GZ0;for(const [t0,t1,g] of segs){if(t<t1)return {...mix(v,g,sm((t-t0)/0.45)),ox:200,oy:110};v=mix(v,g,sm((t1-t0)/0.45))}return {...GZ0,ox:200,oy:110}}
 function dvStepper(QS,t,x,y){if(!QS.length)return '';let cur=-1;QS.forEach((q,i)=>{if(t>=q[0])cur=i});const act=cur>=0&&t<QS[cur][1];
- let h=`<g class="chip"><rect x="${x}" y="${y}" width="${QS.length*22+8}" height="26" rx="13" class="nbg"/>`;
+ let h=`<g class="chip stp"><rect x="${x}" y="${y}" width="${QS.length*22+8}" height="26" rx="13" class="nbg"/>`;
  QS.forEach((q,i)=>{const cx=x+15+i*22,on=i===cur&&act,done=i<cur||(i===cur&&!act);h+=`<circle cx="${cx}" cy="${y+13}" r="9" style="fill:${on?'#1a73e8':done?'var(--mut)':'none'};stroke:${on?'#1a73e8':'var(--mut)'}" stroke-width="1.5"/><text x="${cx}" y="${y+17}" text-anchor="middle" style="font:700 11px system-ui,sans-serif;fill:${on||done?'#fff':'var(--mut)'}">${i+1}</text>`});
- if(act){const L=QS[cur][3],w=L.length*6.6+20,lx=x+QS.length*22+14;h+=`<rect x="${lx}" y="${y}" width="${w}" height="26" rx="13" fill="#1a73e8"/><text x="${lx+w/2}" y="${y+17.5}" text-anchor="middle" style="font:700 12px system-ui,sans-serif;fill:#fff">${L}</text>`}
+ if(act){const L=QS[cur][3],w=L.length*6.6+20,ph=window.matchMedia&&matchMedia('(max-width:700px)').matches,lx=ph?x:x+QS.length*22+14;if(ph)y+=30;h+=`<rect x="${lx}" y="${y}" width="${w}" height="26" rx="13" fill="#1a73e8"/><text x="${lx+w/2}" y="${y+17.5}" text-anchor="middle" style="font:700 12px system-ui,sans-serif;fill:#fff">${L}</text>`}
  return h+'</g>'}
 const DVCAB=`<polygon points="-14,0 14,0 26,188 -2,188" class="dvpil"/><polygon points="386,0 414,0 402,188 374,188" class="dvpil"/>`+
  /* left side: front door window, B pillar, rear door window, C pillar (seen when the head turns back over the left shoulder) */
@@ -2751,7 +2775,7 @@ document.getElementById('signs').innerHTML=[
 {const top=document.getElementById('rvTop'),mir=document.getElementById('rvMir'),rd=document.getElementById('rvRead'),dR=document.getElementById('rvD'),dv=document.getElementById('rvDv'),pb=document.getElementById('rvPlay');
  if(top){let T=+dR.value,D=T,pl=false,raf=0,lt=0;
  const zone=(x,w,f,t,t2)=>`<rect x="${x}" y="81" width="${w}" height="48" fill="${f}" opacity=".3"/><text x="${x+w/2}" y="141" text-anchor="middle" font-size="9.5" font-weight="800" fill="${f}" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px" font-family="Overpass,system-ui">${t}</text>${t2?`<text x="${x+w/2}" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="${f}" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px" font-family="Overpass,system-ui">${t2}</text>`:''}`;
- top.innerHTML=`<rect width="400" height="160" style="fill:var(--gr)"/><rect y="30" width="400" height="100" style="fill:var(--asp)"/>`+zone(0,186,'#1d9a52','SAFE TO MOVE BACK')+zone(186,35,'#e08a00','TOO SOON')+zone(221,44,'#e0218a','BESIDE')+
+ top.innerHTML=`<rect width="400" height="160" style="fill:var(--gr)"/><rect y="30" width="400" height="100" style="fill:var(--asp)"/>`+zone(0,186,'#1d9a52','SAFE TO MOVE BACK')+zone(186,35,'#e08a00','TOO','SOON')+zone(221,44,'#e0218a','BESIDE')+
   `<line x1="0" y1="80" x2="400" y2="80" class="lyd"/><g id="rvCar">${carMini('#c8392e','rvb')}</g><g transform="translate(250 55)">${carMini('var(--you)','rva')}<circle cx="-2" r="2.3" fill="#fff"/></g>`+
   `<text x="200" y="20" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--ink)" font-family="Overpass,system-ui">You (blue) are passing the red car.</text>`;
  mir.innerHTML=`<defs><clipPath id="rvc"><rect x="10" y="10" width="220" height="90" rx="22"/></clipPath><linearGradient id="rvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`+
@@ -2801,7 +2825,7 @@ document.getElementById('signs').innerHTML=[
    if(mi==='d'&&ot==='d')h+=ln(x1,x1+150,90,'d');else h+=ln(x1,x1+150,85.5,u)+ln(x1,x1+150,94.5,l)}
   if(mode==='pz')h+=dir==='e'?pen(150,47,true):pen(450,133,false);
   if(mode==='sd'||mode==='ss')h+=dir==='e'?pen(12,47,true):pen(588,133,false);
-  h+=`<text x="300" y="16" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--ink)" font-family="Overpass,system-ui">${C.n}${(mode==='dd')?'':dir==='e'?' (yours is the lower line)':' (yours is the upper line)'}</text>`;
+  h+=`<text class="ztx" x="300" y="16" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--ink)" font-family="Overpass,system-ui">${C.n}${(mode==='dd')?'':dir==='e'?' (yours is the lower line)':' (yours is the upper line)'}</text>`;
   if(P){
    if(P.trail.length>1)h+=`<polyline points="${P.trail.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#2fd36b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`;
    if(P.cross)h+=badge(P.cross[0],90,true,'ALLOWED');
@@ -2810,7 +2834,7 @@ document.getElementById('signs').innerHTML=[
    const slow=P.s;if(slow>-20&&slow<620)h+=`<g transform="translate(${slow} ${ly}) rotate(${rot})">${carMini('#8b6f4e','cls')}</g>`;
    const yY=ly+(oy-ly)*P.L,bl=(P.ph==='out'||P.ph==='back')&&Math.floor(performance.now()/300)%2===0,side=(P.ph==='out')?-6.5:6.5;
    h+=`<g transform="translate(${P.x} ${yY}) rotate(${rot})">${carMini('var(--you)','clu')}<circle cx="-2" r="2.3" fill="#fff"/>${bl?`<circle cx="12" cy="${side}" r="2.3" fill="#ffb300"/><circle cx="-12" cy="${side}" r="2.3" fill="#ffb300"/>`:''}</g>`}
-  h+=`<text x="300" y="166" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--ink)" font-family="Overpass,system-ui">You are blue, behind a slow brown car. Green path = allowed. Red path = not allowed.</text>`;
+  h+=`<text class="ztx" x="300" y="166" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--ink)" font-family="Overpass,system-ui">You are blue, behind a slow brown car. Green path = allowed. Red path = not allowed.</text>`;
   sv.innerHTML=h;
   const T=TXT[mode];let m=T[0],c=C.ok?'var(--ok)':'var(--rd)';
   if(P&&C.ok){if(P.ph==='out')m=T[1];else if(P.ph==='pass')m='Speed up firmly and pass without lingering beside the car.';else if(P.ph==='back')m='You can see the car you passed in your rear-view mirror: signal right and move back in.';else if(P.ph==='done')m='Pass complete. Signal off and settle back to the limit.'}
@@ -2862,5 +2886,23 @@ PLAYERS.forEach(p=>{if(!p.ids.some(k=>SC[k].dv))return;const st=p.root.querySele
  ab.onclick=()=>{auto=!auto;store.set('auto',auto);show();PLAYERS.forEach(p=>{if(auto&&p.vis)startP(p);else if(!auto&&p.play&&p.vis)p.toggle()});AW.forEach(w=>{if(auto&&w.vis)w.play();else if(!auto&&w.vis)w.pause()})};
  show()}
 
+}
+
+/* ---------- phone helpers ---------- */
+{const PH=window.matchMedia?matchMedia('(max-width:700px)'):{matches:false,addEventListener(){}};
+ /* labels inside animations: scale them up when the animation is drawn smaller than its design size */
+ const setLS=pm=>{const w=pm.clientWidth||400;pm.style.setProperty('--ls',Math.max(1,Math.min(1.45,400/w)).toFixed(3))};
+ const pms=[...document.querySelectorAll('.pmain')];
+ if(window.ResizeObserver){const ro=new ResizeObserver(es=>es.forEach(e=>setLS(e.target)));pms.forEach(pm=>ro.observe(pm))}else pms.forEach(setLS);
+ /* yellow center line demo: closer view on phones that follows your car */
+ const cl=document.getElementById('clSvg');
+ if(cl){const wr=document.createElement('div');wr.className='zx';cl.parentNode.insertBefore(wr,cl);wr.appendChild(cl);
+  const cap=document.createElement('p');cap.className='zcap';wr.after(cap);
+  let touched=0;['touchstart','pointerdown','wheel'].forEach(ev=>wr.addEventListener(ev,()=>{touched=performance.now()},{passive:true}));
+  const tx=el=>{const m=/translate\(\s*(-?[\d.]+)/.exec(el.getAttribute('transform')||'');return m?+m[1]:null};
+  const loop=()=>{if(PH.matches){const t=[...cl.querySelectorAll('text.ztx')].map(e=>e.textContent).join(' ');if(cap._t!==t){cap._t=t;cap.textContent=t}
+    if(performance.now()-touched>2500){const u=cl.querySelector('#clu');let x=null;if(u){x=tx(u);if(x==null&&u.parentNode)x=tx(u.parentNode)}
+     if(x!=null){const k=cl.clientWidth/600,tgt=Math.max(0,x*k-wr.clientWidth/2);wr.scrollLeft+=(tgt-wr.scrollLeft)*0.18}}}
+   requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
 </script></body></html>
