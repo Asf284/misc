@@ -357,6 +357,7 @@ details.wrap[open]::details-content{block-size:auto}
  .zcap{display:block;margin:8px 2px 0;font-size:14px;font-weight:700;color:var(--ink);white-space:pre-line}
  #mrTop text[font-size="11"],#rvTop text[font-size="11"]{font-size:12.5px}
 }
+details.notr::details-content{transition:none!important}
 </style>
 </head>
 <body>
@@ -2569,7 +2570,14 @@ const nav=document.getElementById('nav'),todo=document.getElementById('todo');
 const nameOf=m=>m.querySelector('summary .sh').textContent;
 if(nav)nav.innerHTML=mods.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.dataset.m}</a>`).join('')+'<a href="#testday" data-id="testday" class="cn">Test day</a>';
 todo.innerHTML=mods.map((m,i)=>`<li data-id="${m.id}"><label><input type="checkbox" id="td-${m.id}"> ${i+1}. ${esc(nameOf(m))}</label><a href="#${m.id}" data-id="${m.id}">Open</a></li>`).join('');
-function openMod(id,scroll){const m=document.getElementById(id);if(!m)return;const d=m.querySelector('details');if(d)d.open=true;if(scroll)requestAnimationFrame(()=>m.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}))}
+function snapDetails(list,fn){/* toggle folds without their animation, so the page settles at once before we scroll */
+ list.forEach(d=>d&&d.classList.add('notr'));fn();void document.body.offsetHeight;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>list.forEach(d=>d&&d.classList.remove('notr'))))}
+function goTop(m){const y=()=>m.getBoundingClientRect().top+window.scrollY-10;window.scrollTo({top:y(),behavior:RM?'auto':'smooth'});
+ /* re-aim once things settle (fonts, animations drawing) */
+ let moved=false;const st=()=>{moved=true};['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,st,{once:true,passive:true}));
+ setTimeout(()=>{['wheel','touchstart','keydown'].forEach(e=>removeEventListener(e,st));const t=y();if(!moved&&Math.abs(window.scrollY-t)>4)window.scrollTo({top:t,behavior:'smooth'})},1100)}
+function openMod(id,scroll){const m=document.getElementById(id);if(!m)return;const d=m.querySelector('details');snapDetails([d],()=>{if(d)d.open=true});if(scroll)requestAnimationFrame(()=>goTop(m))}
 function prog(){const n=mods.filter(m=>done[m.id]).length;document.getElementById('progbar').style.width=(100*n/mods.length)+'%';
  document.getElementById('planCount').textContent=`${n} of ${mods.length} done`;
  mods.forEach((m,i)=>{const on=!!done[m.id];m.classList.toggle('isdone',on);const cb=document.getElementById('td-'+m.id);cb.checked=on;cb.closest('li').classList.toggle('on',on);
@@ -2577,8 +2585,8 @@ function prog(){const n=mods.filter(m=>done[m.id]).length;document.getElementByI
  if(nav)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.id]))}
 todo.addEventListener('change',e=>{const id=e.target.id.slice(3);done[id]=e.target.checked;store.set('done',done);prog()});
 document.addEventListener('click',e=>{const a=e.target.closest('#todo a');if(a){e.preventDefault();openMod(a.dataset.id,true);history.replaceState(null,'','#'+a.dataset.id);return}
- const b=e.target.closest('.dn');if(b){const id=b.dataset.id,i=mods.findIndex(m=>m.id===id);done[id]=true;store.set('done',done);prog();mods[i].querySelector('details').open=false;
-  if(mods[i+1])openMod(mods[i+1].id,true);else document.getElementById('plan').scrollIntoView({behavior:RM?'auto':'smooth'})}});
+ const b=e.target.closest('.dn');if(b){const id=b.dataset.id,i=mods.findIndex(m=>m.id===id);done[id]=true;store.set('done',done);prog();const cd=mods[i].querySelector('details'),nm=mods[i+1];
+  if(nm){const nd=nm.querySelector('details');snapDetails([cd,nd],()=>{cd.open=false;if(nd)nd.open=true});requestAnimationFrame(()=>goTop(nm))}else{snapDetails([cd],()=>{cd.open=false});requestAnimationFrame(()=>goTop(document.getElementById('plan')))}}});
 document.getElementById('openAll').onclick=()=>mods.forEach(m=>m.querySelector('details').open=true);
 document.getElementById('closeAll').onclick=()=>mods.forEach(m=>m.querySelector('details').open=false);
 document.getElementById('resetAll').onclick=()=>{mods.forEach(m=>delete done[m.id]);store.set('done',done);prog()};
