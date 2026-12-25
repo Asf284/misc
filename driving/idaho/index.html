@@ -262,6 +262,27 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
 @keyframes hswap{0%,42%{opacity:1;transform:translateY(0)}50%,92%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
 .hill.paused *{animation-play-state:paused}
 @media (prefers-reduced-motion: reduce){.hill *{animation:none!important}.hill .hdrv2{opacity:0}}
+.hv .hvs1{stop-color:light-dark(#6fc8ff,#3b2f7a)}.hv .hvs2{stop-color:light-dark(#d7f2ff,#d9708a)}.hv .hvsun{fill:light-dark(#fff2a8,#ffcf7a)}
+.hv .hvnose1{fill:#b4764d}.hv .hvnose2{fill:#e4a882}.hv .hvbrow1{fill:#2b1d16}.hv .hvbrow2{fill:#8a3f1c}.hv .hvhl1{fill:#5a4234}.hv .hvhl2{fill:#c0682e}
+.hv *{transform-box:view-box}
+.hv .hvin{fill:light-dark(#3d4a63,#1b2233)}.hv .hvhill{fill:light-dark(#6cc982,#2c5a4a)}.hv .hvtree{fill:light-dark(#2f9a52,#1f6a45)}.hv .hvroad{fill:light-dark(#5a6270,#2b3038)}
+.hv .hvrwf{fill:none;stroke:light-dark(#2b3447,#121722);stroke-width:6}.hv .hvseat{fill:light-dark(#26304a,#121827)}.hv .hvseat2{fill:light-dark(#2d3855,#161d2e)}
+.hv .hvsk1{fill:#c98a5e}.hv .hvsk2{fill:#f3c39d}.hv .hvh1{fill:#2b1d16}.hv .hvh2{fill:#8a3f1c}.hv .hvbeard{fill:#3a2a20;opacity:.35}.hv .hvsh1{fill:#ff8a3d}.hv .hvsh2{fill:#7c5cff}
+.hv .hvblush{fill:#ff7b7b;opacity:.35}.hv .hvsg{fill:#15181c}.hv .hvshine{stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round}.hv .hvear{fill:#ffd23f}
+.hv .hvlips1{fill:#9a4a3a}.hv .hvlips2{fill:#d9536a}.hv .hvmouth{fill:#3a1418}
+.hv .hvarm1{stroke:#ff8a3d;stroke-width:20;stroke-linecap:round}.hv .hvarm2{stroke:#7c5cff;stroke-width:19;stroke-linecap:round}
+.hv .hvdash{fill:light-dark(#2a3142,#10141d)}.hv .hvwheel{fill:none;stroke:#1d2129;stroke-width:15}.hv .hvhub{fill:#1d2129}
+.hv .hvn{fill:light-dark(#ffffff,#ffe27a);opacity:0}.hv .hvmir{fill:#1d2129}.hv .hvstr{stroke:#1d2129;stroke-width:1.5}.hv .hvtreeair{fill:#2fd36b}
+.hv .hvglare{fill:#fff;opacity:light-dark(.12,.06)}.hv .hvframe{fill:light-dark(#1d2129,#0b0e14)}
+.hv .hvscroll{animation:hvsc 5s linear infinite}@keyframes hvsc{to{transform:translateX(-360px)}}
+.hv .hvhead{transform-origin:200px 160px;animation:hvbob 1.6s ease-in-out infinite alternate}@keyframes hvbob{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-1px)}}
+.hv .hvd1{animation:hvsw 12s ease-in-out infinite}.hv .hvd2{animation:hvsw 12s ease-in-out -6s infinite}
+@keyframes hvsw{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+.hv .hvn{animation:hvnt 3s ease-out infinite}.hv .hvn2{animation-delay:1s}.hv .hvn3{animation-delay:2s}
+@keyframes hvnt{0%{opacity:0;transform:translate(214px,128px) scale(.6) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(278px,44px) scale(1.15) rotate(18deg)}}
+.hv .hvfresh{transform-origin:200px 18px;animation:hvsway 2.2s ease-in-out infinite alternate}@keyframes hvsway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.hv .hvglare{animation:hvgl 6s ease-in-out infinite}@keyframes hvgl{0%{transform:translateX(-160px)}60%,100%{transform:translateX(520px)}}
+@media (prefers-reduced-motion: reduce){.hv *{animation:none!important}.hv .hvd2,.hv .hvn{opacity:0}}
 </style>
 </head>
 <body>
@@ -273,51 +294,68 @@ header p.sub{font-size:21px;font-weight:700;color:var(--ink,inherit);margin:6px 
    <p>Made for people who have never driven. Thirteen steps take you from your first time in the driver's seat to the Idaho skills test. Each move has an animation you can play, pause and step through, and a checklist lets you tick off what you've practised.</p>
   </div>
   <div class="herostage">
-<svg id="hero" class="hill" viewBox="0 0 400 260" role="img" aria-label="Illustration of a driver in sunglasses cruising down a road. The driver switches between a man and a woman.">
- <defs><clipPath id="hwin"><path d="M150,150 L166,112 Q170,106 178,106 H246 Q254,106 259,112 L280,150 Z"/></clipPath>
-  <clipPath id="hclip"><rect width="400" height="260" rx="14"/></clipPath></defs>
- <g clip-path="url(#hclip)">
- <rect width="400" height="260" class="hsky"/>
- <circle cx="330" cy="54" r="26" class="hsun"/>
- <g class="hcl"><ellipse cx="80" cy="46" rx="26" ry="9" class="hcloud"/><ellipse cx="96" cy="40" rx="16" ry="10" class="hcloud"/><ellipse cx="250" cy="30" rx="20" ry="7" class="hcloud"/><ellipse cx="480" cy="46" rx="26" ry="9" class="hcloud"/><ellipse cx="496" cy="40" rx="16" ry="10" class="hcloud"/><ellipse cx="650" cy="30" rx="20" ry="7" class="hcloud"/></g>
- <g class="hfar"><path d="M0,170 Q50,118 110,150 T220,140 T330,150 T400,160 Q450,118 510,150 T620,140 T730,150 T800,160 V200 H0 Z" class="hhill1"/></g>
- <g class="hmid"><path d="M0,184 Q70,150 140,176 T280,170 T400,182 Q470,150 540,176 T680,170 T800,182 V210 H0 Z" class="hhill2"/>
-  <g class="htree"><rect x="58" y="160" width="5" height="22" rx="2"/><circle cx="60.5" cy="154" r="13"/><rect x="238" y="158" width="5" height="22" rx="2"/><circle cx="240.5" cy="150" r="15"/><rect x="338" y="164" width="5" height="20" rx="2"/><circle cx="340.5" cy="158" r="11"/>
-   <rect x="458" y="160" width="5" height="22" rx="2"/><circle cx="460.5" cy="154" r="13"/><rect x="638" y="158" width="5" height="22" rx="2"/><circle cx="640.5" cy="150" r="15"/><rect x="738" y="164" width="5" height="20" rx="2"/><circle cx="740.5" cy="158" r="11"/></g></g>
- <rect y="198" width="400" height="62" class="hroad"/>
- <g class="hdash"><rect x="0" y="234" width="40" height="5" rx="2.5"/><rect x="80" y="234" width="40" height="5" rx="2.5"/><rect x="160" y="234" width="40" height="5" rx="2.5"/><rect x="240" y="234" width="40" height="5" rx="2.5"/><rect x="320" y="234" width="40" height="5" rx="2.5"/><rect x="400" y="234" width="40" height="5" rx="2.5"/></g>
- <ellipse cx="200" cy="222" rx="118" ry="7" class="hshadow"/>
- <g class="hcar">
-  <path d="M84,200 Q78,200 78,190 V172 Q78,156 96,154 L150,150 L166,112 Q170,104 180,104 H246 Q256,104 262,112 L284,150 L316,156 Q330,160 330,176 V190 Q330,200 322,200 Z" class="hbody"/>
-  <path d="M150,150 L166,112 Q170,106 178,106 H246 Q254,106 259,112 L280,150 Z" class="hglass"/>
-  <g clip-path="url(#hwin)">
-   <g class="hdrv hdrv1"><path d="M222,138 Q236,134 245,128" class="harm" style="stroke:#c98a5e"/>
-    <path d="M196,150 Q196,132 214,130 Q232,132 234,150 Z" class="hshirt1"/>
-    <rect x="208" y="122" width="10" height="11" class="hskin1"/>
-    <circle cx="214" cy="116" r="13" class="hskin1"/>
-    <path d="M201,116 Q199,100 214,99 Q229,99 228,110 Q220,104 210,108 Q205,111 204,118 Z" class="hhair1"/>
-    <rect x="216" y="111" width="14" height="6.5" rx="3" class="hglasses"/><rect x="208" y="112.5" width="9" height="2" class="hglasses"/>
-    <path d="M222,123 Q226,124 228,121" fill="none" stroke="#7a3b2a" stroke-width="1.6" stroke-linecap="round"/>
-   </g>
-   <g class="hdrv hdrv2"><path d="M222,138 Q236,134 245,128" class="harm" style="stroke:#f1c09a"/>
-    <path d="M196,150 Q196,132 214,130 Q232,132 234,150 Z" class="hshirt2"/>
-    <path d="M199,114 Q196,98 214,98 Q231,98 229,112 L229,132 Q214,136 201,134 Z" class="hhair2"/>
-    <rect x="208" y="122" width="10" height="11" class="hskin2"/>
-    <circle cx="214" cy="116" r="13" class="hskin2"/>
-    <path d="M201,117 Q199,100 214,99 Q228,99 228,108 Q218,103 208,108 Q204,111 203,119 Z" class="hhair2"/>
-    <circle cx="203" cy="102" r="6" class="hhair2"/>
-    <rect x="216" y="111" width="14" height="6.5" rx="3" class="hglasses"/><rect x="208" y="112.5" width="9" height="2" class="hglasses"/>
-    <path d="M222,123 Q226,124 228,121" fill="none" stroke="#a0442f" stroke-width="1.6" stroke-linecap="round"/>
-   </g>
-   <path d="M246,122 L238,140" class="hcol"/><ellipse cx="248" cy="130" rx="4" ry="13" class="hwheel"/>
+<svg id="hero" class="hv" viewBox="0 0 400 260" role="img" aria-label="Illustration seen through a car windshield: a driver in sunglasses whistles and enjoys the drive. The driver switches between a man and a woman.">
+ <defs><clipPath id="hvc"><rect width="400" height="260" rx="14"/></clipPath><clipPath id="hvrw"><rect x="62" y="26" width="276" height="100" rx="34"/></clipPath>
+  <radialGradient id="hvglow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hvshade" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+  <linearGradient id="hvskyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hvs1"/><stop offset="1" class="hvs2"/></linearGradient>
+  <g id="hvnote"><ellipse cx="0" cy="0" rx="4.6" ry="3.4" transform="rotate(-20)"/><rect x="3.4" y="-15" width="1.8" height="15"/><path d="M5.2,-15 Q12,-12 10,-5 Q9,-9 5.2,-10 Z"/></g></defs>
+ <g clip-path="url(#hvc)">
+ <rect width="400" height="260" class="hvin"/>
+ <g clip-path="url(#hvrw)"><rect x="62" y="26" width="276" height="100" fill="url(#hvskyg)"/><circle cx="290" cy="52" r="12" class="hvsun"/>
+  <g class="hvscroll"><path d="M0,108 Q60,80 120,100 T240,96 T360,104 T480,98 T600,104 V140 H0 Z" class="hvhill"/>
+   <g class="hvtree"><circle cx="40" cy="96" r="9"/><circle cx="150" cy="92" r="11"/><circle cx="250" cy="98" r="8"/><circle cx="340" cy="93" r="10"/><circle cx="460" cy="96" r="9"/><circle cx="570" cy="92" r="11"/></g>
+   <rect x="0" y="112" width="620" height="20" class="hvroad"/></g></g>
+ <rect x="62" y="26" width="276" height="100" rx="34" class="hvrwf"/>
+ <circle cx="200" cy="110" r="95" fill="url(#hvglow)"/><rect x="112" y="118" width="176" height="160" rx="40" class="hvseat"/>
+ <rect x="158" y="50" width="84" height="74" rx="26" class="hvseat2"/>
+ <g class="hvd hvd1">
+  <path d="M120,262 Q122,176 166,166 Q200,158 234,166 Q278,176 280,262 Z" class="hvsh1"/>
+  <path d="M184,150 H216 V172 Q200,182 184,172 Z" class="hvsk1"/>
+  <g class="hvhead">
+   <ellipse cx="200" cy="108" rx="33" ry="37" class="hvsk1"/>
+   <circle cx="166" cy="112" r="6" class="hvsk1"/><circle cx="234" cy="112" r="6" class="hvsk1"/>
+   <path d="M167,100 Q164,70 200,68 Q236,70 233,100 Q230,84 214,82 Q196,90 172,86 Q168,92 167,100 Z" class="hvh1"/>
+   <path d="M174,132 Q200,152 226,132 Q222,146 200,148 Q178,146 174,132 Z" class="hvbeard"/>
+   <ellipse cx="200" cy="108" rx="33" ry="37" fill="url(#hvshade)"/>
+   <rect x="197" y="116" width="8" height="9" rx="4" class="hvnose1"/>
+   <rect x="173" y="88" width="18" height="5" rx="2.5" class="hvbrow1"/><rect x="209" y="88" width="18" height="5" rx="2.5" class="hvbrow1"/>
+   <path d="M180,76 Q196,70 212,73 Q200,76 186,81 Z" class="hvhl1"/>
+   <circle cx="180" cy="126" r="6" class="hvblush"/><circle cx="220" cy="126" r="6" class="hvblush"/>
+   <g class="hvsg"><rect x="170" y="98" width="26" height="16" rx="7"/><rect x="204" y="98" width="26" height="16" rx="7"/><rect x="195" y="101" width="10" height="3" rx="1.5"/><rect x="164" y="100" width="7" height="3" rx="1.5"/><rect x="229" y="100" width="7" height="3" rx="1.5"/></g>
+   <path d="M175,101 L181,101" class="hvshine"/><path d="M209,101 L215,101" class="hvshine"/>
+   <ellipse cx="203" cy="132" rx="5" ry="6" class="hvlips1"/><ellipse cx="203" cy="132" rx="2.2" ry="3" class="hvmouth"/>
   </g>
-  <path d="M189,106 V150" class="hpillar"/>
-  <rect x="300" y="166" width="22" height="8" rx="4" class="hlight"/><rect x="80" y="166" width="12" height="8" rx="4" class="htail"/>
-  <rect x="180" y="160" width="16" height="4" rx="2" class="hhandle"/>
-  <path d="M86,186 H322" class="hline"/>
-  <g class="hwh" style="transform-origin:130px 200px"><circle cx="130" cy="200" r="22" class="htire"/><circle cx="130" cy="200" r="11" class="hrim"/><path d="M130,189 V211 M119,200 H141" class="hspoke"/></g>
-  <g class="hwh" style="transform-origin:276px 200px"><circle cx="276" cy="200" r="22" class="htire"/><circle cx="276" cy="200" r="11" class="hrim"/><path d="M276,189 V211 M265,200 H287" class="hspoke"/></g>
  </g>
+ <g class="hvd hvd2">
+  <path d="M158,96 Q150,150 152,178 Q200,186 248,178 Q250,150 242,96 Z" class="hvh2"/>
+  <path d="M120,262 Q122,176 166,166 Q200,158 234,166 Q278,176 280,262 Z" class="hvsh2"/>
+  <path d="M184,150 H216 V172 Q200,182 184,172 Z" class="hvsk2"/>
+  <g class="hvhead">
+   <path d="M158,104 Q148,160 156,176 L172,170 Q164,140 168,104 Z M242,104 Q252,160 244,176 L228,170 Q236,140 232,104 Z" class="hvh2"/>
+   <ellipse cx="200" cy="108" rx="32" ry="36" class="hvsk2"/>
+   <circle cx="168" cy="124" r="3" class="hvear"/><circle cx="232" cy="124" r="3" class="hvear"/>
+   <path d="M166,108 Q160,68 200,66 Q240,68 234,108 Q232,90 218,82 Q206,92 184,90 Q172,94 166,108 Z" class="hvh2"/>
+   <ellipse cx="200" cy="108" rx="33" ry="37" fill="url(#hvshade)"/>
+   <rect x="197" y="116" width="8" height="9" rx="4" class="hvnose2"/>
+   <rect x="173" y="88" width="18" height="5" rx="2.5" class="hvbrow2"/><rect x="209" y="88" width="18" height="5" rx="2.5" class="hvbrow2"/>
+   <path d="M178,74 Q198,68 216,72 Q200,76 184,80 Z" class="hvhl2"/>
+   <circle cx="180" cy="126" r="6.5" class="hvblush"/><circle cx="220" cy="126" r="6.5" class="hvblush"/>
+   <g class="hvsg"><path d="M168,99 Q182,95 196,99 Q197,115 183,115 Q169,115 168,99 Z"/><path d="M204,99 Q218,95 232,99 Q231,115 217,115 Q203,115 204,99 Z"/><rect x="195" y="100" width="10" height="3" rx="1.5"/></g>
+   <path d="M174,102 L180,101" class="hvshine"/><path d="M209,102 L215,101" class="hvshine"/>
+   <ellipse cx="203" cy="132" rx="5" ry="6" class="hvlips2"/><ellipse cx="203" cy="132" rx="2.2" ry="3" class="hvmouth"/>
+  </g>
+ </g>
+ <path d="M60,262 Q70,232 200,230 Q330,232 340,262 Z" class="hvdash"/>
+ <ellipse cx="200" cy="262" rx="104" ry="62" class="hvwheel"/>
+ <rect x="182" y="244" width="36" height="22" rx="8" class="hvhub"/>
+ <g class="hvd hvd1"><path d="M152,190 L124,216" class="hvarm1"/><path d="M248,190 L276,216" class="hvarm1"/><circle cx="121" cy="218" r="12" class="hvsk1"/><circle cx="279" cy="218" r="12" class="hvsk1"/></g>
+ <g class="hvd hvd2"><path d="M152,190 L124,216" class="hvarm2"/><path d="M248,190 L276,216" class="hvarm2"/><circle cx="121" cy="218" r="11.5" class="hvsk2"/><circle cx="279" cy="218" r="11.5" class="hvsk2"/></g>
+ <g class="hvn hvn1"><use href="#hvnote"/></g><g class="hvn hvn2"><use href="#hvnote"/></g><g class="hvn hvn3"><use href="#hvnote"/></g>
+ <g class="hvfresh"><line x1="200" y1="16" x2="200" y2="34" class="hvstr"/><path d="M200,34 L190,52 H210 Z" class="hvtreeair"/></g>
+ <rect x="168" y="4" width="64" height="16" rx="7" class="hvmir"/>
+ <g class="hvglare"><polygon points="40,0 90,0 30,260 -20,260"/><polygon points="110,0 124,0 64,260 50,260"/></g>
+ <path d="M0,0 H400 V10 Q200,2 0,10 Z" class="hvframe"/><polygon points="0,0 30,0 8,260 0,260" class="hvframe"/><polygon points="400,0 370,0 392,260 400,260" class="hvframe"/>
  </g>
 </svg>
   </div>
